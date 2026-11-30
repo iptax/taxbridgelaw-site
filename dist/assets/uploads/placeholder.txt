@@ -1,0 +1,4 @@
+This file keeps the folder in the repository.
+GitHub's web uploader skips files whose name starts with a dot,
+so this placeholder is named without a leading dot on purpose.
+It can be deleted; the folder is recreated automatically when needed.
