@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>站长工作台｜成都税务律师</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .admin-body{background:var(--cream);font-family:var(--sans);color:var(--ink)}
+  .admin-shell{max-width:960px;margin:0 auto;padding:40px 20px 90px}
+  .admin-card{background:var(--paper);border:1px solid var(--line);padding:clamp(20px,3vw,34px);margin-bottom:22px}
+  .admin-card h2{font-size:22px;margin-bottom:8px}
+  .admin-card h3{font-size:17px;margin:26px 0 12px}
+  .admin-label{display:block;font-size:13.5px;font-weight:600;margin:16px 0 6px}
+  .admin-input,.admin-textarea,.admin-select{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:15px;color:var(--ink);border-radius:0}
+  .admin-textarea{min-height:150px;resize:vertical;line-height:1.7}
+  .admin-btn{min-height:46px;padding:10px 22px;border:1px solid var(--copper);background:var(--copper);color:#fff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;margin:6px 8px 6px 0}
+  .admin-btn.sec{background:transparent;color:var(--copper-dark)}
+  .admin-btn.danger{border-color:#9b3b2e;background:#9b3b2e}
+  .admin-msg{font-size:14px;margin-top:12px;min-height:20px}
+  .admin-list{list-style:none;padding:0;margin:12px 0 0}
+  .admin-list li{border-bottom:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14px}
+  .admin-list li .meta{color:var(--muted);font-size:12.5px}
+  .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .admin-tab{min-height:44px;padding:8px 18px;border:1px solid var(--line);background:transparent;font-family:inherit;font-size:14px;cursor:pointer}
+  .admin-tab.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+  .admin-panel{display:none}.admin-panel.active{display:block}
+  .admin-note{background:#efe7db;border-left:3px solid var(--copper);padding:14px 18px;font-size:13.5px;line-height:1.75;margin:0 0 20px}
+  .login-wrap{max-width:420px;margin:8vh auto 0}
+  .admin-code{font-family:ui-monospace,monospace;font-size:12.5px;background:#efece5;padding:12px;white-space:pre-wrap;word-break:break-all}
+  .hidden{display:none!important}
+</style>
+</head>
+<body class="admin-body">
+<div class="admin-shell" id="app">
+
+  <!-- 登录门 -->
+  <section class="admin-card login-wrap" id="loginCard">
+    <h1 style="font-size:22px;margin-bottom:8px">站长登录</h1>
+    <p style="color:var(--muted);font-size:14px">成都税务律师网站 · 内容发布工作台</p>
+    <label class="admin-label" for="pwd">管理口令</label>
+    <input class="admin-input" type="password" id="pwd" placeholder="请输入管理口令" autocomplete="current-password">
+    <div style="margin-top:18px"><button class="admin-btn" id="loginBtn" type="button">登录</button></div>
+    <p class="admin-msg" id="loginMsg" style="color:#9b3b2e"></p>
+    <p class="admin-note" style="margin-top:18px">本站为静态发布站点，登录门为本机前端校验，用于防止误操作；正式的多用户账号与在线鉴权需接入服务端后启用【待补充】。发布内容保存于本机，导出后由构建程序写入站点。</p>
+  </section>
+
+  <!-- 工作台 -->
+  <div id="dash" class="hidden">
+    <div class="admin-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div><h2 style="margin:0">内容发布工作台</h2><p style="color:var(--muted);font-size:13.5px;margin:4px 0 0">曾太平律师 · 上海中联（成都）律师事务所</p></div>
+      <button class="admin-btn sec" id="logoutBtn" type="button">退出登录</button>
+    </div>
+
+    <div class="admin-note">使用说明：① 在下方填写文章或视频并「保存」；② 点击「导出站点内容」，将下载的 <strong>site-content.json</strong> 交给网站构建/维护方放入站点数据目录并重新构建；③ 重新发布后新内容即在对应栏目上线。本站为纯静态站点，发布需经构建步骤，无法在浏览器端直接写入线上服务器。</div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="articles" type="button">文章管理</button>
+      <button class="admin-tab" data-tab="videos" type="button">视频管理</button>
+      <button class="admin-tab" data-tab="export" type="button">导出与备份</button>
+    </div>
+
+    <!-- 文章 -->
+    <section class="admin-panel active" id="panel-articles">
+      <div class="admin-card">
+        <h3 id="articleFormTitle">新增文章</h3>
+        <input type="hidden" id="articleId">
+        <label class="admin-label" for="aTitle">标题</label>
+        <input class="admin-input" id="aTitle" placeholder="例如：税务稽查的完整流程与各阶段应对">
+        <label class="admin-label" for="aSlug">URL 别名（英文小写与连字符）</label>
+        <input class="admin-input" id="aSlug" placeholder="tax-audit-process">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 18px">
+          <div><label class="admin-label" for="aDate">发布日期</label><input class="admin-input" type="date" id="aDate"></div>
+          <div><label class="admin-label" for="aCat">栏目</label><select class="admin-select" id="aCat"><option>稽查应对</option><option>争议救济</option><option>刑事风险</option><option>合规实务</option></select></div>
+        </div>
+        <label class="admin-label" for="aSummary">一句话摘要</label>
+        <input class="admin-input" id="aSummary" placeholder="用于列表页与分享摘要">
+        <label class="admin-label" for="aPoints">本文要点（每行一条，3–5 条）</label>
+        <textarea class="admin-textarea" id="aPoints" style="min-height:100px"></textarea>
+        <label class="admin-label" for="aBody">正文（支持基本 HTML：p / h2 / h3 / ul / li / table）</label>
+        <textarea class="admin-textarea" id="aBody" style="min-height:230px" placeholder="<p>正文第一段……</p>"></textarea>
+        <div style="margin-top:14px">
+          <button class="admin-btn" id="articleSave" type="button">保存文章</button>
+          <button class="admin-btn sec hidden" id="articleCancel" type="button">取消编辑</button>
+        </div>
+        <p class="admin-msg" id="articleMsg"></p>
+      </div>
+      <div class="admin-card">
+        <h3>已保存文章</h3>
+        <ul class="admin-list" id="articleList"></ul>
+      </div>
+    </section>
+
+    <!-- 视频 -->
+    <section class="admin-panel" id="panel-videos">
+      <div class="admin-card">
+        <h3 id="videoFormTitle">新增视频</h3>
+        <input type="hidden" id="videoId">
+        <label class="admin-label" for="vTitle">视频标题</label>
+        <input class="admin-input" id="vTitle">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 18px">
+          <div><label class="admin-label" for="vDate">发布日期</label><input class="admin-input" type="date" id="vDate"></div>
+          <div><label class="admin-label" for="vCat">栏目</label><select class="admin-select" id="vCat"><option>稽查应对</option><option>争议救济</option><option>刑事风险</option><option>合规实务</option></select></div>
+        </div>
+        <label class="admin-label" for="vPlatform">发布平台</label>
+        <input class="admin-input" id="vPlatform" placeholder="例如：视频号 / 抖音 / 官网">
+        <label class="admin-label" for="vUrl">播放链接</label>
+        <input class="admin-input" id="vUrl" placeholder="https://…">
+        <label class="admin-label" for="vSummary">简介</label>
+        <textarea class="admin-textarea" id="vSummary" style="min-height:90px"></textarea>
+        <div style="margin-top:14px">
+          <button class="admin-btn" id="videoSave" type="button">保存视频</button>
+          <button class="admin-btn sec hidden" id="videoCancel" type="button">取消编辑</button>
+        </div>
+        <p class="admin-msg" id="videoMsg"></p>
+      </div>
+      <div class="admin-card">
+        <h3>已保存视频</h3>
+        <ul class="admin-list" id="videoList"></ul>
+      </div>
+    </section>
+
+    <!-- 导出 -->
+    <section class="admin-panel" id="panel-export">
+      <div class="admin-card">
+        <h3>导出站点内容</h3>
+        <p style="font-size:14px;color:var(--brown)">导出文件包含全部文章与视频，交给构建/维护方放入站点数据目录并重新构建即可上线。</p>
+        <button class="admin-btn" id="exportBtn" type="button">导出 site-content.json</button>
+        <h3>从文件恢复</h3>
+        <input type="file" id="importFile" accept="application/json,.json" class="admin-input" style="padding:8px">
+        <button class="admin-btn sec" id="importBtn" type="button">导入并覆盖本机内容</button>
+        <h3>当前内容（可复制）</h3>
+        <div class="admin-code" id="jsonPreview"></div>
+        <p class="admin-msg" id="exportMsg"></p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var PASSWORD = 'taxlawyer2026'; // 初始口令，正式使用前请在源码中修改【待补充：站长自定义管理口令】
+  var KEY = 'taxlawyer_admin_content_v1';
+  var SESSION = 'taxlawyer_admin_auth_v1';
+
+  function $(id){return document.getElementById(id);}
+  function load(){
+    try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);return {articles:d.articles||[],videos:d.videos||[]};}}catch(e){}
+    return {articles:[],videos:[]};
+  }
+  function save(d){localStorage.setItem(KEY,JSON.stringify(d));renderLists();renderPreview();}
+  function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+
+  // 登录
+  if(sessionStorage.getItem(SESSION)==='1'){showDash();}
+  $('loginBtn').addEventListener('click',function(){
+    if($('pwd').value===PASSWORD){sessionStorage.setItem(SESSION,'1');$('loginMsg').textContent='';showDash();}
+    else{$('loginMsg').textContent='口令不正确。';}
+  });
+  $('pwd').addEventListener('keydown',function(e){if(e.key==='Enter')$('loginBtn').click();});
+  $('logoutBtn').addEventListener('click',function(){sessionStorage.removeItem(SESSION);$('dash').classList.add('hidden');$('loginCard').classList.remove('hidden');});
+  function showDash(){$('loginCard').classList.add('hidden');$('dash').classList.remove('hidden');renderLists();renderPreview();}
+
+  // 标签
+  var tabs=document.querySelectorAll('.admin-tab');
+  for(var i=0;i<tabs.length;i++){tabs[i].addEventListener('click',function(){
+    for(var j=0;j<tabs.length;j++)tabs[j].classList.remove('active');
+    this.classList.add('active');
+    var panels=document.querySelectorAll('.admin-panel');
+    for(var k=0;k<panels.length;k++)panels[k].classList.remove('active');
+    $('panel-'+this.getAttribute('data-tab')).classList.add('active');
+  });}
+
+  // 文章
+  $('articleSave').addEventListener('click',function(){
+    var title=$('aTitle').value.trim(), slug=$('aSlug').value.trim();
+    if(!title||!slug){$('articleMsg').textContent='请填写标题与 URL 别名。';return;}
+    if(!/^[a-z0-9-]+$/.test(slug)){$('articleMsg').textContent='别名只能包含小写英文字母、数字与连字符。';return;}
+    var d=load(), id=$('articleId').value;
+    var item={id:id||uid(),title:title,slug:slug,date:$('aDate').value||today(),category:$('aCat').value,
+      summary:$('aSummary').value.trim(),points:$('aPoints').value.split('\n').map(function(x){return x.trim();}).filter(Boolean),
+      body:$('aBody').value.trim()};
+    if(id){for(var i=0;i<d.articles.length;i++)if(d.articles[i].id===id)d.articles[i]=item;}
+    else{d.articles.unshift(item);}
+    save(d);resetArticle();$('articleMsg').textContent='已保存到本机，记得在「导出与备份」中导出。';
+  });
+  $('articleCancel').addEventListener('click',resetArticle);
+  function resetArticle(){['articleId','aTitle','aSlug','aSummary','aPoints','aBody'].forEach(function(id){$(id).value='';});$('aDate').value=today();$('articleFormTitle').textContent='新增文章';$('articleCancel').classList.add('hidden');}
+
+  // 视频
+  $('videoSave').addEventListener('click',function(){
+    var title=$('vTitle').value.trim();
+    if(!title){$('videoMsg').textContent='请填写视频标题。';return;}
+    var d=load(), id=$('videoId').value;
+    var item={id:id||uid(),title:title,date:$('vDate').value||today(),category:$('vCat').value,
+      platform:$('vPlatform').value.trim(),url:$('vUrl').value.trim(),summary:$('vSummary').value.trim()};
+    if(id){for(var i=0;i<d.videos.length;i++)if(d.videos[i].id===id)d.videos[i]=item;}
+    else{d.videos.unshift(item);}
+    save(d);resetVideo();$('videoMsg').textContent='已保存到本机，记得在「导出与备份」中导出。';
+  });
+  $('videoCancel').addEventListener('click',resetVideo);
+  function resetVideo(){['videoId','vTitle','vPlatform','vUrl','vSummary'].forEach(function(id){$(id).value='';});$('vDate').value=today();$('videoFormTitle').textContent='新增视频';$('videoCancel').classList.add('hidden');}
+
+  // 列表与编辑/删除
+  function renderLists(){
+    var d=load();
+    var al=$('articleList');al.innerHTML='';
+    d.articles.forEach(function(a){
+      var li=document.createElement('li');
+      li.innerHTML='<span><strong>'+esc(a.title)+'</strong><br><span class="meta">/blog/'+esc(a.slug)+'/ · '+esc(a.date)+' · '+esc(a.category)+'</span></span>'+
+        '<span><button class="admin-btn sec" data-edit-a="'+a.id+'" type="button">编辑</button><button class="admin-btn danger" data-del-a="'+a.id+'" type="button">删除</button></span>';
+      al.appendChild(li);
+    });
+    if(!d.articles.length)al.innerHTML='<li class="meta">暂无文章</li>';
+    var vl=$('videoList');vl.innerHTML='';
+    d.videos.forEach(function(v){
+      var li=document.createElement('li');
+      li.innerHTML='<span><strong>'+esc(v.title)+'</strong><br><span class="meta">'+esc(v.date)+' · '+esc(v.category)+(v.platform?' · '+esc(v.platform):'')+'</span></span>'+
+        '<span><button class="admin-btn sec" data-edit-v="'+v.id+'" type="button">编辑</button><button class="admin-btn danger" data-del-v="'+v.id+'" type="button">删除</button></span>';
+      vl.appendChild(li);
+    });
+    if(!d.videos.length)vl.innerHTML='<li class="meta">暂无视频</li>';
+    bindItemActions();
+  }
+  function bindItemActions(){
+    var d=load(),els;
+    els=document.querySelectorAll('[data-edit-a]');for(var i=0;i<els.length;i++)els[i].addEventListener('click',function(){
+      var id=this.getAttribute('data-edit-a');d.articles.forEach(function(a){if(a.id===id){
+        $('articleId').value=a.id;$('aTitle').value=a.title;$('aSlug').value=a.slug;$('aDate').value=a.date;$('aCat').value=a.category;
+        $('aSummary').value=a.summary;$('aPoints').value=(a.points||[]).join('\n');$('aBody').value=a.body;
+        $('articleFormTitle').textContent='编辑文章';$('articleCancel').classList.remove('hidden');
+        document.querySelector('[data-tab="articles"]').click();window.scrollTo(0,0);
+      }});
+    });
+    els=document.querySelectorAll('[data-del-a]');for(var i=0;i<els.length;i++)els[i].addEventListener('click',function(){
+      var id=this.getAttribute('data-edit-a')||this.getAttribute('data-del-a');
+      if(confirm('确认删除这篇文章？')){var dd=load();dd.articles=dd.articles.filter(function(a){return a.id!==id;});save(dd);}
+    });
+    els=document.querySelectorAll('[data-edit-v]');for(var i=0;i<els.length;i++)els[i].addEventListener('click',function(){
+      var id=this.getAttribute('data-edit-v');d.videos.forEach(function(v){if(v.id===id){
+        $('videoId').value=v.id;$('vTitle').value=v.title;$('vDate').value=v.date;$('vCat').value=v.category;
+        $('vPlatform').value=v.platform;$('vUrl').value=v.url;$('vSummary').value=v.summary;
+        $('videoFormTitle').textContent='编辑视频';$('videoCancel').classList.remove('hidden');
+        document.querySelector('[data-tab="videos"]').click();window.scrollTo(0,0);
+      }});
+    });
+    els=document.querySelectorAll('[data-del-v]');for(var i=0;i<els.length;i++)els[i].addEventListener('click',function(){
+      var id=this.getAttribute('data-del-v');
+      if(confirm('确认删除这个视频？')){var dd=load();dd.videos=dd.videos.filter(function(v){return v.id!==id;});save(dd);}
+    });
+  }
+
+  // 导出/导入
+  function clean(d){
+    return {articles:d.articles.map(function(a){return {title:a.title,slug:a.slug,date:a.date,category:a.category,summary:a.summary,points:a.points||[],body:a.body||''};}),
+            videos:d.videos.map(function(v){return {title:v.title,date:v.date,category:v.category,platform:v.platform||'',url:v.url||'',summary:v.summary||''};})};
+  }
+  function renderPreview(){$('jsonPreview').textContent=JSON.stringify(clean(load()),null,2);}
+  $('exportBtn').addEventListener('click',function(){
+    var blob=new Blob([JSON.stringify(clean(load()),null,2)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='site-content.json';a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+    $('exportMsg').textContent='已导出。请将文件交给网站维护方放入站点数据目录并重新构建。';
+  });
+  $('importBtn').addEventListener('click',function(){
+    var f=$('importFile').files[0];if(!f){$('exportMsg').textContent='请先选择 JSON 文件。';return;}
+    var r=new FileReader();r.onload=function(){try{
+      var d=JSON.parse(r.result);
+      if(!Array.isArray(d.articles)||!Array.isArray(d.videos))throw 0;
+      var nd={articles:d.articles.map(function(a){a.id=a.id||uid();return a;}),videos:d.videos.map(function(v){v.id=v.id||uid();return v;})};
+      save(nd);$('exportMsg').textContent='导入成功，共 '+nd.articles.length+' 篇文章、'+nd.videos.length+' 个视频。';
+    }catch(e){$('exportMsg').textContent='文件格式不正确。';}};r.readAsText(f);
+  });
+
+  $('aDate').value=today();$('vDate').value=today();
+})();
+</script>
+</body>
+</html>

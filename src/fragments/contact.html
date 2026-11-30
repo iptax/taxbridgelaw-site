@@ -1,0 +1,45 @@
+<article class="wrap">
+  <p class="eyebrow-dark">开始沟通 / 联系与预约</p>
+  <h2 style="margin-top:0">先说眼前最紧要的事</h2>
+  <p class="lead">告诉我们您目前处于稽查、争议还是刑事程序，以及已经收到的文书和时间要求。表单即预约入口，提交后我们会尽快联系。</p>
+
+  <div class="grid-2" style="margin-top:42px">
+    <div>
+      <div class="contact-info">
+        <div class="contact-block"><h3>电话咨询</h3><p><a href="tel:+8613908230232" style="color:var(--copper-dark);font-weight:600">电话咨询 139 0823 0232</a></p><p>工作日 9:00–18:00</p></div>
+        <div class="contact-block wechat-block" id="wechat-contact"><h3>扫码添加律师微信</h3><img src="/assets/wechat-qr.webp" alt="成都税务律师曾太平微信二维码，扫码添加律师微信" width="180" height="180"><p>微信号：solonipr</p><button class="copy-btn" type="button" id="copyWechat" data-wechat="solonipr">复制微信号</button></div>
+        <div class="contact-block"><h3>律所邮箱</h3><p><a href="mailto:taiping.zeng@sgla.com" style="color:var(--copper-dark)">taiping.zeng@sgla.com</a></p></div>
+        <div class="contact-block"><h3>办公地址</h3><p>四川省成都市金牛区蜀西路42号三泰魔方B1栋5-7层</p><p><a class="text-link" href="https://ditu.amap.com/ssr/place/B0FFKY4N3J?id=B0FFKY4N3J&amp;name=%E4%B8%8A%E6%B5%B7%E4%B8%AD%E8%81%94(%E6%88%90%E9%83%BD)%E5%BE%8B%E5%B8%88%E4%BA%8B%E5%8A%A1%E6%89%80&amp;source=sug" target="_blank" rel="noopener noreferrer">在高德地图中查看位置 →</a></p></div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3 style="margin-bottom:6px">简要说明您的情况</h3>
+      <p style="font-size:14px;color:var(--brown)">带 <span class="req">*</span> 为必填项。请勿在留言中提交完整账册或敏感个人信息。</p>
+      <form id="contactForm" action="https://formsubmit.co/ajax/2901135047@qq.com" method="POST">
+        <input type="hidden" name="_subject" value="网站预约咨询 - 成都税务律师 曾太平">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <div class="form-grid">
+          <div class="field"><label for="fname">称呼</label><input type="text" id="fname" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="fphone">手机号 <span class="req">*</span></label><input type="tel" id="fphone" name="phone" inputmode="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="fwechat">微信号（选填）</label><input type="text" id="fwechat" name="wechat"></div>
+          <div class="field"><label for="femail">电子邮箱（选填）</label><input type="email" id="femail" name="email" autocomplete="email"></div>
+          <div class="field"><label for="frole">身份</label><select id="frole" name="role"><option value="">请选择</option><option>企业负责人</option><option>股东</option><option>财务负责人</option><option>同行律师</option><option>其他</option></select></div>
+          <div class="field"><label for="fstage">目前阶段</label><select id="fstage" name="stage"><option value="">请选择</option><option>尚未被查想做合规</option><option>已收到稽查通知</option><option>已收到处理或处罚决定</option><option>已进入刑事程序</option></select></div>
+          <div class="field full"><label for="fissue">情况简述</label><textarea id="fissue" name="issue" rows="5" placeholder="例如：收到文书的时间、涉及事项及当前期限" required></textarea></div>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>我已阅读并同意<a href="/privacy/" style="color:var(--copper-dark);text-decoration:underline">《隐私政策》</a></span></label>
+          <div class="field full"><button type="submit" class="btn btn-copper form-submit">预约咨询</button></div>
+        </div>
+        <p class="form-foot">工作日 24 小时内回复<br>沟通内容依法保密，请勿在留言中提交完整账册或敏感个人信息。</p>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div id="formSuccess" hidden style="margin-top:20px;padding:20px;background:#e6eee4;border:1px solid #7a9b73">
+        <h3 style="font-size:18px">已收到您的预约信息</h3>
+        <p style="font-size:14px">我们会尽快与您联系。如需立即沟通，请致电 <a href="tel:+8613908230232" style="color:var(--copper-dark)">139 0823 0232</a>，或扫码添加律师微信。</p>
+        <img src="/assets/wechat-qr.webp" alt="成都税务律师曾太平微信二维码" width="130" height="130">
+      </div>
+    </div>
+  </div>
+  {{REVIEW_NOTE}}
+</article>

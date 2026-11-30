@@ -1,0 +1,86 @@
+# ============================================================
+#  Decap CMS 配置（后台认证方式：Decap Turbo）
+#
+#  上传到 GitHub 后只需要改一处：
+#    把 turbo_site_id 的 YOUR_TURBO_SITE_ID 换成 Turbo 控制台
+#    （站点 → Overview）里的那串 UUID，然后 Commit。
+#  改的是本文件（src/admin/config.yml），
+#  不要改 dist/admin/config.yml —— 那是构建产物，每次构建都会被覆盖。
+# ============================================================
+
+backend:
+  # 路线 A：Decap Turbo 官方托管认证（免费计划 1 站 1 席，免信用卡，永久免费）
+  # turbo_site_id 是唯一需要手填的值。repo / 代理地址等由 Turbo 后台决定，
+  # 本文件里写 repo 会被忽略（写错会报 requested repo does not match）。
+  name: turbo-github
+  turbo_site_id: YOUR_TURBO_SITE_ID
+  branch: main
+
+# 路线 C：完全自建（自建 GitHub OAuth App + decap-proxy 部署到 Cloudflare Workers）
+# 需要时把下面整段取消注释，并把上面的 backend 段整体注释掉，只保留一段 backend。
+# backend:
+#   name: github
+#   repo: 你的用户名/仓库名
+#   branch: main
+#   base_url: https://你的代理域名
+#   auth_endpoint: auth
+
+# 注意：turbo-github 后端不支持 use_graphql，填了会直接报错，务必不要加。
+
+# 发布方式：直接提交到上面的 branch，由 Cloudflare Pages 自动构建上线。
+# （不用 editorial_workflow：单人使用不需要草稿分支与 PR 流程。）
+publish_mode: simple
+
+site_url: https://taxbridgelaw.com
+display_url: https://taxbridgelaw.com
+logo_url: /assets/lawyer-portrait.webp
+
+# 上传的图片仍写回本仓库，由 Cloudflare Pages 重新构建时一并发布
+media_folder: "src/assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "articles"
+    label: "文章"
+    folder: "content/articles"
+    create: true
+    delete: true
+    # 文件名 = 日期 + 英文短名。
+    # 不要用 {{slug}}（它取自中文标题，会生成中文文件名）；改用 {{fields.slug}}。
+    slug: "{{year}}-{{month}}-{{day}}-{{fields.slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: "标题（建议不超过 26 字）", name: "title", widget: "string" }
+      - { label: "发布日期", name: "date", widget: "date", format: "YYYY-MM-DD" }
+      - { label: "栏目", name: "category", widget: "select", options: ["稽查应对", "争议救济", "刑事风险", "合规实务"] }
+      - label: "网址短名（英文小写字母、数字、连字符）"
+        name: "slug"
+        widget: "string"
+        required: true
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "只能用小写英文字母、数字和连字符，例如 tax-audit-first-step"]
+        hint: "决定文章网址 /blog/短名/。用英文短名，例如 tax-audit-first-step；不要填中文。"
+      - { label: "摘要（约 50 字，用于列表与分享）", name: "summary", widget: "text", required: false }
+      - label: "正文"
+        name: "body"
+        widget: "markdown"
+        hint: "可写标题、列表、加粗、链接。粘贴B站/腾讯视频的 iframe 代码可直接在文中播放。"
+
+  - name: "videos"
+    label: "视频"
+    folder: "content/videos"
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: "视频标题", name: "title", widget: "string" }
+      - { label: "发布日期", name: "date", widget: "date", format: "YYYY-MM-DD" }
+      - { label: "栏目", name: "category", widget: "select", options: ["稽查应对", "争议救济", "刑事风险", "合规实务"] }
+      - { label: "平台", name: "platform", widget: "select", options: ["B站", "腾讯视频"] }
+      - { label: "简介", name: "summary", widget: "text", required: false }
+      - { label: "原视频链接", name: "url", widget: "string", required: false }
+      - label: "站内嵌入地址"
+        name: "embed"
+        widget: "string"
+        required: false
+        hint: "B站：分享→嵌入代码里 player.bilibili.com/player.html?bvid=... 的完整地址。腾讯视频：v.qq.com/iframe/player.html?vid=... 的完整地址。只填地址，不要整段 iframe。"

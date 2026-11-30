@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+User-agent: bingbot
+Allow: /
+User-agent: Googlebot
+Allow: /
+User-agent: Bytespider
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Applebot
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://taxbridgelaw.com/sitemap.xml
