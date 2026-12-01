@@ -347,7 +347,13 @@ def cms_articles_html(articles):
         for group, anchor in [('稽查','audit'), ('争议','dispute'), ('刑事','crime'), ('合作方式','coop')]:
             items = [(q,a) for g,q,a in GLOBAL_FAQ if g == group]
             body = body.replace('{{FAQ_LIST_%s}}' % anchor.upper(), faq_html(items))
-    if '{{CMS_ARTICLES}}' in body:
+     if '{{CMS_ARTICLES' in body:
+        for key, cat in [('{{CMS_ARTICLES_AUDIT}}', '稽查应对'),
+                         ('{{CMS_ARTICLES_DISPUTE}}', '争议救济'),
+                         ('{{CMS_ARTICLES_CRIME}}', '刑事风险'),
+                         ('{{CMS_ARTICLES_COMPLIANCE}}', '合规实务')]:
+            body = body.replace(key, cms_rows_by_category(CMS_ARTICLES, cat))
+        body = body.replace('{{CMS_ARTICLES_OTHER_BLOCK}}', cms_other_block(CMS_ARTICLES))
         body = body.replace('{{CMS_ARTICLES}}', cms_articles_html(CMS_ARTICLES))
     body = body.replace('{{REVIEW_NOTE}}', REVIEW_NOTE)
     if meta.get('date'):
