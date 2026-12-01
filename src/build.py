@@ -643,11 +643,15 @@ def clean_stale_article_pages(live_slugs):
     if not os.path.isdir(blog_dir): return
     removed = []
     for name in sorted(os.listdir(blog_dir)):
-        d = os.path.join(blog_dir, name)
-        if not os.path.isdir(d): continue
-        if name in live_slugs: continue
-        shutil.rmtree(d)
-        removed.append(name)
+        p = os.path.join(blog_dir, name)
+        if os.path.isdir(p):
+            if name in live_slugs: continue
+            shutil.rmtree(p)
+            removed.append(name)
+        elif name.endswith('.html') and name != 'index.html':
+            # 兜底：清理构建过程中遗留的散落 HTML，避免删文后标题仍在。
+            os.remove(p)
+            removed.append(name)
     if removed:
         print('cleaned stale article pages:', ', '.join(removed))
 
@@ -720,7 +724,10 @@ def main():
         print('render', rel, len(doc))
     write_index_files()
     print('done')
-
+elif name.endswith('.html') and name != 'index.html':
+            # 兜底：清理构建过程中遗留的散落 HTML，避免删文后标题仍在。
+            os.remove(p)
+            removed.append(name)
 def write_index_files():
     urls = list(PAGES.keys())
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
