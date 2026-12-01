@@ -289,12 +289,12 @@ FOOTER = '''<footer class="site-footer">
     <div class="footer-col"><h2>律师专栏</h2><a href="/blog/tax-audit-notice-first-step/">收到税务稽查通知书怎么办</a><a href="/blog/virtual-invoice-criminal-risk/">虚开发票刑事风险识别</a><a href="/blog/reconsideration-or-litigation/">税务复议还是诉讼</a><a href="/blog/">全部文章</a></div>
     <div class="footer-col"><h2>联系方式</h2><p>执业证号：%s</p><p>%s</p><a href="tel:%s">电话咨询 %s</a><a href="mailto:%s">%s</a><p>扫码添加律师微信</p><img src="/assets/wechat-qr.webp" alt="成都税务律师曾太平微信二维码" width="120" height="120" loading="lazy"></div>
   </div>
-   <div class="footer-bottom"><span>© 成都税务律师 · %s</span></div>
+  <div class="footer-bottom"><span>© 成都税务律师 · %s</span></div>
 </footer>
 <div class="mobile-action-bar" aria-label="快捷操作"><a href="tel:%s"><span aria-hidden="true">☎</span>电话咨询</a><a href="/contact/#wechat-contact"><span aria-hidden="true">✚</span>加微信</a><a href="/contact/"><span aria-hidden="true">▣</span>预约咨询</a></div>
 ''' % (LICENSE, ADDRESS, PHONE_TEL, PHONE_DISPLAY, EMAIL, EMAIL, FIRM, PHONE_TEL)
-def cms_articles_html(articles):
-   CMS_CATEGORIES = ['稽查应对', '争议救济', '刑事风险', '合规实务']
+
+CMS_CATEGORIES = ['稽查应对', '争议救济', '刑事风险', '合规实务']
 
 def article_row_html(a):
     """单条文章列表项。日期永远由 build.py 自动生成，后台无需填写。"""
@@ -335,6 +335,8 @@ def cms_articles_html(articles):
     if other:
         blocks.append(other)
     return '\n  '.join(blocks)
+
+def render(rel, meta):
     if meta.get('body') is not None:
         body = meta['body']
     else:
@@ -347,7 +349,7 @@ def cms_articles_html(articles):
         for group, anchor in [('稽查','audit'), ('争议','dispute'), ('刑事','crime'), ('合作方式','coop')]:
             items = [(q,a) for g,q,a in GLOBAL_FAQ if g == group]
             body = body.replace('{{FAQ_LIST_%s}}' % anchor.upper(), faq_html(items))
-     if '{{CMS_ARTICLES' in body:
+    if '{{CMS_ARTICLES' in body:
         for key, cat in [('{{CMS_ARTICLES_AUDIT}}', '稽查应对'),
                          ('{{CMS_ARTICLES_DISPUTE}}', '争议救济'),
                          ('{{CMS_ARTICLES_CRIME}}', '刑事风险'),
@@ -356,7 +358,7 @@ def cms_articles_html(articles):
         body = body.replace('{{CMS_ARTICLES_OTHER_BLOCK}}', cms_other_block(CMS_ARTICLES))
         body = body.replace('{{CMS_ARTICLES}}', cms_articles_html(CMS_ARTICLES))
     body = body.replace('{{REVIEW_NOTE}}', REVIEW_NOTE)
-     # 发布日期一律由生成器给出；后台不再提供日期字段，也不会留下 {{DATE_TAG}} 占位符。
+    # 发布日期一律由生成器给出；后台不再提供日期字段，也不会留下 {{DATE_TAG}} 占位符。
     date = meta.get('date') or datetime.date.today().isoformat()
     modified = meta.get('modified') or date
     body = body.replace('{{DATE_TAG}}', '<p class="post-meta">曾太平律师 · <time datetime="%s">%s</time> · 更新于 <time datetime="%s">%s</time></p>' % (
@@ -416,7 +418,8 @@ def cms_articles_html(articles):
         f.write(html_doc)
     return html_doc
 
-try:
+def fmt_date(s):
+    try:
         y, m, d = str(s)[:10].split('-')
         return '%s年%d月%d日' % (y, int(m), int(d))
     except Exception:
@@ -447,7 +450,7 @@ def md_to_html(text):
     out, i, n = [], 0, len(lines)
     def inline(s):
         s = html.escape(s)
-       # 图片必须在链接之前替换，否则 ![alt](src) 会被当成普通链接渲染成文字。
+        # 图片必须在链接之前替换，否则 ![alt](src) 会被当成普通链接渲染成文字。
         s = _re.sub(r'!\[([^\]]*)\]\(([^)]+)\)',
                     r'<img src="\2" alt="\1" loading="lazy" style="max-width:100%;height:auto;display:block;margin:22px auto">', s)
         s = _re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
@@ -465,6 +468,12 @@ def md_to_html(text):
                            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" '
                            'allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>' % html.escape(m.group(1), quote=True))
                 i += 1; continue
+        m_img = _re.match(r'^\s*!\[([^\]]*)\]\(([^)]+)\)\s*$', ln)
+        if m_img:
+            out.append('<p><img src="%s" alt="%s" loading="lazy" '
+                       'style="max-width:100%%;height:auto;display:block;margin:22px auto"></p>' % (
+                           html.escape(m_img.group(2), quote=True), html.escape(m_img.group(1))))
+            i += 1; continue
         m = _re.match(r'^(#{2,6})\s+(.*)', ln)
         if m:
             lvl = len(m.group(1)); out.append('<h%d>%s</h%d>' % (lvl, inline(m.group(2)), lvl)); i += 1; continue
@@ -480,7 +489,7 @@ def md_to_html(text):
             out.append('<%s>%s</%s>' % (tag, ''.join('<li>%s</li>' % inline(x) for x in items), tag)); continue
         para = [ln]
         i += 1
-         while i < n and lines[i].strip() and not _re.match(r'^(#{2,6})\s|^\s*([-*]|\d+\.)\s|^\s*>|^\s*!\[[^\]]*\]\([^)]+\)\s*$', lines[i]) \
+        while i < n and lines[i].strip() and not _re.match(r'^(#{2,6})\s|^\s*([-*]|\d+\.)\s|^\s*>|^\s*!\[[^\]]*\]\([^)]+\)\s*$', lines[i]) \
                 and 'player.bilibili.com' not in lines[i] and 'v.qq.com/iframe' not in lines[i]:
             para.append(lines[i].rstrip()); i += 1
         out.append('<p>%s</p>' % inline(' '.join(para)))
@@ -598,6 +607,7 @@ def article_slug(meta, filename):
     # 兜底：日期 + 内容哈希，保证每篇文章都有唯一可访问地址
     h = hashlib.md5((filename + title).encode('utf-8')).hexdigest()[:8]
     return '%s-%s' % (date or 'post', h)
+
 def derive_date(meta, filename, path):
     """发布日期自动生成：frontmatter → 文件名日期前缀 → 文件修改时间 → 今天。"""
     raw = (meta.get('date') or '').strip()
@@ -624,6 +634,7 @@ def sanitize_cms_body(text, slug=''):
             continue
         kept.append(ln)
     return '\n'.join(kept)
+
 def load_site_content():
     """优先读取内容目录（Decap CMS 写入的 Markdown），兼容旧 site-content.json。"""
     articles, videos = [], []
@@ -665,7 +676,11 @@ def load_site_content():
     try:
         with open(p, encoding='utf-8') as f:
             d = json.load(f)
-            byline = ('<p class="byline">作者：<a href="/lawyer/" style="color:var(--copper-dark)">曾太平律师</a>｜%s。</p>') % FIRM
+        today = datetime.date.today().isoformat()
+        for key in ('articles', 'videos'):
+            for item in d.get(key, []):
+                if not item.get('date'):
+                    item['date'] = today
         return {'articles': d.get('articles', []), 'videos': d.get('videos', [])}
     except Exception:
         return {'articles': [], 'videos': []}
@@ -676,7 +691,7 @@ def generated_article_body(article):
     if pts:
         points_html = '<div class="keypoints"><h2>本文要点</h2><ol>%s</ol></div>' % ''.join('<li>%s</li>' % html.escape(str(p)) for p in pts)
     date = article.get('date', '')
-     byline = ('<p class="byline">作者：<a href="/lawyer/" style="color:var(--copper-dark)">曾太平律师</a>｜%s。</p>') % FIRM
+    byline = ('<p class="byline">作者：<a href="/lawyer/" style="color:var(--copper-dark)">曾太平律师</a>｜%s。</p>') % FIRM
     related = ('<section class="section-pad"><div class="wrap"><h2>相关服务</h2>'
                '<div class="related-grid"><a class="related-card" href="/tax-audit/"><h3>税务稽查应对</h3>'
                '<p>收到检查通知后的应对步骤与材料清单。</p></a>'
@@ -715,6 +730,9 @@ def clean_stale_article_pages(live_slugs):
 def main():
     os.makedirs(DIST, exist_ok=True)
     os.makedirs(os.path.join(DIST, 'assets'), exist_ok=True)
+    # 后台上传图片的落盘目录（media_folder: src/assets/uploads）。
+    # 即使源目录缺失，也确保线上 dist 里有这个目录，图片链接不会 404。
+    os.makedirs(os.path.join(DIST, 'assets', 'uploads'), exist_ok=True)
     for f in os.listdir(ASSETS_SRC):
         s = os.path.join(ASSETS_SRC, f)
         if os.path.isfile(s): shutil.copy2(s, os.path.join(DIST, 'assets', f))
@@ -781,10 +799,7 @@ def main():
         print('render', rel, len(doc))
     write_index_files()
     print('done')
-elif name.endswith('.html') and name != 'index.html':
-            # 兜底：清理构建过程中遗留的散落 HTML，避免删文后标题仍在。
-            os.remove(p)
-            removed.append(name)
+
 def write_index_files():
     urls = list(PAGES.keys())
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
