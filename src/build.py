@@ -289,11 +289,10 @@ FOOTER = '''<footer class="site-footer">
     <div class="footer-col"><h2>律师专栏</h2><a href="/blog/tax-audit-notice-first-step/">收到税务稽查通知书怎么办</a><a href="/blog/virtual-invoice-criminal-risk/">虚开发票刑事风险识别</a><a href="/blog/reconsideration-or-litigation/">税务复议还是诉讼</a><a href="/blog/">全部文章</a></div>
     <div class="footer-col"><h2>联系方式</h2><p>执业证号：%s</p><p>%s</p><a href="tel:%s">电话咨询 %s</a><a href="mailto:%s">%s</a><p>扫码添加律师微信</p><img src="/assets/wechat-qr.webp" alt="成都税务律师曾太平微信二维码" width="120" height="120" loading="lazy"></div>
   </div>
-  <div class="footer-bottom"><span>© 成都税务律师 · %s</span><span>ICP 备案号【待补充】</span><span>办公时间：%s</span><span><a href="/admin/" rel="nofollow">站长登录</a></span></div>
+   <div class="footer-bottom"><span>© 成都税务律师 · %s</span></div>
 </footer>
-<div class="mobile-action-bar" aria-label="快捷操作"><a href="tel:%s"><span aria-hidden="true">☎</span>电话咨询</a><a href="#wechat-contact"><span aria-hidden="true">✚</span>加微信</a><a href="/contact/"><span aria-hidden="true">▣</span>预约咨询</a></div>
-''' % (LICENSE, ADDRESS, PHONE_TEL, PHONE_DISPLAY, EMAIL, EMAIL, FIRM, HOURS, PHONE_TEL)
-
+<div class="mobile-action-bar" aria-label="快捷操作"><a href="tel:%s"><span aria-hidden="true">☎</span>电话咨询</a><a href="/contact/#wechat-contact"><span aria-hidden="true">✚</span>加微信</a><a href="/contact/"><span aria-hidden="true">▣</span>预约咨询</a></div>
+''' % (LICENSE, ADDRESS, PHONE_TEL, PHONE_DISPLAY, EMAIL, EMAIL, FIRM, PHONE_TEL)
 def cms_articles_html(articles):
     """把后台新写的文章渲染成 /blog/ 列表页里的条目（按栏目分组）。
 
