@@ -439,7 +439,7 @@ def md_to_html(text):
                            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" '
                            'allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>' % html.escape(m.group(1), quote=True))
                 i += 1; continue
-        m = _re.match(r'^(#{2,4})\s+(.*)', ln)
+        m = _re.match(r'^(#{2,6})\s+(.*)', ln)
         if m:
             lvl = len(m.group(1)); out.append('<h%d>%s</h%d>' % (lvl, inline(m.group(2)), lvl)); i += 1; continue
         if ln.lstrip().startswith('>'):
