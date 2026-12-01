@@ -356,9 +356,11 @@ def cms_articles_html(articles):
         body = body.replace('{{CMS_ARTICLES_OTHER_BLOCK}}', cms_other_block(CMS_ARTICLES))
         body = body.replace('{{CMS_ARTICLES}}', cms_articles_html(CMS_ARTICLES))
     body = body.replace('{{REVIEW_NOTE}}', REVIEW_NOTE)
-    if meta.get('date'):
-        body = body.replace('{{DATE_TAG}}', '<p class="post-meta">曾太平律师 · <time datetime="%s">%s</time> · 更新于 <time datetime="%s">%s</time> · 待律师审核</p>' % (
-            meta['date'], fmt_date(meta['date']), meta['modified'], fmt_date(meta['modified'])))
+     # 发布日期一律由生成器给出；后台不再提供日期字段，也不会留下 {{DATE_TAG}} 占位符。
+    date = meta.get('date') or datetime.date.today().isoformat()
+    modified = meta.get('modified') or date
+    body = body.replace('{{DATE_TAG}}', '<p class="post-meta">曾太平律师 · <time datetime="%s">%s</time> · 更新于 <time datetime="%s">%s</time></p>' % (
+        date, fmt_date(date), modified, fmt_date(modified)))
     if '<h1' not in body:
         terms = ['涉税刑事辩护','企业税务合规与筹划','涉税法律常见问题','跨境税务合规','同行转介合作',
                  '税务稽查应对','税务争议处理','税务稽查','税务争议','曾太平律师','律师介绍',
@@ -414,9 +416,11 @@ def cms_articles_html(articles):
         f.write(html_doc)
     return html_doc
 
-def fmt_date(s):
-    y, m, d = s.split('-')
-    return '%s年%d月%d日' % (y, int(m), int(d))
+try:
+        y, m, d = str(s)[:10].split('-')
+        return '%s年%d月%d日' % (y, int(m), int(d))
+    except Exception:
+        return str(s) or ''
 
 def parse_frontmatter(text):
     """解析 Decap CMS 写出的 YAML frontmatter（仅支持简单 key: value）。"""
@@ -443,6 +447,9 @@ def md_to_html(text):
     out, i, n = [], 0, len(lines)
     def inline(s):
         s = html.escape(s)
+       # 图片必须在链接之前替换，否则 ![alt](src) 会被当成普通链接渲染成文字。
+        s = _re.sub(r'!\[([^\]]*)\]\(([^)]+)\)',
+                    r'<img src="\2" alt="\1" loading="lazy" style="max-width:100%;height:auto;display:block;margin:22px auto">', s)
         s = _re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
         s = _re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', s)
         s = _re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2" rel="noopener">\1</a>', s)
@@ -473,7 +480,7 @@ def md_to_html(text):
             out.append('<%s>%s</%s>' % (tag, ''.join('<li>%s</li>' % inline(x) for x in items), tag)); continue
         para = [ln]
         i += 1
-        while i < n and lines[i].strip() and not _re.match(r'^(#{2,4})\s|^\s*([-*]|\d+\.)\s|^\s*>', lines[i]) \
+         while i < n and lines[i].strip() and not _re.match(r'^(#{2,6})\s|^\s*([-*]|\d+\.)\s|^\s*>|^\s*!\[[^\]]*\]\([^)]+\)\s*$', lines[i]) \
                 and 'player.bilibili.com' not in lines[i] and 'v.qq.com/iframe' not in lines[i]:
             para.append(lines[i].rstrip()); i += 1
         out.append('<p>%s</p>' % inline(' '.join(para)))
@@ -591,7 +598,32 @@ def article_slug(meta, filename):
     # 兜底：日期 + 内容哈希，保证每篇文章都有唯一可访问地址
     h = hashlib.md5((filename + title).encode('utf-8')).hexdigest()[:8]
     return '%s-%s' % (date or 'post', h)
+def derive_date(meta, filename, path):
+    """发布日期自动生成：frontmatter → 文件名日期前缀 → 文件修改时间 → 今天。"""
+    raw = (meta.get('date') or '').strip()
+    if re.match(r'^\d{4}-\d{2}-\d{2}', raw):
+        return raw[:10]
+    m = re.match(r'^(\d{4}-\d{2}-\d{2})-', filename)
+    if m:
+        return m.group(1)
+    try:
+        return datetime.datetime.fromtimestamp(os.path.getmtime(path)).date().isoformat()
+    except Exception:
+        return datetime.date.today().isoformat()
 
+def sanitize_cms_body(text, slug=''):
+    """清除误粘进正文的后台字段名与遗留占位符，避免出现在标题上方。"""
+    kept = []
+    for ln in (text or '').splitlines():
+        s = ln.strip().replace('{{DATE_TAG}}', '').strip()
+        if not s:
+            continue
+        if re.match(r'^(网址短名|摘要（约|栏目|发布日期|标题（建议)', s) and ('：' in s or ':' in s):
+            continue
+        if slug and s.lower() == slug.lower():
+            continue
+        kept.append(ln)
+    return '\n'.join(kept)
 def load_site_content():
     """优先读取内容目录（Decap CMS 写入的 Markdown），兼容旧 site-content.json。"""
     articles, videos = [], []
@@ -601,21 +633,27 @@ def load_site_content():
         for fn in sorted(os.listdir(arts_dir), reverse=True):
             if not fn.endswith('.md'): continue
             try:
-                text = open(os.path.join(arts_dir, fn), encoding='utf-8').read()
+                path = os.path.join(arts_dir, fn)
+                text = open(path, encoding='utf-8').read()
                 meta, body = parse_frontmatter(text)
                 slug = article_slug(meta, fn)
-                articles.append({'slug': slug, 'file': fn, 'title': meta.get('title', ''), 'date': meta.get('date', ''),
+                date = derive_date(meta, fn, path)
+                meta['date'] = date
+                meta.setdefault('modified', date)
+                articles.append({'slug': slug, 'file': fn, 'title': meta.get('title', ''), 'date': date,
                                  'category': meta.get('category', ''), 'summary': meta.get('summary', ''),
-                                 'body': md_to_html(body)})
+                                 'body': md_to_html(sanitize_cms_body(body, slug))})
             except Exception as e:
                 print('skip article', fn, e)
     if os.path.isdir(vids_dir):
         for fn in sorted(os.listdir(vids_dir), reverse=True):
             if not fn.endswith('.md'): continue
             try:
-                text = open(os.path.join(vids_dir, fn), encoding='utf-8').read()
+                path = os.path.join(vids_dir, fn)
+                text = open(path, encoding='utf-8').read()
                 meta, body = parse_frontmatter(text)
-                videos.append({'title': meta.get('title', ''), 'date': meta.get('date', ''),
+                date = derive_date(meta, fn, path)
+                videos.append({'title': meta.get('title', ''), 'date': date,
                                'category': meta.get('category', ''), 'platform': meta.get('platform', ''),
                                'summary': meta.get('summary', '') or body.strip(),
                                'embed': meta.get('embed', ''), 'url': meta.get('url', '')})
@@ -627,6 +665,7 @@ def load_site_content():
     try:
         with open(p, encoding='utf-8') as f:
             d = json.load(f)
+            byline = ('<p class="byline">作者：<a href="/lawyer/" style="color:var(--copper-dark)">曾太平律师</a>｜%s。</p>') % FIRM
         return {'articles': d.get('articles', []), 'videos': d.get('videos', [])}
     except Exception:
         return {'articles': [], 'videos': []}
@@ -637,16 +676,15 @@ def generated_article_body(article):
     if pts:
         points_html = '<div class="keypoints"><h2>本文要点</h2><ol>%s</ol></div>' % ''.join('<li>%s</li>' % html.escape(str(p)) for p in pts)
     date = article.get('date', '')
-    byline = ('<p class="byline">作者：<a href="/lawyer/" style="color:var(--copper-dark)">曾太平律师</a>｜%s。'
-              '涉及法律条文与期限，待律师审核，以现行有效法规为准。</p>') % FIRM
+     byline = ('<p class="byline">作者：<a href="/lawyer/" style="color:var(--copper-dark)">曾太平律师</a>｜%s。</p>') % FIRM
     related = ('<section class="section-pad"><div class="wrap"><h2>相关服务</h2>'
                '<div class="related-grid"><a class="related-card" href="/tax-audit/"><h3>税务稽查应对</h3>'
                '<p>收到检查通知后的应对步骤与材料清单。</p></a>'
                '<a class="related-card" href="/contact/"><h3>预约咨询</h3><p>电话 %s，工作日 24 小时内回复。</p></a>'
                '</div></div></section>') % PHONE_DISPLAY
-    body = ('<article class="wrap article">%s%s<h1>%s</h1><p class="post-meta">曾太平律师 · <time datetime="%s">%s</time> · '
+    body = ('<article class="wrap article">%s<h1>%s</h1><p class="post-meta">曾太平律师 · <time datetime="%s">%s</time> · '
             '%s</p>%s<div class="prose">%s</div>%s</article>%s') % (
-        '{{DATE_TAG}}', points_html, html.escape(article.get('title', '')), date, fmt_date(date) if date else '',
+        points_html, html.escape(article.get('title', '')), date, fmt_date(date) if date else '',
         html.escape(article.get('category', '')), (('<p class="lead">%s</p>' % html.escape(article.get('summary', ''))) if article.get('summary') else ''),
         article.get('body', ''), byline, related)
     return body
