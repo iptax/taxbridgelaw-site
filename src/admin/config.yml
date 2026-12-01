@@ -47,11 +47,11 @@ collections:
     delete: true
     # 文件名 = 日期 + 英文短名。
     # 不要用 {{slug}}（它取自中文标题，会生成中文文件名）；改用 {{fields.slug}}。
-    slug: "{{year}}-{{month}}-{{day}}-{{fields.slug}}"
+    slug: "{{fields.slug}}"
     summary: "{{title}}"
     fields:
       - { label: "标题（建议不超过 26 字）", name: "title", widget: "string" }
-      - { label: "发布日期", name: "date", widget: "date", format: "YYYY-MM-DD" }
+
       - { label: "栏目", name: "category", widget: "select", options: ["稽查应对", "争议救济", "刑事风险", "合规实务"] }
       - label: "网址短名（英文小写字母、数字、连字符）"
         name: "slug"
@@ -63,18 +63,17 @@ collections:
       - label: "正文"
         name: "body"
         widget: "markdown"
-        hint: "可写标题、列表、加粗、链接。粘贴B站/腾讯视频的 iframe 代码可直接在文中播放。"
-
+        hint: "用 ## / ### / #### / ##### 写小标题，井号会自动转成标题且不会显示；图片请用工具栏图片按钮上传，上传后必须点 Publish 才会上线；不要在正文粘贴后台字段名（如网址短名、摘要）。"
   - name: "videos"
     label: "视频"
     folder: "content/videos"
     create: true
     delete: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+   slug: "{{slug}}"
     summary: "{{title}}"
     fields:
       - { label: "视频标题", name: "title", widget: "string" }
-      - { label: "发布日期", name: "date", widget: "date", format: "YYYY-MM-DD" }
+   
       - { label: "栏目", name: "category", widget: "select", options: ["稽查应对", "争议救济", "刑事风险", "合规实务"] }
       - { label: "平台", name: "platform", widget: "select", options: ["B站", "腾讯视频"] }
       - { label: "简介", name: "summary", widget: "text", required: false }
