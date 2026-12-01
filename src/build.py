@@ -294,34 +294,47 @@ FOOTER = '''<footer class="site-footer">
 <div class="mobile-action-bar" aria-label="快捷操作"><a href="tel:%s"><span aria-hidden="true">☎</span>电话咨询</a><a href="/contact/#wechat-contact"><span aria-hidden="true">✚</span>加微信</a><a href="/contact/"><span aria-hidden="true">▣</span>预约咨询</a></div>
 ''' % (LICENSE, ADDRESS, PHONE_TEL, PHONE_DISPLAY, EMAIL, EMAIL, FIRM, PHONE_TEL)
 def cms_articles_html(articles):
-    """把后台新写的文章渲染成 /blog/ 列表页里的条目（按栏目分组）。
+   CMS_CATEGORIES = ['稽查应对', '争议救济', '刑事风险', '合规实务']
 
-    后台发布的文章此前不会出现在专栏首页，导致"发了文章但列表页看不到"。
-    这里按 category 分组，栏目与 config.yml 的四个选项保持一致。
-    """
-    groups = {}
-    for a in articles:
-        groups.setdefault(a.get('category', '') or '其他', []).append(a)
-    if not groups:
+def article_row_html(a):
+    """单条文章列表项。日期永远由 build.py 自动生成，后台无需填写。"""
+    date = a.get('date', '') or ''
+    date_txt = fmt_date(date) if re.match(r'^\d{4}-\d{2}-\d{2}', date) else date
+    return ('<a class="post-row" href="/blog/%s/"><time datetime="%s">%s</time>'
+            '<div><h3>%s</h3><p>%s</p></div></a>' % (
+                html.escape(a.get('slug', ''), quote=True), html.escape(date, quote=True),
+                html.escape(date_txt), html.escape(a.get('title', '')),
+                html.escape(a.get('summary', ''))))
+
+def cms_rows_by_category(articles, category):
+    """只返回 <a class="post-row"> 行，用于注入已有栏目的 post-list。"""
+    items = [a for a in articles if (a.get('category', '') or '').strip() == category]
+    items.sort(key=lambda a: a.get('date', ''), reverse=True)
+    return '\n    '.join(article_row_html(a) for a in items)
+
+def cms_other_block(articles):
+    """栏目字段为空或填了其他值时的兜底区块；没有则返回空串。"""
+    others = [a for a in articles if (a.get('category', '') or '').strip() not in CMS_CATEGORIES]
+    if not others:
         return ''
-    order = ['稽查应对', '争议救济', '刑事风险', '合规实务']
-    names = [g for g in order if g in groups] + [g for g in groups if g not in order]
-    blocks = []
-    for g in names:
-        rows = []
-        for a in groups[g]:
-            date = a.get('date', '')
-            date_txt = fmt_date(date) if re.match(r'^\d{4}-\d{2}-\d{2}', date) else date
-            rows.append(
-                '<a class="post-row" href="/blog/%s/"><time datetime="%s">%s</time><div><h3>%s</h3><p>%s</p></div></a>' % (
-                    html.escape(a.get('slug', ''), quote=True), html.escape(date, quote=True),
-                    html.escape(date_txt), html.escape(a.get('title', '')),
-                    html.escape(a.get('summary', ''))))
-        blocks.append('<h2 style="margin-top:34px">%s</h2>\n  <div class="post-list">\n    %s\n  </div>' % (
-            html.escape(g), '\n    '.join(rows)))
-    return '\n  '.join(blocks)
+    others.sort(key=lambda a: a.get('date', ''), reverse=True)
+    return ('<h2 id="cat-other" style="margin-top:52px">其他</h2>\n'
+            '  <div class="post-list">\n    %s\n  </div>' %
+            '\n    '.join(article_row_html(a) for a in others))
 
-def render(rel, meta):
+def cms_articles_html(articles):
+    """兼容旧占位符 {{CMS_ARTICLES}}：按栏目输出完整区块。"""
+    if not articles:
+        return ''
+    blocks = []
+    for g in CMS_CATEGORIES:
+        rows = cms_rows_by_category(articles, g)
+        if rows:
+            blocks.append('<h2 style="margin-top:34px">%s</h2>\n  <div class="post-list">\n    %s\n  </div>' % (g, rows))
+    other = cms_other_block(articles)
+    if other:
+        blocks.append(other)
+    return '\n  '.join(blocks)
     if meta.get('body') is not None:
         body = meta['body']
     else:
