@@ -2,7 +2,7 @@
 """成都税务律师网站 - 静态多页站点生成器
 所有正文均写入 HTML 源码，不依赖 JavaScript 呈现。
 """
-import os, json, shutil, html, re, hashlib
+import os, json, shutil, html, re, hashlib, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, '..', 'dist')
