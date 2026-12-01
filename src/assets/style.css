@@ -98,7 +98,7 @@ h4{font-size:17px}
 .situation .num{font-size:11px;letter-spacing:.15em;color:var(--copper);display:block;margin-bottom:10px}
 .situation strong{display:block;font-size:15px;line-height:1.55;margin-bottom:8px}
 .situation small{color:var(--muted);font-size:12.5px}
-@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.hero-editorial{min-height:0;padding:30px 26px}.hero-editorial-main{font-size:clamp(36px,7vw,52px)}.situation-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.hero-editorial{min-height:0;padding:30px 26px}.hero-editorial-main{font-size:clamp(30px,7vw,52px)}.situation-grid{grid-template-columns:1fr}}
 
 /* ---------- Section heads ---------- */
 .section-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
