@@ -1,19 +1,18 @@
 # ============================================================
 #  Decap CMS 配置（后台认证方式：Decap Turbo）
 #
-#  上传到 GitHub 后只需要改一处：
-#    把 turbo_site_id 的 YOUR_TURBO_SITE_ID 换成 Turbo 控制台
-#    （站点 → Overview）里的那串 UUID，然后 Commit。
+#  本文件已填入本站真实的 turbo_site_id，上传到 GitHub 后无需再改。
+#  只有在更换 Turbo 站点时，才需要把下面那串 UUID 换成新站点 Overview 里的 ID。
 #  改的是本文件（src/admin/config.yml），
 #  不要改 dist/admin/config.yml —— 那是构建产物，每次构建都会被覆盖。
 # ============================================================
 
 backend:
   # 路线 A：Decap Turbo 官方托管认证（免费计划 1 站 1 席，免信用卡，永久免费）
-  # turbo_site_id 是唯一需要手填的值。repo / 代理地址等由 Turbo 后台决定，
+  # turbo_site_id 已填好；repo / 代理地址等由 Turbo 后台决定，
   # 本文件里写 repo 会被忽略（写错会报 requested repo does not match）。
   name: turbo-github
-  turbo_site_id: YOUR_TURBO_SITE_ID
+  turbo_site_id: bb4b093a-320a-4ad2-a17a-09bcff59f6fd
   branch: main
 
 # 路线 C：完全自建（自建 GitHub OAuth App + decap-proxy 部署到 Cloudflare Workers）
