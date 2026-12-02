@@ -314,3 +314,8 @@ td p{margin:0;font-size:14.5px;max-width:none}
 
 /* 空栏目不留多余分隔线（例如暂无文章的「合规实务」） */
 .post-list:empty{border-top:0}
+
+/* ---------- 小字与斜体（后台工具栏 H6 = 小字；I = 斜体） ---------- */
+.prose em,.article em{font-style:italic}
+.article .fineprint,.prose .fineprint{font-size:12.5px;line-height:1.75;color:var(--muted);margin:18px 0 0}
+.article .missing-image{display:block;padding:14px 16px;margin:18px 0;border:1px dashed var(--copper);background:var(--paper);font-size:13px;color:var(--brown)}
