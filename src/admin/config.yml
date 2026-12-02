@@ -50,7 +50,7 @@ collections:
     summary: "{{title}}"
     fields:
       - { label: "标题（建议不超过 26 字）", name: "title", widget: "string" }
-      - { label: "栏目", name: "category", widget: "select", options: ["稽查应对", "争议救济", "刑事风险", "合规实务"] }
+      - { label: "栏目", name: "category", widget: "select", options: ["稽查应对", "争议救济", "刑事风险", "合规实务", "实务观察"] }
       - label: "网址短名（英文小写字母、数字、连字符）"
         name: "slug"
         widget: "string"
