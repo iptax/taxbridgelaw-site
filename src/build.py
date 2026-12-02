@@ -73,7 +73,7 @@ PAGES = {
     frag='faq.html', og='hero-pen.webp', group='问答'),
   '/blog/': dict(
     title='律师专栏｜成都税务律师 曾太平',
-    desc='成都税务律师曾太平专栏，按稽查应对、争议救济、刑事风险、合规实务分类，梳理企业、股东与财务高管常遇到的涉税法律问题。电话 139 0823 0232。',
+    desc='成都税务律师曾太平专栏，按稽查应对、争议救济、刑事风险、合规实务、实务观察分类，梳理企业、股东与财务高管常遇到的涉税法律问题。电话 139 0823 0232。',
     h1='成都税务律师专栏：稽查应对、争议救济、刑事风险与合规实务',
     frag='blog.html', og='blog-1.webp', group='专栏'),
   '/blog/tax-audit-notice-first-step/': dict(
@@ -239,6 +239,10 @@ def jsonld_page(rel, meta):
                   'referral':'同行转介合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约',
                   'privacy':'隐私政策','tax-audit-notice-first-step':'收到税务稽查通知书怎么办',
                   'virtual-invoice-criminal-risk':'虚开发票刑事风险识别','reconsideration-or-litigation':'税务复议还是诉讼','videos':'律师视频'}
+        # 后台发布的文章没有固定中文标签，末级面包屑改用文章标题，避免把网址短名暴露在标题上方。
+        if rel.startswith('/blog/') and parts:
+            if parts[-1] not in labels and meta.get('h1'):
+                labels[parts[-1]] = meta['h1']
         for i, p in enumerate(parts, start=2):
             crumbs.append({'@type':'ListItem','position':i,'name':labels.get(p,p),
                            'item': BASE + '/' + '/'.join(parts[:i-1]) + '/'})
@@ -252,7 +256,7 @@ def faq_html(items):
     out.append('</div>')
     return '\n'.join(out)
 
-def breadcrumb(rel):
+def breadcrumb(rel, meta=None):
     if rel == '/': return ''
     parts = [p for p in rel.strip('/').split('/') if p]
     labels = {'tax-audit':'税务稽查应对','tax-dispute':'税务争议处理','tax-crime-defense':'涉税刑事辩护',
@@ -260,10 +264,15 @@ def breadcrumb(rel):
               'referral':'同行转介合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约',
               'privacy':'隐私政策','tax-audit-notice-first-step':'收到税务稽查通知书怎么办',
               'virtual-invoice-criminal-risk':'虚开发票刑事风险识别','reconsideration-or-litigation':'税务复议还是诉讼','videos':'律师视频'}
+    # 文章页末级面包屑用文章标题（必要时截断），绝不显示 /blog/ 后的网址短名。
+    if parts and rel.startswith('/blog/') and parts[-1] not in labels:
+        t = ((meta or {}).get('h1') or '').strip()
+        if t:
+            labels[parts[-1]] = t if len(t) <= 24 else t[:24] + '…'
     li = ['<li><a href="/">首页</a></li>']
     for i, p in enumerate(parts):
         href = '/' + '/'.join(parts[:i+1]) + '/'
-        li.append('<li><a href="%s">%s</a></li>' % (href, labels.get(p,p)))
+        li.append('<li><a href="%s">%s</a></li>' % (href, html.escape(labels.get(p, p))))
     return '<nav class="breadcrumb" aria-label="面包屑导航"><ol>%s</ol></nav>' % ''.join(li)
 
 HEADER = '''<a class="skip-link" href="#main">跳至正文</a>
@@ -294,7 +303,7 @@ FOOTER = '''<footer class="site-footer">
 <div class="mobile-action-bar" aria-label="快捷操作"><a href="tel:%s"><span aria-hidden="true">☎</span>电话咨询</a><a href="/contact/#wechat-contact"><span aria-hidden="true">✚</span>加微信</a><a href="/contact/"><span aria-hidden="true">▣</span>预约咨询</a></div>
 ''' % (LICENSE, ADDRESS, PHONE_TEL, PHONE_DISPLAY, EMAIL, EMAIL, FIRM, PHONE_TEL)
 
-CMS_CATEGORIES = ['稽查应对', '争议救济', '刑事风险', '合规实务']
+CMS_CATEGORIES = ['稽查应对', '争议救济', '刑事风险', '合规实务', '实务观察']
 
 def article_row_html(a):
     """单条文章列表项。日期永远由 build.py 自动生成，后台无需填写。"""
@@ -355,6 +364,10 @@ def render(rel, meta):
                          ('{{CMS_ARTICLES_CRIME}}', '刑事风险'),
                          ('{{CMS_ARTICLES_COMPLIANCE}}', '合规实务')]:
             body = body.replace(key, cms_rows_by_category(CMS_ARTICLES, cat))
+        # 第五个栏目「实务观察」为兜底板块：暂无文章时给一句说明，避免只剩一个空标题。
+        _observe = cms_rows_by_category(CMS_ARTICLES, '实务观察')
+        body = body.replace('{{CMS_ARTICLES_OBSERVE}}', _observe or (
+            '<p class="post-empty">本栏目收录不属于上述四类、仍与涉税实务相关的文章。</p>'))
         body = body.replace('{{CMS_ARTICLES_OTHER_BLOCK}}', cms_other_block(CMS_ARTICLES))
         body = body.replace('{{CMS_ARTICLES}}', cms_articles_html(CMS_ARTICLES))
     body = body.replace('{{REVIEW_NOTE}}', REVIEW_NOTE)
@@ -411,7 +424,7 @@ def render(rel, meta):
 ''' % (html.escape(meta['title']), html.escape(meta['desc']), ('<meta name="robots" content="noindex,nofollow">\n' if rel.startswith('/admin') else ''), canonical,
        'article' if meta.get('date') else 'website', html.escape(meta['title']),
        html.escape(meta['desc']), og_url, og_img, html.escape(meta['title']),
-       html.escape(meta['desc']), og_img, ld, rel, HEADER, breadcrumb(rel), body, FOOTER)
+       html.escape(meta['desc']), og_img, ld, rel, HEADER, breadcrumb(rel, meta), body, FOOTER)
     out_dir = os.path.join(DIST, rel.strip('/'))
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
@@ -442,57 +455,118 @@ def parse_frontmatter(text):
                 meta[k.strip()] = v
     return meta, body
 
+def _norm_img_src(src):
+    """把后台插图的多种写法统一成站内可直接访问的地址。
+
+    后台图片可能落成 /assets/uploads/x.png，也可能落成
+    src/assets/uploads/x.png、../../src/assets/uploads/x.png，甚至只写文件名。
+    这些相对写法在 /blog/<短名>/ 页面下都会 404，这里一律改写为
+    /assets/uploads/文件名，保证图片发布后能显示。
+    """
+    s = html.unescape(str(src or '')).strip()
+    if s.startswith('<') and s.endswith('>'):
+        s = s[1:-1]
+    s = s.strip().strip('\'"')
+    # 去掉 Markdown 图片标题（"标题"）与尾部尺寸说明
+    s = re.sub(r'\s+(["\']).*?\1\s*$', '', s).strip()
+    s = s.replace('\\', '/')
+    if not s or s.startswith('data:'):
+        return s
+    low = s.lower()
+    idx = low.find('assets/uploads/')
+    if idx != -1:
+        name = s[idx + len('assets/uploads/'):].split('?')[0].split('#')[0]
+        return '/assets/uploads/' + name
+    if s.startswith('/') or s.startswith('http://') or s.startswith('https://'):
+        return s
+    if re.search(r'\.(png|jpe?g|webp|gif|svg|avif)$', low.split('?')[0]):
+        return '/assets/uploads/' + s.split('/')[-1]
+    return s
+
+
+def normalize_raw_img(text):
+    """正文里若混入 HTML <img> 标签，转成 Markdown 图片语法，避免被转义成文字。"""
+    def rep(m):
+        tag = m.group(0)
+        src = re.search(r'src\s*=\s*["\']([^"\']+)["\']', tag, re.I)
+        if not src:
+            return ''
+        alt = re.search(r'alt\s*=\s*["\']([^"\']*)["\']', tag, re.I)
+        return '![%s](%s)' % (alt.group(1) if alt else '', src.group(1))
+    return re.sub(r'<img\b[^>]*>', rep, text or '', flags=re.I)
+
+
 def md_to_html(text):
-    """极简 Markdown 渲染：标题/段落/列表/引用/加粗/链接/代码/视频嵌入。
-    仅用于本站后台写作，避免引入第三方依赖。"""
-    import re as _re
+    """极简 Markdown 渲染：标题/段落/列表/引用/加粗/链接/代码/图片/视频嵌入。
+    仅用于本站后台写作，避免引入第三方依赖。
+
+    段落以空行为界；同一段落内的单个换行输出 <br>，
+    这样无论后台用的是回车分段还是软换行，正文都不会被并成一大段。
+    """
     lines = text.splitlines()
     out, i, n = [], 0, len(lines)
+
     def inline(s):
+        imgs = []
+
+        def stash(m):
+            imgs.append('<img src="%s" alt="%s" loading="lazy" '
+                        'style="max-width:100%%;height:auto;display:block;margin:22px auto">' % (
+                            html.escape(_norm_img_src(m.group(2)), quote=True),
+                            html.escape(m.group(1), quote=True)))
+            return '\x00%d\x00' % (len(imgs) - 1)
+
+        # 图片必须先占位，否则 ![alt](src) 会被当成普通链接渲染成文字。
+        s = re.sub(r'!\[([^\]]*)\]\(\s*([^()]+?)\s*\)', stash, s)
         s = html.escape(s)
-        # 图片必须在链接之前替换，否则 ![alt](src) 会被当成普通链接渲染成文字。
-        s = _re.sub(r'!\[([^\]]*)\]\(([^)]+)\)',
-                    r'<img src="\2" alt="\1" loading="lazy" style="max-width:100%;height:auto;display:block;margin:22px auto">', s)
-        s = _re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
-        s = _re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', s)
-        s = _re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2" rel="noopener">\1</a>', s)
+        s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
+        s = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', s)
+        s = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2" rel="noopener">\1</a>', s)
+        s = re.sub(r'\x00(\d+)\x00', lambda m: imgs[int(m.group(1))], s)
         return s
+
     while i < n:
         ln = lines[i].rstrip()
         if not ln.strip():
             i += 1; continue
         if 'player.bilibili.com' in ln or 'v.qq.com/iframe' in ln:
-            m = _re.search(r'src="([^"]+)"', ln)
+            m = re.search(r'src="([^"]+)"', ln)
             if m:
                 out.append('<div class="video-embed"><iframe src="%s" title="视频" loading="lazy" '
                            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" '
                            'allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>' % html.escape(m.group(1), quote=True))
                 i += 1; continue
-        m_img = _re.match(r'^\s*!\[([^\]]*)\]\(([^)]+)\)\s*$', ln)
+        m_img = re.match(r'^\s*!\[([^\]]*)\]\(\s*([^()]+?)\s*\)\s*$', ln)
         if m_img:
-            out.append('<p><img src="%s" alt="%s" loading="lazy" '
-                       'style="max-width:100%%;height:auto;display:block;margin:22px auto"></p>' % (
-                           html.escape(m_img.group(2), quote=True), html.escape(m_img.group(1))))
+            out.append('<p>%s</p>' % inline(m_img.group(0).strip()))
             i += 1; continue
-        m = _re.match(r'^(#{2,6})\s+(.*)', ln)
+        if re.fullmatch(r'\s*([-*_])\s*\1\s*\1[\s\-*_]*', ln):
+            out.append('<hr>')
+            i += 1; continue
+        m = re.match(r'^(#{1,6})\s+(.*)', ln)
         if m:
-            lvl = len(m.group(1)); out.append('<h%d>%s</h%d>' % (lvl, inline(m.group(2)), lvl)); i += 1; continue
+            lvl = max(2, len(m.group(1)))  # 单个 # 也降为 h2，避免与页面 h1 重复
+            out.append('<h%d>%s</h%d>' % (lvl, inline(m.group(2)), lvl)); i += 1; continue
         if ln.lstrip().startswith('>'):
             out.append('<blockquote><p>%s</p></blockquote>' % inline(ln.lstrip()[1:].strip())); i += 1; continue
-        if _re.match(r'^\s*([-*]|\d+\.)\s+', ln):
-            ordered = bool(_re.match(r'^\s*\d+\.\s+', ln))
+        if re.match(r'^\s*([-*]|\d+\.)\s+', ln):
+            ordered = bool(re.match(r'^\s*\d+\.\s+', ln))
             items = []
-            while i < n and _re.match(r'^\s*([-*]|\d+\.)\s+', lines[i]):
-                items.append(_re.sub(r'^\s*([-*]|\d+\.)\s+', '', lines[i]).strip())
+            while i < n and re.match(r'^\s*([-*]|\d+\.)\s+', lines[i]):
+                items.append(re.sub(r'^\s*([-*]|\d+\.)\s+', '', lines[i]).strip())
                 i += 1
             tag = 'ol' if ordered else 'ul'
             out.append('<%s>%s</%s>' % (tag, ''.join('<li>%s</li>' % inline(x) for x in items), tag)); continue
         para = [ln]
         i += 1
-        while i < n and lines[i].strip() and not _re.match(r'^(#{2,6})\s|^\s*([-*]|\d+\.)\s|^\s*>|^\s*!\[[^\]]*\]\([^)]+\)\s*$', lines[i]) \
+        while i < n and lines[i].strip() \
+                and not re.match(r'^(#{1,6})\s', lines[i]) \
+                and not re.match(r'^\s*([-*]|\d+\.)\s+', lines[i]) \
+                and not lines[i].lstrip().startswith('>') \
+                and not re.match(r'^\s*!\[[^\]]*\]\([^)]+\)\s*$', lines[i]) \
                 and 'player.bilibili.com' not in lines[i] and 'v.qq.com/iframe' not in lines[i]:
             para.append(lines[i].rstrip()); i += 1
-        out.append('<p>%s</p>' % inline(' '.join(para)))
+        out.append('<p>%s</p>' % '<br>'.join(inline(x) for x in para))
     return '\n'.join(out)
 
 # 中文常用字 → 拼音首字母映射（覆盖涉税法律文章高频用字）。
@@ -621,19 +695,47 @@ def derive_date(meta, filename, path):
     except Exception:
         return datetime.date.today().isoformat()
 
-def sanitize_cms_body(text, slug=''):
-    """清除误粘进正文的后台字段名与遗留占位符，避免出现在标题上方。"""
+FIELD_LABEL_RE = re.compile(r'^(网址短名|网址|短名|栏目|发布日期|发布时间|封面图|标签)')
+# 带括号提示的字段名，例如「摘要（约 50 字）：…」「标题（建议不超过 26 字）：…」。
+# 单独一个「摘要：」不算字段名——那可能是文章自己的摘要段落，必须保留。
+FIELD_HINT_RE = re.compile(r'^(摘要|标题|正文|内容)\s*[（(]')
+
+def sanitize_cms_body(text, slug='', title=''):
+    """清除误粘进正文的后台字段名与遗留占位符，同时**保留空行**。
+
+    空行是段落分隔符：旧版把空行一并删掉，正文会被合并成一整段
+    （表现为「发布后不分段」），所以这里空行必须原样保留。
+    """
     kept = []
     for ln in (text or '').splitlines():
         s = ln.strip().replace('{{DATE_TAG}}', '').strip()
         if not s:
+            kept.append('')
             continue
-        if re.match(r'^(网址短名|摘要（约|栏目|发布日期|标题（建议)', s) and ('：' in s or ':' in s):
+        # 去掉 Markdown 修饰后再判断，防止把 **网址短名：xxx** 这类写法漏掉
+        plain = re.sub(r'^[#>*\-\s]+', '', s)
+        plain = re.sub(r'[*_`]', '', plain).strip()
+        strict = plain.strip('：:（）()［］[]「」“”"\'').strip()
+        # 1) 后台字段名行，例如「网址短名：tax-late-fee-defense」「摘要（约 50 字）：……」
+        if (FIELD_LABEL_RE.match(plain) or FIELD_HINT_RE.match(plain)) and re.search(r'[：:（(]', plain[:18]):
             continue
-        if slug and s.lower() == slug.lower():
+        # 2) 单独一行、只写了英文短名（或与本文短名相同）的行
+        if re.fullmatch(r'[A-Za-z0-9]+(?:[-_/][A-Za-z0-9]+)*', strict):
+            if slug and strict.lower() == slug.lower():
+                continue
+            if '-' in strict and len(strict) <= 60 and re.search(r'[a-z]{3}', strict):
+                continue
+        # 3) 单独一行只重复了文章标题（标题字段被误粘进正文）
+        if title and strict == title.strip():
             continue
         kept.append(ln)
-    return '\n'.join(kept)
+    # 折叠连续空行，避免正文开头/结尾残留多余留白
+    out = []
+    for ln in kept:
+        if not ln.strip() and (not out or not out[-1].strip()):
+            continue
+        out.append(ln)
+    return '\n'.join(out).strip('\n')
 
 def load_site_content():
     """优先读取内容目录（Decap CMS 写入的 Markdown），兼容旧 site-content.json。"""
@@ -653,7 +755,7 @@ def load_site_content():
                 meta.setdefault('modified', date)
                 articles.append({'slug': slug, 'file': fn, 'title': meta.get('title', ''), 'date': date,
                                  'category': meta.get('category', ''), 'summary': meta.get('summary', ''),
-                                 'body': md_to_html(sanitize_cms_body(body, slug))})
+                                 'body': md_to_html(sanitize_cms_body(normalize_raw_img(body), slug, meta.get('title', '')))})
             except Exception as e:
                 print('skip article', fn, e)
     if os.path.isdir(vids_dir):
@@ -920,7 +1022,7 @@ Sitemap: %s/sitemap.xml
     '- 律师介绍：%s/lawyer/ — 资质、专业领域与代表性案例' % BASE,
     '- 同行转介：%s/referral/ — 适合转介的案件类型与分工流程' % BASE,
     '- 常见问题：%s/faq/ — 稽查、争议、刑事与合作方式分组问答' % BASE,
-    '- 律师专栏：%s/blog/ — 稽查应对、争议救济、刑事风险、合规实务四类文章' % BASE,
+    '- 律师专栏：%s/blog/ — 稽查应对、争议救济、刑事风险、合规实务、实务观察五类文章' % BASE,
     '- 联系预约：%s/contact/ — 表单、电话、微信二维码与办公地址' % BASE,
     '- 隐私政策：%s/privacy/ — 信息收集与使用说明' % BASE,
 ])
