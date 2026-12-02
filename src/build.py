@@ -2,7 +2,7 @@
 """成都税务律师网站 - 静态多页站点生成器
 所有正文均写入 HTML 源码，不依赖 JavaScript 呈现。
 """
-import os, json, shutil, html, re, hashlib, datetime
+import os, json, shutil, html, re, hashlib, datetime, urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, '..', 'dist')
@@ -264,11 +264,10 @@ def breadcrumb(rel, meta=None):
               'referral':'同行转介合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约',
               'privacy':'隐私政策','tax-audit-notice-first-step':'收到税务稽查通知书怎么办',
               'virtual-invoice-criminal-risk':'虚开发票刑事风险识别','reconsideration-or-litigation':'税务复议还是诉讼','videos':'律师视频'}
-    # 文章页末级面包屑用文章标题（必要时截断），绝不显示 /blog/ 后的网址短名。
-    if parts and rel.startswith('/blog/') and parts[-1] not in labels:
-        t = ((meta or {}).get('h1') or '').strip()
-        if t:
-            labels[parts[-1]] = t if len(t) <= 24 else t[:24] + '…'
+    # 文章页不再输出末级面包屑：既不露出网址短名，也不在标题上方重复一小段标题。
+    # 只保留「首页 / 律师专栏」两级，分隔符不再多出一条斜线。
+    if rel.startswith('/blog/') and len(parts) > 1:
+        parts = parts[:-1]
     li = ['<li><a href="/">首页</a></li>']
     for i, p in enumerate(parts):
         href = '/' + '/'.join(parts[:i+1]) + '/'
@@ -455,6 +454,9 @@ def parse_frontmatter(text):
                 meta[k.strip()] = v
     return meta, body
 
+# 图片语法：允许文件名里出现一层括号（后台上传的中文文件名常带 (1)、(2)）。
+IMG_PATTERN = r'!\[([^\]]*)\]\(\s*((?:[^()]|\([^()]*\))+)\s*\)'
+
 def _norm_img_src(src):
     """把后台插图的多种写法统一成站内可直接访问的地址。
 
@@ -470,6 +472,7 @@ def _norm_img_src(src):
     # 去掉 Markdown 图片标题（"标题"）与尾部尺寸说明
     s = re.sub(r'\s+(["\']).*?\1\s*$', '', s).strip()
     s = s.replace('\\', '/')
+    s = urllib.parse.unquote(s)
     if not s or s.startswith('data:'):
         return s
     low = s.lower()
@@ -517,10 +520,15 @@ def md_to_html(text):
             return '\x00%d\x00' % (len(imgs) - 1)
 
         # 图片必须先占位，否则 ![alt](src) 会被当成普通链接渲染成文字。
-        s = re.sub(r'!\[([^\]]*)\]\(\s*([^()]+?)\s*\)', stash, s)
+        s = re.sub(IMG_PATTERN, stash, s)
         s = html.escape(s)
         s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
+        # 小字标记与删除线（[[small]] 由后台「小字」提示使用）
+        s = re.sub(r'\[\[small\]\](.*?)\[\[/small\]\]', r'<small>\1</small>', s)
+        s = re.sub(r'~~([^~]+)~~', r'<del>\1</del>', s)
         s = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', s)
+        # 斜体：后台工具栏 I 写入 *文字*；旧版只处理 **粗体**，导致免责声明的星号原样显示。
+        s = re.sub(r'(?<!\*)\*([^*\n]+)\*(?!\*)', r'<em>\1</em>', s)
         s = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2" rel="noopener">\1</a>', s)
         s = re.sub(r'\x00(\d+)\x00', lambda m: imgs[int(m.group(1))], s)
         return s
@@ -529,6 +537,9 @@ def md_to_html(text):
         ln = lines[i].rstrip()
         if not ln.strip():
             i += 1; continue
+        # 单独一行的斜线/竖线等残留符号：后台误粘或编辑器自动补齐的，直接丢弃。
+        if re.fullmatch(r'[\s/／\\|·]{1,8}', ln):
+            i += 1; continue
         if 'player.bilibili.com' in ln or 'v.qq.com/iframe' in ln:
             m = re.search(r'src="([^"]+)"', ln)
             if m:
@@ -536,7 +547,7 @@ def md_to_html(text):
                            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" '
                            'allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>' % html.escape(m.group(1), quote=True))
                 i += 1; continue
-        m_img = re.match(r'^\s*!\[([^\]]*)\]\(\s*([^()]+?)\s*\)\s*$', ln)
+        m_img = re.match(r'^\s*' + IMG_PATTERN + r'\s*$', ln)
         if m_img:
             out.append('<p>%s</p>' % inline(m_img.group(0).strip()))
             i += 1; continue
@@ -545,8 +556,15 @@ def md_to_html(text):
             i += 1; continue
         m = re.match(r'^(#{1,6})\s+(.*)', ln)
         if m:
-            lvl = max(2, len(m.group(1)))  # 单个 # 也降为 h2，避免与页面 h1 重复
-            out.append('<h%d>%s</h%d>' % (lvl, inline(m.group(2)), lvl)); i += 1; continue
+            n_hash = len(m.group(1))
+            content = inline(m.group(2))
+            if n_hash >= 6:
+                # 后台工具栏的 H6 即为「小字」：免责声明等小号字用 ######，输出细体小字段落。
+                out.append('<p class="fineprint">%s</p>' % content)
+            else:
+                lvl = max(2, n_hash)  # 单个 # 也降为 h2，避免与页面 h1 重复
+                out.append('<h%d>%s</h%d>' % (lvl, content, lvl))
+            i += 1; continue
         if ln.lstrip().startswith('>'):
             out.append('<blockquote><p>%s</p></blockquote>' % inline(ln.lstrip()[1:].strip())); i += 1; continue
         if re.match(r'^\s*([-*]|\d+\.)\s+', ln):
@@ -563,7 +581,7 @@ def md_to_html(text):
                 and not re.match(r'^(#{1,6})\s', lines[i]) \
                 and not re.match(r'^\s*([-*]|\d+\.)\s+', lines[i]) \
                 and not lines[i].lstrip().startswith('>') \
-                and not re.match(r'^\s*!\[[^\]]*\]\([^)]+\)\s*$', lines[i]) \
+                and not re.match(r'^\s*' + IMG_PATTERN + r'\s*$', lines[i]) \
                 and 'player.bilibili.com' not in lines[i] and 'v.qq.com/iframe' not in lines[i]:
             para.append(lines[i].rstrip()); i += 1
         out.append('<p>%s</p>' % '<br>'.join(inline(x) for x in para))
@@ -735,6 +753,11 @@ def sanitize_cms_body(text, slug='', title=''):
         if not ln.strip() and (not out or not out[-1].strip()):
             continue
         out.append(ln)
+    # 文末残留的斜线/破折号等装饰符号（后台上传时并没有，是编辑器补出来的）
+    while out and re.fullmatch(r'[\s/／\\|·—\-_*<>]+', out[-1].strip()):
+        out.pop()
+    while out and not out[-1].strip():
+        out.pop()
     return '\n'.join(out).strip('\n')
 
 def load_site_content():
@@ -829,6 +852,55 @@ def clean_stale_article_pages(live_slugs):
     if removed:
         print('cleaned stale article pages:', ', '.join(removed))
 
+def prepare_article_images(articles):
+    """确保正文引用的 /assets/uploads/ 图片在发布目录里真的存在。
+
+    后台插图可能被提交到 src/assets/uploads 之外的位置，文件名也可能带空格/括号。
+    这里按文件名在 src/ 与 content/ 下兜底查找并复制到 uploads；
+    确实找不到时把破图图标换成清晰的文字提示，便于回到后台重传。
+    """
+    upload_src = os.path.join(ASSETS_SRC, 'uploads')
+    upload_dist = os.path.join(DIST, 'assets', 'uploads')
+    os.makedirs(upload_src, exist_ok=True)
+    os.makedirs(upload_dist, exist_ok=True)
+    searched = []
+    for base in (ROOT, os.path.join(ROOT, '..', 'content')):
+        if not os.path.isdir(base):
+            continue
+        for r, dirs, files in os.walk(base):
+            dirs[:] = [d for d in dirs if d != '__pycache__']
+            for f in files:
+                if re.search(r'\.(png|jpe?g|webp|gif|svg|avif)$', f, re.I):
+                    searched.append(os.path.join(r, f))
+    for a in articles:
+        body = a.get('body', '')
+        for raw in re.findall(r'<img\s+src="/assets/uploads/([^"]+)"', body):
+            name = urllib.parse.unquote(raw).split('/')[-1]
+            if not name:
+                continue
+            dst = os.path.join(upload_src, name)
+            if os.path.exists(dst):
+                continue
+            hit = next((p for p in searched if os.path.basename(p) == name), None)
+            if hit:
+                try:
+                    shutil.copy2(hit, dst)
+                except OSError:
+                    pass  # 只读构建环境下 src 不可写也无妨，dist 有即可
+                try:
+                    shutil.copy2(hit, os.path.join(upload_dist, name))
+                    print('  [图片兜底] %s -> /assets/uploads/%s' % (os.path.relpath(hit, ROOT), name))
+                except OSError as exc:
+                    print('  [图片复制失败] %s：%s' % (name, exc))
+            else:
+                print('  [图片缺失] 文章 %s 引用 %s，仓库中未找到；请在后台重传并 Publish。'
+                      % (a.get('slug', ''), name))
+                a['body'] = re.sub(
+                    r'<img\s+src="/assets/uploads/' + re.escape(raw) + r'"[^>]*>',
+                    '<span class="missing-image">图片缺失：%s（请在后台重新上传并 Publish）</span>' % html.escape(name),
+                    a['body'])
+
+
 def main():
     os.makedirs(DIST, exist_ok=True)
     os.makedirs(os.path.join(DIST, 'assets'), exist_ok=True)
@@ -849,6 +921,7 @@ def main():
     content = load_site_content()
     global CMS_ARTICLES
     CMS_ARTICLES = content['articles']
+    prepare_article_images(CMS_ARTICLES)
     for a in content['articles']:
         slug = a.get('slug', '')
         if not slug or not re.match(r'^[a-z0-9][a-z0-9-]*$', slug): continue
