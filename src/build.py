@@ -18,6 +18,7 @@ NAME = '曾太平'
 FIRM = '上海中联（成都）律师事务所'
 PHONE_DISPLAY = '139 0823 0232'
 PHONE_TEL = '+8613908230232'
+PHONE_DISPLAY_EN = '+86 ' + PHONE_DISPLAY
 EMAIL = 'taiping.zeng@sgla.com'
 ADDRESS = '四川省成都市金牛区蜀西路42号三泰魔方B1栋5-7层'
 LICENSE = '15101200510622281'
@@ -514,7 +515,7 @@ EN_HEADER = '''<a class="skip-link" href="#main">Skip to content</a>
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true"><nav aria-label="Mobile navigation">
     <a href="/en/tax-audit/">Tax Audit Response</a><a href="/en/tax-dispute/">Tax Dispute Resolution</a><a href="/en/tax-crime-defense/">Tax-Related Criminal Defense</a><a href="/en/tax-compliance/">Corporate Tax Compliance</a><a href="/en/cross-border-tax/">Cross-Border Tax Compliance</a><a href="/en/lawyer/">Attorney Zeng Taiping</a><a href="/en/faq/">FAQ</a><a href="/en/contact/">Contact &amp; Appointment</a><a class="lang-link" href="%%ZH_HOME%%" lang="zh-CN">中文版</a>
   </nav><a class="btn btn-copper" href="/en/contact/">Book a consultation</a><a class="mobile-phone" href="tel:%s">Call %s</a></div>
-</header>''' % (PHONE_TEL, PHONE_DISPLAY, PHONE_TEL, PHONE_DISPLAY)
+</header>''' % (PHONE_TEL, PHONE_DISPLAY_EN, PHONE_TEL, PHONE_DISPLAY_EN)
 
 EN_FOOTER = '''<footer class="site-footer">
   <div class="footer-top">
@@ -527,7 +528,7 @@ EN_FOOTER = '''<footer class="site-footer">
   <div class="footer-bottom"><span>© Chengdu Tax Lawyer · %s · <a class="lang-link" href="%%ZH_HOME%%" lang="zh-CN">中文版</a></span></div>
 </footer>
 <div class="mobile-action-bar" aria-label="Quick actions"><a href="tel:%s"><span aria-hidden="true">☎</span>Call</a><a href="/en/contact/"><span aria-hidden="true">▣</span>Book</a></div>
-''' % (LICENSE, ADDRESS, PHONE_TEL, PHONE_DISPLAY, EMAIL, EMAIL, FIRM_EN, PHONE_TEL)
+''' % (LICENSE, ADDRESS, PHONE_TEL, PHONE_DISPLAY_EN, EMAIL, EMAIL, FIRM_EN, PHONE_TEL)
 
 CMS_CATEGORIES = ['稽查应对', '争议救济', '刑事风险', '合规实务', '实务观察']
 
@@ -647,8 +648,8 @@ def render(rel, meta):
         hreflang += '<link rel="alternate" hreflang="x-default" href="%s/">\n' % BASE
         site_name = 'Chengdu Tax Lawyer'
         html_lang = 'en'
-        header = EN_HEADER.replace('%%ZH_HOME%%', BASE + alt_path if alt_path else BASE + '/')
-        footer = EN_FOOTER.replace('%%ZH_HOME%%', BASE + alt_path if alt_path else BASE + '/')
+        header = EN_HEADER.replace('%ZH_HOME%', BASE + alt_path if alt_path else BASE + '/')
+        footer = EN_FOOTER.replace('%ZH_HOME%', BASE + alt_path if alt_path else BASE + '/')
         crumb = en_breadcrumb(rel, meta)
         site_stats = '' if rel.startswith('/admin/') else '<script src="/assets/stats.js" defer></script>\n'
     else:
