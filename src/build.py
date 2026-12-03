@@ -62,9 +62,9 @@ PAGES = {
     h1='曾太平律师：律师与税务师双资格，专注涉税法律事务20年以上',
     frag='lawyer.html', og='hero-pen.webp', group='律师'),
   '/referral/': dict(
-    title='同行合作合作｜成都税务律师 曾太平',
+    title='同行合作｜成都税务律师 曾太平',
     desc='成都税务律师曾太平接受同行合作涉税案件，明确案件类型、分工方式、资料交接流程并尊重原代理关系。上海中联（成都）律师事务所，电话 139 0823 0232。',
-    h1='同行合作合作：涉税稽查、争议与刑事案件的协同办案方式',
+    h1='同行合作：涉税稽查、争议与刑事案件的协同办案方式',
     frag='referral.html', og='hero-pen.webp', group='合作'),
   '/faq/': dict(
     title='涉税法律常见问题｜成都税务律师 曾太平',
@@ -104,6 +104,61 @@ PAGES = {
     desc='成都税务律师网站隐私政策，说明联系表单收集的信息、使用目的、保存方式、微信与电话沟通的保密原则及联系方式。律所邮箱 taiping.zeng@sgla.com。',
     h1='隐私政策：您提交的信息如何被使用与保护',
     frag='privacy.html', og='hero-pen.webp', group='隐私'),
+}
+
+# ---------------------------------------------------------------- 英文版页面元数据
+FIRM_EN = 'SGLA LAW FIRM'
+EN_PAGES = {
+  '/en/': dict(
+    title='Chengdu Tax Lawyer Zeng Taiping | Tax Audits, Disputes & Criminal Defense',
+    desc='Zeng Taiping, a Chengdu tax lawyer qualified as both lawyer and tax accountant, with over 20 years in practice, advises businesses, shareholders and finance leaders in Chengdu and Sichuan on tax audits, tax disputes and tax-related criminal cases. Call +86 139 0823 0232.',
+    h1='A Chengdu tax lawyer for businesses, shareholders and finance leaders facing tax audits, tax disputes and tax-related criminal cases',
+    frag='en/home.html', og='hero-pen.webp', group='首页', lang='en'),
+  '/en/tax-audit/': dict(
+    title='Tax Audit Response | Chengdu Tax Lawyer Zeng Taiping',
+    desc='Chengdu tax lawyer Zeng Taiping advises businesses, shareholders and finance leaders during tax authority examinations — from the scope of the notice to books, transaction records, written submissions and communication. Over 20 years in practice. Call +86 139 0823 0232.',
+    h1='Tax audit response in Chengdu: how a business should respond to a tax inspection notice',
+    frag='en/tax-audit.html', og='blog-1.webp', group='稽查', lang='en'),
+  '/en/tax-dispute/': dict(
+    title='Tax Dispute Resolution | Chengdu Tax Lawyer Zeng Taiping',
+    desc='Chengdu tax dispute lawyer Zeng Taiping handles administrative reconsideration and litigation over tax assessments and penalties, building evidence around findings of fact, the tax base and procedure. Serving businesses in Chengdu and Sichuan. Call +86 139 0823 0232.',
+    h1='Chengdu tax dispute lawyer: how to seek relief from a tax assessment or penalty',
+    frag='en/tax-dispute.html', og='blog-3.webp', group='争议', lang='en'),
+  '/en/tax-crime-defense/': dict(
+    title='Tax-Related Criminal Defense | Chengdu Tax Lawyer Zeng Taiping',
+    desc='Chengdu tax crime defense lawyer Zeng Taiping handles cases of falsified VAT invoices, tax evasion and export tax refund fraud, protecting corporate and individual interests when liability is intertwined. Call +86 139 0823 0232.',
+    h1='Chengdu tax criminal defense: protecting lawful interests when corporate and individual liability intersect',
+    frag='en/tax-crime-defense.html', og='blog-2.webp', group='刑事', lang='en'),
+  '/en/tax-compliance/': dict(
+    title='Corporate Tax Compliance & Planning | Chengdu Tax Lawyer Zeng Taiping',
+    desc='Chengdu corporate tax compliance lawyer Zeng Taiping maps transaction, invoice and payment flows for businesses in Chengdu and Sichuan, identifying legal risk in share transfers and tax planning. Lawyer and tax accountant. Call +86 139 0823 0232.',
+    h1='Chengdu corporate tax compliance: identifying tax risk in transactions and invoices before an audit',
+    frag='en/tax-compliance.html', og='card-04.webp', group='合规', lang='en'),
+  '/en/cross-border-tax/': dict(
+    title='Cross-Border Tax Compliance | Chengdu Tax Lawyer Zeng Taiping',
+    desc='Chengdu cross-border tax lawyer Zeng Taiping helps businesses map non-resident enterprise tax, tax recordation for cross-border payments and foreign-related filing duties. Lawyer and tax accountant. Call +86 139 0823 0232.',
+    h1='Chengdu cross-border tax lawyer: clarifying filing duties for foreign-related transactions and cross-border payments',
+    frag='en/cross-border-tax.html', og='card-05.webp', group='合规', lang='en'),
+  '/en/lawyer/': dict(
+    title='Attorney Zeng Taiping | Chengdu Tax Lawyer',
+    desc='Attorney Zeng Taiping, lawyer at SGLA LAW FIRM, Chengdu, member of the SGLA Fiscal & Tax Law Committee and the China Certified Tax Agents Association, also a tax accountant and patent agent, with over 20 years focused on tax law. Call +86 139 0823 0232.',
+    h1='Attorney Zeng Taiping: lawyer and tax accountant, focused on tax law for over 20 years',
+    frag='en/lawyer.html', og='hero-pen.webp', group='律师', lang='en'),
+  '/en/referral/': dict(
+    title='Co-Counsel Cooperation | Chengdu Tax Lawyer Zeng Taiping',
+    desc='Chengdu tax lawyer Zeng Taiping accepts tax-related co-counsel matters from fellow lawyers, with clear case types, division of work, document handover and respect for the original representation. SGLA LAW FIRM. Call +86 139 0823 0232.',
+    h1='Co-counsel cooperation: how tax audit, dispute and criminal cases are handled together',
+    frag='en/referral.html', og='hero-pen.webp', group='合作', lang='en'),
+  '/en/faq/': dict(
+    title='Tax Law FAQ | Chengdu Tax Lawyer Zeng Taiping',
+    desc='Chengdu tax lawyer Zeng Taiping answers common questions on audit recovery periods, the reconsideration prerequisite, reconsideration and litigation deadlines, tax evasion exemptions and falsified invoice offences. Call +86 139 0823 0232.',
+    h1='Tax law frequently asked questions: audits, disputes, criminal exposure and cooperation',
+    frag='en/faq.html', og='hero-pen.webp', group='问答', lang='en'),
+  '/en/contact/': dict(
+    title='Contact & Book a Consultation | Chengdu Tax Lawyer Zeng Taiping',
+    desc='Contact Chengdu tax lawyer Zeng Taiping: +86 139 0823 0232, office in Jinniu District, Chengdu. Serving businesses, shareholders and finance leaders in Chengdu and Sichuan on tax law matters.',
+    h1='Contact and appointment: start with what matters most right now',
+    frag='en/contact.html', og='hero-pen.webp', group='联系', lang='en'),
 }
 
 # ---------------------------------------------------------------- FAQ 数据
@@ -168,13 +223,137 @@ GLOBAL_FAQ = [
  ('合作方式', '同行合作的案件如何衔接？', '先确认现有代理范围、案件阶段与资料交接方式，再围绕涉税问题明确分工。我们会尊重原代理关系，只就约定的涉税事项开展工作，不替代原代理律师的整体服务。'),
 ]
 
+# ---------------------------------------------------------------- 英文版 FAQ 数据
+EN_SERVICE_FAQS = {
+ '/en/tax-audit/': [
+  ('After receiving a Tax Inspection Notice, what should a business do first?', 'Check the scope of the examination, the period involved, the matters examined and the deadline for providing documents as stated in the notice, and designate a single communication channel. Do not rush into a unified position beforehand. You can start with the notice, the filings and the key contracts; the specific time requirements are governed by what the document states.'),
+  ('How many years does a tax audit usually cover?', 'Under Article 52 of the Law on the Administration of Tax Collection, where tax was underpaid due to the tax authority\'s responsibility, it may be recovered within three years without a late payment surcharge; where it was underpaid due to a taxpayer\'s calculation error or similar mistake, the general recovery period is three years, extended to five in special cases; tax evasion, refusal to pay tax and tax fraud are not subject to these limits. Establish the reason the tax was underpaid first.'),
+  ('Can a company make a voluntary self-correction payment during an audit?', 'Yes, but the timing, scope and wording affect how the matter is characterized and how the late payment surcharge is calculated. Generally, check the period and the differences in the books first, then decide whether and how to submit a self-check statement; where tax evasion may be found, fix the transaction facts before proceeding.'),
+  ('If a shareholder or finance leader is investigated personally, can the company handle it together?', 'Yes. Matters involving individuals are often linked to company transactions, internal approvals or financial execution. We look at the company\'s records and the individual\'s procedural position together, identify separately what each needs to explain, preserve and respond to, and avoid contradictory statements.'),
+  ('What materials are generally needed for a tax audit response?', 'Typically the notice, tax returns for the period under examination, ledgers and vouchers, contracts, invoices, bank payment records, internal approval documents and relevant communications. If materials are incomplete, you can first explain the stage and deadline and then add items against a list.'),
+ ],
+ '/en/tax-dispute/': [
+  ('Can I sue directly if I disagree with a tax assessment?', 'No. In a tax payment dispute you must first pay the tax and late payment surcharge or provide corresponding security, obtain the tax authority\'s confirmation and apply for administrative reconsideration; only if you disagree with the reconsideration decision may you bring an administrative lawsuit. This prerequisite is based on Article 88 of the Law on the Administration of Tax Collection.'),
+  ('What can I do if I disagree with a tax penalty?', 'For an administrative penalty decision you may apply for administrative reconsideration or bring an administrative lawsuit directly in court; unlike tax payment disputes, penalty disputes do not require reconsideration first. The deadline is as stated in the document; see Article 88 of the Law on the Administration of Tax Collection.'),
+  ('What are the deadlines for reconsideration and litigation?', 'Generally, an application for administrative reconsideration must be made within 60 days from the date you became aware of the administrative act; a lawsuit after disagreeing with a reconsideration decision must generally be brought within 15 days of receiving that decision; a direct lawsuit is generally within six months from the date you knew or should have known of the act. The starting point depends on when the document was served.'),
+  ('How does "providing security" work in the reconsideration prerequisite?', 'Under Article 88 of the Law on the Administration of Tax Collection and its implementing rules, tax security must be confirmed by the tax authority; the form, amount and confirmation procedure follow the requirements of the competent authority and what the document states.'),
+  ('What evidence is needed in a tax dispute?', 'Chiefly materials showing that the transaction actually occurred, how the tax base was formed and whether procedure was followed: contracts, delivery records, invoices, payment records, books, returns, tax documents and proof of service, as well as prior written communications with the tax authority.'),
+ ],
+ '/en/tax-crime-defense/': [
+  ('Can criminal liability still arise after paying the tax?', 'Article 201(4) of the Criminal Law provides that after a tax authority issues a recovery notice, full payment of the tax, the late payment surcharge and any administrative penalty means no criminal liability is pursued; except where the person received a criminal penalty or two or more administrative penalties for tax evasion within five years. Judicial Interpretation No. 4 (2024) further clarifies the pre-filing payment period, applied in light of the stage of the case.'),
+  ('What constitutes the offence of falsifying special VAT invoices?', 'Under Article 205 of the Criminal Law and Article 10 of Judicial Interpretation No. 4 (2024), invoicing without an actual transaction, invoicing above the actual creditable amount, invoicing through a fabricated counterparty, or altering invoice electronic data may constitute the offence; invoicing to inflate performance, obtain financing or secure loans without intent to fraudulently claim tax credits and without causing tax loss is not punished under this offence. The focus is on whether there was a real transaction and an intent to fraudulently claim tax credits.'),
+  ('What constitutes the offence of fraudulent export tax refunds?', 'Under Article 204 of the Criminal Law and Article 7 of Judicial Interpretation No. 4 (2024), false declarations or other fraudulent means include using illegally obtained invoices to claim refunds, declaring untaxed business as taxed, using another party\'s export business, fabricating export details, or using forged documents to invent export facts. A refund of RMB 100,000 or more is "relatively large"; RMB 500,000 and RMB 5,000,000 are "large" and "especially large" (Article 8), based on the verified amount.'),
+  ('If a finance leader is summoned by police, will the company be investigated too?', 'Possibly. Whether the finance leader bears personal responsibility is generally assessed by whether they took part in decisions, directly carried out the conduct, and their role and authority; whether the company constitutes a corporate crime is assessed separately. Job descriptions and approval records should be preserved early.'),
+  ('After how long can a tax violation no longer be penalized?', 'Under Article 86 of the Law on the Administration of Tax Collection, a violation of tax laws or regulations that is not discovered within five years is no longer subject to administrative penalty; limitation periods for recovering tax in cases of tax evasion, refusal to pay tax and tax fraud are separate and should be assessed independently.'),
+  ('Can a company carry out compliance remediation during criminal proceedings?', 'Article 21 of Judicial Interpretation No. 4 (2024) provides that paying the tax after loss was caused, recovering the loss and carrying out effective compliance remediation may justify leniency; in minor cases not requiring punishment, prosecution may be declined or punishment exempted. Whether it applies depends on the case stage and evidence of remediation.'),
+ ],
+ '/en/tax-compliance/': [
+  ('Where is the legal boundary for tax planning?', 'Tax arrangements should rest on real transactions and be consistent with contracts, invoices, funds and delivery. Risk typically arises where the substance does not match the paperwork, there is no commercial purpose, or the conditions for a policy do not apply; each arrangement must be checked against the business facts.'),
+  ('Which tax issues in a share transfer are often overlooked?', 'Common points include how the tax base is determined, differences between individual and corporate shareholders, assessment where the price is clearly low, instalment payment and closing arrangements, and the order of company registration change and tax filing; these must be checked by reference to the transferor and the deal structure.'),
+  ('After a risk alert, can a company still do a compliance check?', 'Yes. The risk-alert stage is still a window for reviewing transaction and invoice processes, completing internal evidence and regularizing later filings. The output is usually a risk list and a remediation order, not a conclusive judgment on past matters.'),
+  ('Can equity contributed in technology qualify for tax deferral?', 'Where the conditions are met, deferred tax treatment may apply to qualifying technology commercialization contributed as equity, subject to the entity, ownership of the technology and filing requirements; it falls outside the general scope of this page, so seek advice on the specific plan.'),
+  ('What does a compliance review typically produce?', 'Usually a map of transaction and invoice flows, a list of risk points, a table of applicable rules, recommended remediation priorities and a list of evidence to retain. The output involves no promise as to outcome.'),
+ ],
+ '/en/cross-border-tax/': [
+  ('Who files for income earned in China by a non-resident enterprise?', 'Generally, distinguish whether the non-resident enterprise has a place of business in China: where it has no place of business and earns income sourced in China, the payer normally fulfils withholding obligations; where it has a place of business, income effectively connected with it is reported, and the reporting position relates to treaty benefits.'),
+  ('Is tax recordation required for cross-border payments?', 'Where a domestic institution makes a single payment abroad reaching a threshold for trade in services and similar items, tax recordation is generally required and provided to the bank; thresholds, covered items and procedures follow the rules in force.'),
+  ('What records should be kept for cross-border transactions?', 'It is advisable to keep contracts, invoices or statements, foreign exchange payment records, proof of services, transfer pricing materials and recordation receipts, so that the transaction substance, pricing basis and flow of funds corroborate one another.'),
+  ('How is permanent establishment risk identified?', 'Usually by the duration of the overseas individual\'s stay in China, whether a place of business exists, and whether contracts are concluded in the enterprise\'s name; treaty positions differ and must be checked item by item under the applicable treaty.'),
+  ('What is needed for related-party transactions?', 'Chiefly an explanation of the relationship, pricing methods, comparability analysis and functional, risk and asset analyses, showing that pricing follows the arm\'s length principle, organized and retained in line with documentation requirements.'),
+ ],
+}
+
+EN_GLOBAL_FAQ = [
+ ('audit', 'How many years does a tax audit usually cover?', 'Under Article 52 of the Law on the Administration of Tax Collection, the general recovery period is three years, extended to five in special cases; tax evasion, refusal to pay tax and tax fraud are not time-limited. The reason the tax was underpaid must be established first.'),
+ ('audit', 'What should I do first after receiving a Tax Inspection Notice?', 'Check the scope, period and deadline for documents stated in the notice, preserve the original records, and designate a single communication channel. Do not rush into a unified explanation before the books and transaction facts have been checked; you can start with the notice and key contracts.'),
+ ('audit', 'Can I make a voluntary self-correction payment during an audit?', 'Yes, but the timing, scope and written wording affect how the matter is characterized and how the late payment surcharge is calculated. Check the period and book differences first, then decide whether to submit a self-check statement; where characterization risk exists, fix the transaction facts first.'),
+ ('audit', 'Can the company\'s matters be handled together if only a shareholder or finance leader is investigated?', 'Yes. Individual matters are often linked to company transactions, approvals or financial processes. We map the facts and procedural positions of both the company and the individual, identify what each needs to explain, preserve and respond to, and avoid contradictory statements.'),
+ ('dispute', 'Can I sue directly if I disagree with an additional tax assessment?', 'No. In a tax payment dispute you must first pay the tax and late payment surcharge or provide accepted security, obtain confirmation and apply for administrative reconsideration; only if you disagree with the reconsideration decision may you sue. The prerequisite is based on Article 88 of the Law on the Administration of Tax Collection.'),
+ ('dispute', 'What can I do if I disagree with a tax penalty?', 'For an administrative penalty you may apply for administrative reconsideration or sue directly in court, with no reconsideration prerequisite. The deadline is as stated in the document, under Article 88 of the Law on the Administration of Tax Collection.'),
+ ('dispute', 'What are the deadlines for reconsideration and administrative litigation?', 'Generally, reconsideration must be applied for within 60 days from the date you became aware of the act; a lawsuit after disagreeing with a reconsideration decision within 15 days of receiving it; a direct lawsuit generally within six months from the date you knew or should have known of the act, with the starting point depending on service of the document.'),
+ ('dispute', 'How does "pay first or provide security" work in a tax payment dispute?', 'Under Article 88 of the Law on the Administration of Tax Collection and its implementing rules, tax security must be confirmed by the tax authority; form, amount and procedure follow the competent authority\'s requirements. Instalment or deferred payment requires an approval document.'),
+ ('dispute', 'What if the deadline in the tax document conflicts with the law?', 'Use the deadline stated in the document as the operating baseline while immediately checking the law in force; if in doubt, confirm in writing with the issuing authority as early as possible so as not to miss the relief period.'),
+ ('crime', 'Can criminal liability still arise after paying the tax?', 'Article 201(4) of the Criminal Law provides that after a recovery notice, paying the tax and surcharge and fully complying with the administrative penalty means no criminal liability is pursued; except where the person received a criminal penalty or two or more administrative penalties for tax evasion within five years. Judicial Interpretation No. 4 (2024) clarifies the pre-filing payment period, applied by case stage.'),
+ ('crime', 'What constitutes the offence of falsifying special VAT invoices?', 'Under Article 205 of the Criminal Law and Article 10 of Judicial Interpretation No. 4 (2024), invoicing without a real transaction, above the actual creditable amount, through a fabricated counterparty, or altering invoice electronic data may constitute the offence; invoicing to inflate performance, obtain financing or loans without intent to fraudulently claim tax credits and without tax loss is not punished. The focus is on transaction reality and intent to claim tax credits fraudulently.'),
+ ('crime', 'What constitutes the offence of fraudulent export tax refunds?', 'Under Article 204 of the Criminal Law and Article 7 of Judicial Interpretation No. 4 (2024), false declarations or other fraudulent means include using illegally obtained invoices to claim refunds, declaring untaxed business as taxed, using another\'s export business, fabricating export details or using forged documents. A refund of RMB 100,000 or more is "relatively large"; RMB 500,000 and RMB 5,000,000 are "large" and "especially large" (Article 8), based on the verified amount.'),
+ ('crime', 'After how long can a tax violation no longer be penalized?', 'Under Article 86 of the Law on the Administration of Tax Collection, a violation not discovered within five years is no longer subject to administrative penalty. This period and the tax recovery period are different regimes and should be assessed separately.'),
+ ('crime', 'What personal responsibility may a finance leader or shareholder bear?', 'Generally assessed by whether they took part in decisions, directly carried out the conduct, their role and authority, and any benefit; whether the company constitutes a crime is assessed separately. Preserving job descriptions, approval records and authorization documents early helps clarify the boundary.'),
+ ('crime', 'What should a company do immediately when a finance leader is summoned by police?', 'First confirm the nature of the summons document and the alleged offence, preserve job descriptions and approval materials, avoid conflicting positions between company and individual, and map the relevant business facts and invoice flows. Whether to engage a lawyer and how to cooperate should be discussed promptly and separately.'),
+ ('coop', 'Is the first consultation charged? How are fees calculated?', 'The first 15-minute conversation is free. A formal engagement is billed as a fixed fee, or a base fee plus a contingency component; billing stages and fee scope are set out in the engagement agreement, with no promise of outcome on this page.'),
+ ('coop', 'Will my communications be kept confidential?', 'Yes. Lawyers are legally bound to keep confidential information about clients learned in the course of practice. Communications are protected by law; please do not send complete ledgers or sensitive personal information in a message. The scope of confidentiality is governed by the engagement agreement and the law.'),
+ ('coop', 'Can you handle matters outside Chengdu, in other parts of Sichuan or other provinces?', 'We can discuss it. Matters in Chengdu and elsewhere in Sichuan can usually be handled in person; whether an out-of-province matter is suitable and how it would be arranged depends on jurisdiction, the case stage and how documents are obtained. Please state your location and current stage.'),
+ ('coop', 'How are co-counsel matters handed over?', 'We first confirm the existing scope of representation, case stage and document handover method, then define the division of work around the tax issues. We respect the original representation, work only on the agreed tax matters and do not replace the original lawyer\'s overall service.'),
+]
+
 REVIEW_NOTE = ''
 
 # ---------------------------------------------------------------- 结构化数据
 # 后台（content/articles）新写的文章，供 /blog/ 列表页渲染
 CMS_ARTICLES = []
 
+def _jsonld_en(rel, meta):
+    graphs = [{
+      '@type': 'LegalService',
+      '@id': BASE + '/en/#legalservice',
+      'name': 'Chengdu Tax Lawyer · Zeng Taiping',
+      'description': 'Tax audit response, tax dispute resolution, tax-related criminal defense, corporate tax compliance and cross-border tax compliance in Chengdu and Sichuan, China.',
+      'url': BASE + '/en/',
+      'telephone': PHONE_TEL,
+      'email': EMAIL,
+      'image': BASE + '/assets/hero-pen.webp',
+      'address': {'@type': 'PostalAddress', 'streetAddress': ADDRESS,
+                  'addressLocality': 'Chengdu', 'addressRegion': 'Sichuan', 'addressCountry': 'CN'},
+      'areaServed': [{'@type': 'AdministrativeArea', 'name': 'Chengdu'},
+                     {'@type': 'AdministrativeArea', 'name': 'Sichuan'}],
+      'provider': {'@type': 'LegalService', 'name': FIRM_EN},
+    }]
+    if rel == '/en/lawyer/':
+        graphs.append({
+          '@type': 'Person', '@id': BASE + '/en/lawyer/#person',
+          'name': 'Zeng Taiping', 'jobTitle': 'Lawyer, tax accountant',
+          'worksFor': {'@type': 'Organization', 'name': FIRM_EN},
+          'hasCredential': [
+            {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': 'PRC Lawyer License', 'identifier': LICENSE},
+            {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': 'Tax Accountant'},
+            {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': 'Patent Agent'},
+          ],
+          'memberOf': [
+            {'@type': 'Organization', 'name': 'SGLA Fiscal & Tax Law Committee'},
+            {'@type': 'Organization', 'name': 'China Certified Tax Agents Association'},
+          ],
+          'knowsAbout': ['Tax audit response','Tax dispute resolution','Tax-related criminal defense','Corporate tax compliance','Cross-border tax compliance'],
+          'url': BASE + '/en/lawyer/',
+          'sameAs': ['https://sgla.com/LawyerDetail/372933'],
+        })
+    if rel in EN_SERVICE_FAQS:
+        graphs.append({
+          '@type': 'FAQPage', '@id': BASE + rel + '#faq',
+          'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}
+                         for q, a in EN_SERVICE_FAQS[rel]]
+        })
+    if rel == '/en/faq/':
+        graphs.append({
+          '@type': 'FAQPage', '@id': BASE + '/en/faq/#faq',
+          'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}
+                         for _, q, a in EN_GLOBAL_FAQ]
+        })
+    if rel != '/en/':
+        crumbs = [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE + '/en/'}]
+        labels = {'tax-audit':'Tax Audit Response','tax-dispute':'Tax Dispute Resolution',
+                  'tax-crime-defense':'Tax-Related Criminal Defense','tax-compliance':'Corporate Tax Compliance',
+                  'cross-border-tax':'Cross-Border Tax Compliance','lawyer':'Attorney Zeng Taiping',
+                  'referral':'Co-Counsel Cooperation','faq':'FAQ','contact':'Contact & Appointment'}
+        parts = [p for p in rel.strip('/').split('/') if p and p != 'en']
+        for i, p in enumerate(parts, start=2):
+            crumbs.append({'@type': 'ListItem', 'position': i, 'name': labels.get(p, p),
+                           'item': BASE + '/en/' + '/'.join(parts[:i-1]) + '/'})
+        graphs.append({'@type': 'BreadcrumbList', '@id': BASE + rel + '#breadcrumb', 'itemListElement': crumbs})
+    return {'@context': 'https://schema.org', '@graph': graphs}
+
 def jsonld_page(rel, meta):
+    is_en = meta.get('lang') == 'en'
+    if is_en:
+        return _jsonld_en(rel, meta)
     graphs = []
     graphs.append({
       '@type': 'LegalService',
@@ -206,6 +385,10 @@ def jsonld_page(rel, meta):
             {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': '专利代理师资格'},
           ],
           'knowsAbout': ['税务稽查应对','税务争议处理','涉税刑事辩护','骗取出口退税罪辩护','企业税务合规与筹划','跨境税务合规'],
+          'memberOf': [
+            {'@type': 'Organization', 'name': '中联财税法律专业委员会'},
+            {'@type': 'Organization', 'name': '中国注册税务师协会'},
+          ],
           'url': BASE + '/lawyer/',
           'sameAs': ['https://sgla.com/LawyerDetail/372933'],
         })
@@ -236,7 +419,7 @@ def jsonld_page(rel, meta):
         crumbs = [{'@type': 'ListItem', 'position': 1, 'name': '首页', 'item': BASE + '/'}]
         labels = {'tax-audit':'税务稽查应对','tax-dispute':'税务争议处理','tax-crime-defense':'涉税刑事辩护',
                   'tax-compliance':'企业税务合规与筹划','cross-border-tax':'跨境税务合规','lawyer':'曾太平律师',
-                  'referral':'同行合作合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约',
+                  'referral':'同行合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约',
                   'privacy':'隐私政策','tax-audit-notice-first-step':'收到税务稽查通知书怎么办',
                   'virtual-invoice-criminal-risk':'虚开发票刑事风险识别','reconsideration-or-litigation':'税务复议还是诉讼','videos':'律师视频'}
         # 后台发布的文章没有固定中文标签，末级面包屑改用文章标题，避免把网址短名暴露在标题上方。
@@ -261,7 +444,7 @@ def breadcrumb(rel, meta=None):
     parts = [p for p in rel.strip('/').split('/') if p]
     labels = {'tax-audit':'税务稽查应对','tax-dispute':'税务争议处理','tax-crime-defense':'涉税刑事辩护',
               'tax-compliance':'企业税务合规与筹划','cross-border-tax':'跨境税务合规','lawyer':'曾太平律师',
-              'referral':'同行合作合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约',
+              'referral':'同行合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约',
               'privacy':'隐私政策','tax-audit-notice-first-step':'收到税务稽查通知书怎么办',
               'virtual-invoice-criminal-risk':'虚开发票刑事风险识别','reconsideration-or-litigation':'税务复议还是诉讼','videos':'律师视频'}
     # 文章页不再输出末级面包屑：既不露出网址短名，也不在标题上方重复一小段标题。
@@ -273,6 +456,22 @@ def breadcrumb(rel, meta=None):
         href = '/' + '/'.join(parts[:i+1]) + '/'
         li.append('<li><a href="%s">%s</a></li>' % (href, html.escape(labels.get(p, p))))
     return '<nav class="breadcrumb" aria-label="面包屑导航"><ol>%s</ol></nav>' % ''.join(li)
+
+def en_breadcrumb(rel, meta=None):
+    if rel in ('/en/', ''): return ''
+    parts = [p for p in rel.strip('/').split('/') if p]
+    # 去掉开头的 en
+    if parts and parts[0] == 'en':
+        parts = parts[1:]
+    labels = {'tax-audit':'Tax Audit Response','tax-dispute':'Tax Dispute Resolution',
+              'tax-crime-defense':'Tax-Related Criminal Defense','tax-compliance':'Corporate Tax Compliance',
+              'cross-border-tax':'Cross-Border Tax Compliance','lawyer':'Attorney Zeng Taiping',
+              'referral':'Co-Counsel Cooperation','faq':'FAQ','contact':'Contact & Appointment'}
+    li = ['<li><a href="/en/">Home</a></li>']
+    for i, p in enumerate(parts):
+        href = '/en/' + '/'.join(parts[:i+1]) + '/'
+        li.append('<li><a href="%s">%s</a></li>' % (href, html.escape(labels.get(p, p))))
+    return '<nav class="breadcrumb" aria-label="Breadcrumb"><ol>%s</ol></nav>' % ''.join(li)
 
 HEADER = '''<a class="skip-link" href="#main">跳至正文</a>
 <header class="site-header" id="top">
@@ -293,7 +492,7 @@ FOOTER = '''<footer class="site-footer">
   <div class="footer-top">
     <div class="footer-col footer-about"><p class="footer-kicker">上海中联（成都）律师事务所</p><p class="footer-name">成都税务律师 · 曾太平</p><p class="review-note">本站内容仅供一般性参考，不构成正式法律意见。</p></div>
     <div class="footer-col"><h2>服务领域</h2><a href="/tax-audit/">税务稽查应对</a><a href="/tax-dispute/">税务争议处理</a><a href="/tax-crime-defense/">涉税刑事辩护</a><a href="/tax-compliance/">企业税务合规与筹划</a><a href="/cross-border-tax/">跨境税务合规</a></div>
-    <div class="footer-col"><h2>了解律师</h2><a href="/lawyer/">曾太平律师介绍</a><a href="/referral/">同行合作合作</a><a href="/faq/">常见问题</a><a href="/contact/">联系与预约</a><a href="/privacy/">隐私政策</a></div>
+    <div class="footer-col"><h2>了解律师</h2><a href="/lawyer/">曾太平律师介绍</a><a href="/referral/">同行合作</a><a href="/faq/">常见问题</a><a href="/contact/">联系与预约</a><a href="/privacy/">隐私政策</a></div>
     <div class="footer-col"><h2>律师专栏</h2><a href="/blog/tax-audit-notice-first-step/">收到税务稽查通知书怎么办</a><a href="/blog/virtual-invoice-criminal-risk/">虚开发票刑事风险识别</a><a href="/blog/reconsideration-or-litigation/">税务复议还是诉讼</a><a href="/blog/">全部文章</a></div>
     <div class="footer-col"><h2>联系方式</h2><p>执业证号：%s</p><p>%s</p><a href="tel:%s">电话咨询 %s</a><a href="mailto:%s">%s</a><p>扫码添加律师微信</p><img src="/assets/wechat-qr.webp" alt="成都税务律师曾太平微信二维码" width="120" height="120" loading="lazy"></div>
   </div>
@@ -301,6 +500,34 @@ FOOTER = '''<footer class="site-footer">
 </footer>
 <div class="mobile-action-bar" aria-label="快捷操作"><a href="tel:%s"><span aria-hidden="true">☎</span>电话咨询</a><a href="/contact/#wechat-contact"><span aria-hidden="true">✚</span>加微信</a><a href="/contact/"><span aria-hidden="true">▣</span>预约咨询</a></div>
 ''' % (LICENSE, ADDRESS, PHONE_TEL, PHONE_DISPLAY, EMAIL, EMAIL, FIRM, PHONE_TEL)
+
+EN_HEADER = '''<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="/en/" aria-label="Chengdu Tax Lawyer home"><span class="brand-cn">Chengdu Tax Lawyer</span><span class="brand-en">SGLA LAW FIRM</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="/en/tax-audit/">Tax Audit</a><a href="/en/tax-dispute/">Tax Disputes</a><a href="/en/tax-crime-defense/">Criminal Defense</a><a href="/en/tax-compliance/">Compliance</a><a href="/en/cross-border-tax/">Cross-Border</a><a href="/en/lawyer/">The Lawyer</a><a href="/en/faq/">FAQ</a><a href="/en/contact/">Contact</a>
+    </nav>
+    <div class="header-actions"><a class="lang-link" href="%%ZH_HOME%%" lang="zh-CN">中文</a><a class="header-phone" href="tel:%s">Call %s</a><a class="btn btn-copper header-cta" href="/en/contact/">Book</a></div>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true"><nav aria-label="Mobile navigation">
+    <a href="/en/tax-audit/">Tax Audit Response</a><a href="/en/tax-dispute/">Tax Dispute Resolution</a><a href="/en/tax-crime-defense/">Tax-Related Criminal Defense</a><a href="/en/tax-compliance/">Corporate Tax Compliance</a><a href="/en/cross-border-tax/">Cross-Border Tax Compliance</a><a href="/en/lawyer/">Attorney Zeng Taiping</a><a href="/en/faq/">FAQ</a><a href="/en/contact/">Contact &amp; Appointment</a><a class="lang-link" href="%%ZH_HOME%%" lang="zh-CN">中文版</a>
+  </nav><a class="btn btn-copper" href="/en/contact/">Book a consultation</a><a class="mobile-phone" href="tel:%s">Call %s</a></div>
+</header>''' % (PHONE_TEL, PHONE_DISPLAY, PHONE_TEL, PHONE_DISPLAY)
+
+EN_FOOTER = '''<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-col footer-about"><p class="footer-kicker">SGLA LAW FIRM, Chengdu</p><p class="footer-name">Chengdu Tax Lawyer · Zeng Taiping</p><p class="review-note">This site is for general reference and does not constitute formal legal advice.</p></div>
+    <div class="footer-col"><h2>Practice areas</h2><a href="/en/tax-audit/">Tax Audit Response</a><a href="/en/tax-dispute/">Tax Dispute Resolution</a><a href="/en/tax-crime-defense/">Tax-Related Criminal Defense</a><a href="/en/tax-compliance/">Corporate Tax Compliance &amp; Planning</a><a href="/en/cross-border-tax/">Cross-Border Tax Compliance</a></div>
+    <div class="footer-col"><h2>About</h2><a href="/en/lawyer/">Attorney Zeng Taiping</a><a href="/en/referral/">Co-Counsel Cooperation</a><a href="/en/faq/">FAQ</a><a href="/en/contact/">Contact &amp; Appointment</a><a href="/privacy/" lang="zh-CN">Privacy Policy (中文)</a></div>
+    <div class="footer-col"><h2>Articles</h2><p class="footer-note">Professional articles are published in Chinese.</p><a href="/blog/" lang="zh-CN">Read articles (中文)</a></div>
+    <div class="footer-col"><h2>Contact</h2><p>License no.: %s</p><p>%s</p><a href="tel:%s">Call %s</a><a href="mailto:%s">%s</a></div>
+  </div>
+  <div class="footer-bottom"><span>© Chengdu Tax Lawyer · %s · <a class="lang-link" href="%%ZH_HOME%%" lang="zh-CN">中文版</a></span></div>
+</footer>
+<div class="mobile-action-bar" aria-label="Quick actions"><a href="tel:%s"><span aria-hidden="true">☎</span>Call</a><a href="/en/contact/"><span aria-hidden="true">▣</span>Book</a></div>
+''' % (LICENSE, ADDRESS, PHONE_TEL, PHONE_DISPLAY, EMAIL, EMAIL, FIRM_EN, PHONE_TEL)
 
 CMS_CATEGORIES = ['稽查应对', '争议救济', '刑事风险', '合规实务', '实务观察']
 
@@ -344,19 +571,43 @@ def cms_articles_html(articles):
         blocks.append(other)
     return '\n  '.join(blocks)
 
+def alt_lang_url(rel, meta=None):
+    """返回同一内容另一语言版本的 URL 路径（供 hreflang 与语言切换使用）。"""
+    is_en = (meta or {}).get('lang') == 'en'
+    if is_en:
+        zh = rel[3:] if rel.startswith('/en') else rel
+        return '/' if zh in ('', '/') else zh
+    # 中文页：英文版首页 /en/，服务页 /en/<slug>/
+    if rel == '/':
+        return '/en/'
+    if rel.lstrip('/').split('/')[0] in ('blog', 'admin', 'assets', 'api'):
+        return ''  # 文章/后台等无英文对应页
+    en_pages = {'/tax-audit/','/tax-dispute/','/tax-crime-defense/','/tax-compliance/',
+                '/cross-border-tax/','/lawyer/','/referral/','/faq/','/contact/'}
+    return '/en' + rel if rel in en_pages else ''
+
 def render(rel, meta):
+    is_en = meta.get('lang') == 'en'
     if meta.get('body') is not None:
         body = meta['body']
     else:
         frag_path = os.path.join(FRAG, meta['frag'])
         with open(frag_path, encoding='utf-8') as f:
             body = f.read()
-    if rel in SERVICE_FAQS:
-        body = body.replace('{{FAQ_BLOCK}}', faq_html(SERVICE_FAQS[rel]))
-    if rel == '/faq/':
-        for group, anchor in [('稽查','audit'), ('争议','dispute'), ('刑事','crime'), ('合作方式','coop')]:
-            items = [(q,a) for g,q,a in GLOBAL_FAQ if g == group]
-            body = body.replace('{{FAQ_LIST_%s}}' % anchor.upper(), faq_html(items))
+    if is_en:
+        if rel in EN_SERVICE_FAQS:
+            body = body.replace('{{FAQ_BLOCK}}', faq_html(EN_SERVICE_FAQS[rel]))
+        if rel == '/en/faq/':
+            for group, anchor in [('audit','AUDIT'), ('dispute','DISPUTE'), ('crime','CRIME'), ('coop','COOP')]:
+                items = [(q,a) for g,q,a in EN_GLOBAL_FAQ if g == group]
+                body = body.replace('{{FAQ_LIST_%s}}' % anchor, faq_html(items))
+    else:
+        if rel in SERVICE_FAQS:
+            body = body.replace('{{FAQ_BLOCK}}', faq_html(SERVICE_FAQS[rel]))
+        if rel == '/faq/':
+            for group, anchor in [('稽查','audit'), ('争议','dispute'), ('刑事','crime'), ('合作方式','coop')]:
+                items = [(q,a) for g,q,a in GLOBAL_FAQ if g == group]
+                body = body.replace('{{FAQ_LIST_%s}}' % anchor.upper(), faq_html(items))
     if '{{CMS_ARTICLES' in body:
         for key, cat in [('{{CMS_ARTICLES_AUDIT}}', '稽查应对'),
                          ('{{CMS_ARTICLES_DISPUTE}}', '争议救济'),
@@ -376,7 +627,7 @@ def render(rel, meta):
     body = body.replace('{{DATE_TAG}}', '<p class="post-meta">曾太平律师 · <time datetime="%s">%s</time> · 更新于 <time datetime="%s">%s</time></p>' % (
         date, fmt_date(date), modified, fmt_date(modified)))
     if '<h1' not in body:
-        terms = ['涉税刑事辩护','企业税务合规与筹划','涉税法律常见问题','跨境税务合规','同行合作合作',
+        terms = [] if is_en else ['涉税刑事辩护','企业税务合规与筹划','涉税法律常见问题','跨境税务合规','同行合作',
                  '税务稽查应对','税务争议处理','税务稽查','税务争议','曾太平律师','律师介绍',
                  '律师专栏','联系与预约','隐私政策','税务行政复议','涉税事务']
         safe = html.escape(meta['h1'])
@@ -387,16 +638,44 @@ def render(rel, meta):
     og_url = canonical
     og_img = BASE + '/assets/' + meta['og']
     ld = json.dumps(jsonld_page(rel, meta), ensure_ascii=False, indent=2)
+    # ---- 双语：hreflang、语言切换、页头页脚、og:site_name、html lang ----
+    alt_path = alt_lang_url(rel, meta)
+    if is_en:
+        hreflang = '<link rel="alternate" hreflang="en" href="%s">\n' % canonical
+        if alt_path:
+            hreflang += '<link rel="alternate" hreflang="zh-CN" href="%s%s">\n' % (BASE, alt_path)
+        hreflang += '<link rel="alternate" hreflang="x-default" href="%s/">\n' % BASE
+        site_name = 'Chengdu Tax Lawyer'
+        html_lang = 'en'
+        header = EN_HEADER.replace('%%ZH_HOME%%', BASE + alt_path if alt_path else BASE + '/')
+        footer = EN_FOOTER.replace('%%ZH_HOME%%', BASE + alt_path if alt_path else BASE + '/')
+        crumb = en_breadcrumb(rel, meta)
+        site_stats = '' if rel.startswith('/admin/') else '<script src="/assets/stats.js" defer></script>\n'
+    else:
+        hreflang = '<link rel="alternate" hreflang="zh-CN" href="%s">\n' % canonical
+        if alt_path:
+            hreflang += '<link rel="alternate" hreflang="en" href="%s%s">\n' % (BASE, alt_path)
+        hreflang += '<link rel="alternate" hreflang="x-default" href="%s/">\n' % BASE
+        site_name = '成都税务律师'
+        html_lang = 'zh-CN'
+        header = HEADER
+        footer = FOOTER
+        # 中文页在 header-actions 内插入 EN 切换链接（避免挤压主导航换行）
+        if not rel.startswith('/admin'):
+            header = header.replace('<div class="header-actions">',
+                                    '<div class="header-actions"><a class="lang-link" href="/en/" lang="en">EN</a>', 1)
+        crumb = breadcrumb(rel, meta)
+        site_stats = '' if rel.startswith('/admin/') else '<script src="/assets/stats.js" defer></script>\n'
     html_doc = '''<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="%s">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>%s</title>
 <meta name="description" content="%s">
-%s<link rel="canonical" href="%s">
+%s%s<link rel="canonical" href="%s">
 <meta property="og:type" content="%s">
-<meta property="og:site_name" content="成都税务律师">
+<meta property="og:site_name" content="%s">
 <meta property="og:title" content="%s">
 <meta property="og:description" content="%s">
 <meta property="og:url" content="%s">
@@ -418,12 +697,13 @@ def render(rel, meta):
 </main>
 %s
 <script src="/assets/main.js" defer></script>
-</body>
+%s</body>
 </html>
-''' % (html.escape(meta['title']), html.escape(meta['desc']), ('<meta name="robots" content="noindex,nofollow">\n' if rel.startswith('/admin') else ''), canonical,
-       'article' if meta.get('date') else 'website', html.escape(meta['title']),
+''' % (html_lang, html.escape(meta['title']), html.escape(meta['desc']),
+       ('<meta name="robots" content="noindex,nofollow">\n' if rel.startswith('/admin') else ''), hreflang, canonical,
+       'article' if meta.get('date') else 'website', site_name, html.escape(meta['title']),
        html.escape(meta['desc']), og_url, og_img, html.escape(meta['title']),
-       html.escape(meta['desc']), og_img, ld, rel, HEADER, breadcrumb(rel, meta), body, FOOTER)
+       html.escape(meta['desc']), og_img, ld, rel, header, crumb, body, footer, site_stats)
     out_dir = os.path.join(DIST, rel.strip('/'))
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
@@ -985,6 +1265,8 @@ def main():
         m = re.match(r'^/blog/([^/]+)/$', rel)
         if m: live_slugs.add(m.group(1))
     clean_stale_article_pages(live_slugs)
+    # 合并英文版页面（文章不翻译，仍为中文；英文版仅核心 10 页）
+    PAGES.update(EN_PAGES)
     for rel, meta in PAGES.items():
         doc = render(rel, meta)
         print('render', rel, len(doc))
@@ -1088,7 +1370,7 @@ Sitemap: %s/sitemap.xml
 5. 跨境税务合规：梳理非居民企业税务、跨境支付税务备案与涉外交易申报义务，协助企业留存交易与定价资料。
 
 ## 律师资质
-曾太平，上海中联（成都）律师事务所律师，同时持有税务师与专利代理师资格，执业20年以上。执业证号：%s。
+曾太平，上海中联（成都）律师事务所律师，中联财税法律专业委员会委员、中国注册税务师协会会员，同时持有税务师与专利代理师资格，执业20年以上。执业证号：%s。
 
 ## 律师主页
 上海中联（成都）律师事务所官网律师页：https://sgla.com/LawyerDetail/372933
@@ -1109,7 +1391,7 @@ Sitemap: %s/sitemap.xml
     '- 企业税务合规：%s/tax-compliance/ — 交易与票据流程、股权转让税务风险' % BASE,
     '- 跨境税务合规：%s/cross-border-tax/ — 非居民企业、跨境支付备案与常设机构' % BASE,
     '- 律师介绍：%s/lawyer/ — 资质、专业领域与代表性案例' % BASE,
-    '- 同行合作：%s/referral/ — 适合转介的案件类型与分工流程' % BASE,
+    '- 同行合作：%s/referral/ — 适合合作的案件类型与分工流程' % BASE,
     '- 常见问题：%s/faq/ — 稽查、争议、刑事与合作方式分组问答' % BASE,
     '- 律师专栏：%s/blog/ — 稽查应对、争议救济、刑事风险、合规实务、实务观察五类文章' % BASE,
     '- 联系预约：%s/contact/ — 表单、电话、微信二维码与办公地址' % BASE,
