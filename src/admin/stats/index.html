@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>访问统计｜成都税务律师</title>
+<link rel="stylesheet" href="/admin/stats/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div><a class="back" href="/admin/">← 返回内容管理</a><h1>网站访问统计</h1></div>
+    <div class="top-actions">
+      <select id="days" aria-label="统计范围"><option value="7">近 7 天</option><option value="30" selected>近 30 天</option><option value="90">近 90 天</option></select>
+      <button type="button" id="refresh" class="btn">刷新</button>
+    </div>
+  </header>
+
+  <div id="login" class="panel login-panel">
+    <h2>输入统计口令</h2>
+    <p class="muted">口令为 Cloudflare 环境变量 STATS_TOKEN 的值，仅保存在本次浏览器会话中。</p>
+    <div class="login-row"><input type="password" id="token" placeholder="统计口令" autocomplete="off"><button type="button" id="loginBtn" class="btn primary">查看统计</button></div>
+    <p id="loginErr" class="err" role="alert"></p>
+  </div>
+
+  <main id="dashboard" hidden>
+    <section class="cards">
+      <div class="card"><p class="label">今日浏览</p><p class="big" id="kpi-today-pv">0</p><p class="sub">独立访客 <span id="kpi-today-uv">0</span></p></div>
+      <div class="card"><p class="label">累计浏览</p><p class="big" id="kpi-total-pv">0</p><p class="sub">独立访客 <span id="kpi-total-uv">0</span></p></div>
+      <div class="card"><p class="label">统计区间</p><p class="big" id="kpi-days">30</p><p class="sub">天</p></div>
+      <div class="card"><p class="label">更新于</p><p class="big small" id="kpi-updated">—</p><p class="sub">北京时间</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>访问趋势 <span class="legend"><i class="dot pv"></i>浏览量 PV <i class="dot uv"></i>独立访客 UV</span></h2>
+      <div id="chart" class="chart"></div>
+    </section>
+
+    <div class="cols">
+      <section class="panel">
+        <h2>流量来源</h2>
+        <div id="sources" class="bars"><p class="muted">暂无数据</p></div>
+      </section>
+      <section class="panel">
+        <h2>访客地区</h2>
+        <div id="countries" class="bars"><p class="muted">暂无数据</p></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>热门页面</h2>
+      <div class="table-wrap"><table id="pages-table"><thead><tr><th>页面</th><th>浏览</th><th>访客</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <p class="foot muted">数据为匿名统计，仅用于了解内容阅读情况，不含任何个人身份或咨询信息。</p>
+  </main>
+</div>
+<script src="/admin/stats/app.js" defer></script>
+</body>
+</html>
