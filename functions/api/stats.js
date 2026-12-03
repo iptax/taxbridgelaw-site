@@ -13,6 +13,11 @@ export async function onRequestGet({ request, env }) {
   if (!token) return json({ error: 'STATS_TOKEN 未配置：请在 Cloudflare Pages 的环境变量中设置' }, 503);
   if (given !== token) return json({ error: '口令不正确' }, 401);
 
+  // 自检：先区分"绑定不存在"与"表没建"，让面板直接显示可执行的处理建议。
+  if (!env.DB) {
+    return json({ error: 'D1 数据库未绑定：请在 Pages 项目 Settings → Functions → D1 database bindings 添加，Variable name 填 DB，保存后必须重新部署（Deployments → Retry deployment）' }, 500);
+  }
+
   const days = Math.min(90, Math.max(1, parseInt(url.searchParams.get('days'), 10) || 30));
   const today = dayKey(Date.now());
   const start = dayKey(Date.now() - (days - 1) * 86400000);
@@ -42,7 +47,14 @@ export async function onRequestGet({ request, env }) {
       generatedAt: new Date().toISOString(),
     });
   } catch (e) {
-    return json({ error: '数据库读取失败：' + (e && e.message ? e.message : String(e)) }, 500);
+    const msg = e && e.message ? e.message : String(e);
+    let hint = '';
+    if (/no such table/i.test(msg)) {
+      hint = '——visits 表不存在：请在 Cloudflare D1 数据库 → Console 执行交付包里的 schema.sql';
+    } else if (/D1|binding|database/i.test(msg)) {
+      hint = '——D1 绑定未生效：确认变量名精确为大写 DB，且绑定保存后已重新部署';
+    }
+    return json({ error: '数据库读取失败：' + msg + hint }, 500);
   }
 }
 
