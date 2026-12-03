@@ -1,3 +1,11 @@
 name = "taxbridgelaw-site"
 compatibility_date = "2026-11-26"
 pages_build_output_dir = "dist"
+
+# 访问统计用的 D1 数据库绑定。
+# 变量名必须是 DB（代码里读 env.DB）；database_id 为 taxbridgelaw-stats 的完整 ID。
+# 本文件是 Pages 项目配置来源，dashboard 里 Bindings 的 + Add 会呈灰色属正常现象。
+[[d1_databases]]
+binding = "DB"
+database_name = "taxbridgelaw-stats"
+database_id = "c2a74842-f4f4-4d05-b96e-da74fe22a771"
