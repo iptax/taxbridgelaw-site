@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <title>访问统计｜成都税务律师</title>
-<link rel="stylesheet" href="/admin/stats/style.css">
+<link rel="stylesheet" href="/admin/stats/style.css?v=29">
 </head>
 <body>
 <div class="wrap">
@@ -28,33 +28,102 @@
     <section class="cards">
       <div class="card"><p class="label">今日浏览</p><p class="big" id="kpi-today-pv">0</p><p class="sub">独立访客 <span id="kpi-today-uv">0</span></p></div>
       <div class="card"><p class="label">累计浏览</p><p class="big" id="kpi-total-pv">0</p><p class="sub">独立访客 <span id="kpi-total-uv">0</span></p></div>
-      <div class="card"><p class="label">统计区间</p><p class="big" id="kpi-days">30</p><p class="sub">天</p></div>
-      <div class="card"><p class="label">更新于</p><p class="big small" id="kpi-updated">—</p><p class="sub">北京时间</p></div>
+      <div class="card"><p class="label">平均停留</p><p class="big" id="kpi-dur">—</p><p class="sub">秒 / 次浏览</p></div>
+      <div class="card"><p class="label">读完率</p><p class="big" id="kpi-read">—</p><p class="sub">滚动超过 80%</p></div>
+      <div class="card"><p class="label">咨询互动率</p><p class="big" id="kpi-cta">—</p><p class="sub">点击咨询类按钮</p></div>
+      <div class="card"><p class="label">回访访客</p><p class="big" id="kpi-return">—</p><p class="sub">替代"涨粉"，网站无关注体系</p></div>
     </section>
 
-    <section class="panel">
-      <h2>访问趋势 <span class="legend"><i class="dot pv"></i>浏览量 PV <i class="dot uv"></i>独立访客 UV</span></h2>
-      <div id="chart" class="chart"></div>
+    <nav class="tabs" id="tabs" aria-label="统计维度">
+      <button type="button" class="tab active" data-tab="diag">效果诊断</button>
+      <button type="button" class="tab" data-tab="core">核心数据</button>
+      <button type="button" class="tab" data-tab="source">观看来源</button>
+      <button type="button" class="tab" data-tab="audio">观众画像</button>
+    </nav>
+
+    <!-- ① 效果诊断 -->
+    <section class="tab-panel" id="tab-diag">
+      <div class="panel">
+        <h2>效果诊断 <span class="legend">近 <span id="diag-days">30</span> 天 · 综合自评</span></h2>
+        <div class="diag-grid">
+          <div id="radar" class="radar"></div>
+          <div id="dim-list" class="dim-list"></div>
+        </div>
+        <p class="note">五个维度由匿名埋点汇总计算，分数越高代表该项表现越好。本站没有同类作者对比数据，展示的"参考基准"是自评刻度，不是行业均值。</p>
+      </div>
+      <div class="panel" id="diag-empty-panel" hidden>
+        <h2>新维度尚无数据</h2>
+        <p class="muted">请在 Cloudflare D1 控制台执行交付包里的 <code>schema.sql</code>（新增 engagement 表），并在统计面板点"刷新"。数据需访客浏览页面后离开才会上报，通常几分钟后出现。</p>
+      </div>
     </section>
 
-    <div class="cols">
+    <!-- ② 核心数据 -->
+    <section class="tab-panel" id="tab-core" hidden>
       <section class="panel">
-        <h2>流量来源</h2>
-        <div id="sources" class="bars"><p class="muted">暂无数据</p></div>
+        <h2>访问趋势 <span class="legend"><i class="dot pv"></i>浏览量 PV <i class="dot uv"></i>独立访客 UV</span></h2>
+        <div id="chart" class="chart"></div>
       </section>
-      <section class="panel">
-        <h2>访客地区</h2>
-        <div id="countries" class="bars"><p class="muted">暂无数据</p></div>
-      </section>
-    </div>
-
-    <section class="panel">
-      <h2>热门页面</h2>
-      <div class="table-wrap"><table id="pages-table"><thead><tr><th>页面</th><th>浏览</th><th>访客</th></tr></thead><tbody></tbody></table></div>
+      <div class="cols">
+        <section class="panel">
+          <h2>热门页面</h2>
+          <div class="table-wrap"><table id="pages-table"><thead><tr><th>页面</th><th>浏览</th><th>访客</th></tr></thead><tbody></tbody></table></div>
+        </section>
+        <section class="panel">
+          <h2>内容表现榜 <span class="legend">按平均停留排序</span></h2>
+          <div class="table-wrap"><table id="engaged-table"><thead><tr><th>页面</th><th>停留</th><th>读完</th><th>咨询</th></tr></thead><tbody></tbody></table></div>
+        </section>
+      </div>
     </section>
+
+    <!-- ③ 观看来源 -->
+    <section class="tab-panel" id="tab-source" hidden>
+      <div class="cols">
+        <section class="panel">
+          <h2>来源分类</h2>
+          <div id="source-groups" class="bars"><p class="muted">暂无数据</p></div>
+        </section>
+        <section class="panel">
+          <h2>具体来源</h2>
+          <div id="sources" class="bars"><p class="muted">暂无数据</p></div>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>来源明细</h2>
+        <div class="table-wrap"><table id="source-table"><thead><tr><th>来源</th><th>浏览</th><th>占比</th></tr></thead><tbody></tbody></table></div>
+      </section>
+    </section>
+
+    <!-- ④ 观众画像 -->
+    <section class="tab-panel" id="tab-audio" hidden>
+      <div class="cols3">
+        <section class="panel">
+          <h2>设备类型</h2>
+          <div id="devices" class="bars"><p class="muted">暂无数据</p></div>
+        </section>
+        <section class="panel">
+          <h2>访客地区</h2>
+          <div id="countries" class="bars"><p class="muted">暂无数据</p></div>
+        </section>
+        <section class="panel">
+          <h2>语言偏好</h2>
+          <div id="langs" class="bars"><p class="muted">暂无数据</p></div>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>访客构成 <span class="legend">匿名统计，不含身份信息</span></h2>
+        <div class="kv">
+          <div><span>回访访客占比</span><strong id="audio-return">—</strong></div>
+          <div><span>平均会话浏览页数</span><strong id="audio-depth">—</strong></div>
+          <div><span>站内跳转率</span><strong id="audio-nav">—</strong></div>
+          <div><span>咨询互动率</span><strong id="audio-cta">—</strong></div>
+        </div>
+        <p class="note">网站没有注册/关注体系，无法像小红书统计"涨粉"；此处用"回访访客占比"衡量老访客回流，作为对应维度。</p>
+      </section>
+    </section>
+
     <p class="foot muted">数据为匿名统计，仅用于了解内容阅读情况，不含任何个人身份或咨询信息。</p>
   </main>
 </div>
-<script src="/admin/stats/app.js" defer></script>
+<script src="/admin/stats/app.js?v=29" defer></script>
 </body>
 </html>
