@@ -485,7 +485,7 @@ HEADER = '''<a class="skip-link" href="#main">跳至正文</a>
     <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </div>
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true"><nav aria-label="手机导航">
-    <a href="/tax-audit/">税务稽查应对</a><a href="/tax-dispute/">税务争议处理</a><a href="/tax-crime-defense/">涉税刑事辩护</a><a href="/tax-compliance/">企业税务合规</a><a href="/cross-border-tax/">跨境税务合规</a><a href="/lawyer/">律师介绍</a><a href="/referral/">同行合作</a><a href="/blog/">律师专栏</a><a href="/faq/">常见问题</a><a href="/contact/">联系预约</a>
+    <a href="/tax-audit/">税务稽查应对</a><a href="/tax-dispute/">税务争议处理</a><a href="/tax-crime-defense/">涉税刑事辩护</a><a href="/tax-compliance/">企业税务合规</a><a href="/cross-border-tax/">跨境税务合规</a><a href="/lawyer/">律师介绍</a><a href="/referral/">同行合作</a><a href="/blog/">律师专栏</a><a href="/faq/">常见问题</a><a href="/contact/">联系预约</a><a href="/en/" lang="en">EN / English</a>
   </nav><a class="btn btn-copper" href="/contact/">预约咨询</a><a class="mobile-phone" href="tel:%s">电话咨询 %s</a></div>
 </header>''' % (PHONE_TEL, PHONE_DISPLAY, PHONE_TEL, PHONE_DISPLAY)
 
@@ -685,7 +685,15 @@ def render(rel, meta):
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="%s">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=21">
+<style>
+/* 手机端语言按钮兜底样式：内联确保即使外部 CSS 缓存失效也能显示 */
+@media(max-width:1000px){
+  .header-actions{display:flex!important;margin-left:14px!important;gap:0!important}
+  .header-actions .header-phone,.header-actions .header-cta,.header-actions .btn{display:none!important}
+  .menu-toggle{margin-left:auto!important}
+}
+</style>
 <script type="application/ld+json">
 %s
 </script>
@@ -1319,7 +1327,7 @@ Sitemap: %s/sitemap.xml
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>页面未找到｜成都税务律师 曾太平</title>
 <meta name="robots" content="noindex,follow">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=21">
 </head>
 <body>
 <main id="main">
