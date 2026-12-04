@@ -485,7 +485,7 @@ HEADER = '''<a class="skip-link" href="#main">跳至正文</a>
     <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </div>
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true"><nav aria-label="手机导航">
-    <a href="/tax-audit/">税务稽查应对</a><a href="/tax-dispute/">税务争议处理</a><a href="/tax-crime-defense/">涉税刑事辩护</a><a href="/tax-compliance/">企业税务合规</a><a href="/cross-border-tax/">跨境税务合规</a><a href="/lawyer/">律师介绍</a><a href="/referral/">同行合作</a><a href="/blog/">律师专栏</a><a href="/faq/">常见问题</a><a href="/contact/">联系预约</a><a href="/en/" lang="en">EN / English</a>
+    <a href="/tax-audit/">税务稽查应对</a><a href="/tax-dispute/">税务争议处理</a><a href="/tax-crime-defense/">涉税刑事辩护</a><a href="/tax-compliance/">企业税务合规</a><a href="/cross-border-tax/">跨境税务合规</a><a href="/lawyer/">律师介绍</a><a href="/referral/">同行合作</a><a href="/blog/">律师专栏</a><a href="/faq/">常见问题</a><a href="/contact/">联系预约</a><a href="%%EN_HREF%%" lang="en">EN / English</a>
   </nav><a class="btn btn-copper" href="/contact/">预约咨询</a><a class="mobile-phone" href="tel:%s">电话咨询 %s</a></div>
 </header>''' % (PHONE_TEL, PHONE_DISPLAY, PHONE_TEL, PHONE_DISPLAY)
 
@@ -499,7 +499,7 @@ FOOTER = '''<footer class="site-footer">
   </div>
   <div class="footer-bottom"><span>© 成都税务律师 · %s</span></div>
 </footer>
-<div class="mobile-action-bar" aria-label="快捷操作"><a href="tel:%s"><span aria-hidden="true">☎</span>电话咨询</a><a href="/contact/#wechat-contact"><span aria-hidden="true">✚</span>加微信</a><a href="/contact/"><span aria-hidden="true">▣</span>预约咨询</a></div>
+<div class="mobile-action-bar" aria-label="快捷操作"><a href="tel:%s" style="color:#fff!important;font-weight:700!important"><span aria-hidden="true">☎</span>电话咨询</a><a href="/contact/#wechat-contact" style="color:#fff!important;font-weight:700!important"><span aria-hidden="true">✚</span>加微信</a><a href="/contact/" style="background:#7a4f20!important;color:#fff!important;font-weight:700!important"><span aria-hidden="true">▣</span>预约咨询</a></div>
 ''' % (LICENSE, ADDRESS, PHONE_TEL, PHONE_DISPLAY, EMAIL, EMAIL, FIRM, PHONE_TEL)
 
 EN_HEADER = '''<a class="skip-link" href="#main">Skip to content</a>
@@ -527,7 +527,7 @@ EN_FOOTER = '''<footer class="site-footer">
   </div>
   <div class="footer-bottom"><span>© Chengdu Tax Lawyer · %s · <a class="lang-link" href="%%ZH_HOME%%" lang="zh-CN">中文版</a></span></div>
 </footer>
-<div class="mobile-action-bar" aria-label="Quick actions"><a href="tel:%s"><span aria-hidden="true">☎</span>Call</a><a href="/en/contact/"><span aria-hidden="true">▣</span>Book</a></div>
+<div class="mobile-action-bar" aria-label="Quick actions"><a href="tel:%s" style="color:#fff!important;font-weight:700!important"><span aria-hidden="true">☎</span>Call</a><a href="/en/contact/" style="background:#7a4f20!important;color:#fff!important;font-weight:700!important"><span aria-hidden="true">▣</span>Book</a></div>
 ''' % (LICENSE, ADDRESS, PHONE_TEL, PHONE_DISPLAY_EN, EMAIL, EMAIL, FIRM_EN, PHONE_TEL)
 
 CMS_CATEGORIES = ['稽查应对', '争议救济', '刑事风险', '合规实务', '实务观察']
@@ -662,9 +662,14 @@ def render(rel, meta):
         header = HEADER
         footer = FOOTER
         # 中文页在 header-actions 内插入 EN 切换链接（避免挤压主导航换行）
+        # 有英文对应页时跳到对应页，否则回退英文首页
         if not rel.startswith('/admin'):
+            _en_href = BASE + alt_path if alt_path else BASE + '/en/'
             header = header.replace('<div class="header-actions">',
-                                    '<div class="header-actions"><a class="lang-link" href="/en/" lang="en">EN</a>', 1)
+                                    '<div class="header-actions"><a class="lang-link" href="%s" lang="en">EN</a>' % _en_href, 1)
+            header = header.replace('%EN_HREF%', _en_href)
+        else:
+            header = header.replace('%EN_HREF%', BASE + '/en/')
         crumb = breadcrumb(rel, meta)
         site_stats = '' if rel.startswith('/admin/') else '<script src="/assets/stats.js" defer></script>\n'
     html_doc = '''<!DOCTYPE html>
@@ -685,7 +690,7 @@ def render(rel, meta):
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="%s">
-<link rel="stylesheet" href="/assets/style.css?v=23">
+<link rel="stylesheet" href="/assets/style.css?v=24">
 <style>
 /* 手机端关键样式内联：即使外部 CSS 缓存失效也生效 */
 html,body{max-width:100%%!important;overflow-x:hidden!important}
