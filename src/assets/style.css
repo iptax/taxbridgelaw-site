@@ -345,6 +345,19 @@ body[data-path^="/en"] h1,body[data-path^="/en"] h2,body[data-path^="/en"] h3,bo
   .menu-toggle{border-color:var(--ink);background:rgba(255,255,255,.55)}
   .menu-toggle span{height:3px;background:var(--ink);margin:5px 0}
 }
+/* 英文品牌名较长：手机端缩小并允许收缩，确保汉堡菜单不被挤出边界 */
+@media(max-width:1000px){
+  body[data-path^="/en"] .brand{flex-shrink:1;min-width:0}
+  body[data-path^="/en"] .brand-cn{font-size:15px;letter-spacing:0}
+  body[data-path^="/en"] .brand-en{font-size:7.5px;letter-spacing:.12em}
+  body[data-path^="/en"] .header-inner{gap:8px}
+  body[data-path^="/en"] .menu-toggle{flex:0 0 46px;width:46px}
+  body[data-path^="/en"] .header-actions{flex-shrink:0}
+}
+@media(max-width:360px){
+  body[data-path^="/en"] .brand-cn{font-size:13.5px}
+  body[data-path^="/en"] .brand-en{font-size:7px}
+}
 /* 手机底部 Book 按钮提高文字对比度 */
 @media(max-width:760px){
   .mobile-action-bar a:last-child{background:#7a4f20;color:#fff;font-weight:700}
