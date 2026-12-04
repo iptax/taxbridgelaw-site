@@ -527,7 +527,7 @@ EN_FOOTER = '''<footer class="site-footer">
   </div>
   <div class="footer-bottom"><span>© Chengdu Tax Lawyer · %s · <a class="lang-link" href="%%ZH_HOME%%" lang="zh-CN">中文版</a></span></div>
 </footer>
-<div class="mobile-action-bar" aria-label="Quick actions"><a href="tel:%s" style="color:#fff!important;font-weight:700!important"><span aria-hidden="true">☎</span>Call</a><a href="/en/contact/#wechat-contact" style="color:#fff!important;font-weight:700!important"><span aria-hidden="true">✚</span>WeChat</a><a href="/en/contact/" style="background:#7a4f20!important;color:#fff!important;font-weight:700!important"><span aria-hidden="true">▣</span>预约咨询</a></div>
+<div class="mobile-action-bar" aria-label="Quick actions"><a href="tel:%s" style="color:#fff!important;font-weight:700!important"><span aria-hidden="true">☎</span>Call</a><a href="/en/contact/#wechat-contact" style="color:#fff!important;font-weight:700!important"><span aria-hidden="true">✚</span>WeChat</a><a href="/en/contact/" style="background:#7a4f20!important;color:#fff!important;font-weight:700!important"><span aria-hidden="true">▣</span>Book Now</a></div>
 ''' % (LICENSE, ADDRESS, PHONE_TEL, PHONE_DISPLAY_EN, EMAIL, EMAIL, FIRM_EN, PHONE_TEL)
 
 CMS_CATEGORIES = ['稽查应对', '争议救济', '刑事风险', '合规实务', '实务观察']
@@ -690,7 +690,7 @@ def render(rel, meta):
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="%s">
-<link rel="stylesheet" href="/assets/style.css?v=25">
+<link rel="stylesheet" href="/assets/style.css?v=26">
 <style>
 /* 手机端关键样式内联：即使外部 CSS 缓存失效也生效 */
 html,body{max-width:100%%!important;overflow-x:hidden!important}
