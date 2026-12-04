@@ -685,7 +685,7 @@ def render(rel, meta):
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="%s">
-<link rel="stylesheet" href="/assets/style.css?v=22">
+<link rel="stylesheet" href="/assets/style.css?v=23">
 <style>
 /* 手机端关键样式内联：即使外部 CSS 缓存失效也生效 */
 html,body{max-width:100%%!important;overflow-x:hidden!important}
@@ -695,8 +695,17 @@ body[data-path^="/en"] h1,body[data-path^="/en"] h2,body[data-path^="/en"] h3,bo
 @media(max-width:1000px){
   .header-actions{display:flex!important;margin-left:14px!important;gap:0!important}
   .header-actions .header-phone,.header-actions .header-cta,.header-actions .btn{display:none!important}
-  .menu-toggle{margin-left:auto!important;border-color:var(--ink)!important;background:rgba(255,255,255,.55)!important}
+  .menu-toggle{margin-left:auto!important;border-color:var(--ink)!important;background:rgba(255,255,255,.55)!important;flex:0 0 46px!important;width:46px!important}
   .menu-toggle span{height:3px!important;background:var(--ink)!important;margin:5px 0!important}
+  body[data-path^="/en"] .brand{flex-shrink:1!important;min-width:0!important}
+  body[data-path^="/en"] .brand-cn{font-size:15px!important;letter-spacing:0!important}
+  body[data-path^="/en"] .brand-en{font-size:7.5px!important;letter-spacing:.12em!important}
+  body[data-path^="/en"] .header-inner{gap:8px!important}
+  body[data-path^="/en"] .header-actions{flex-shrink:0!important}
+}
+@media(max-width:360px){
+  body[data-path^="/en"] .brand-cn{font-size:13.5px!important}
+  body[data-path^="/en"] .brand-en{font-size:7px!important}
 }
 @media(max-width:760px){
   .mobile-action-bar a:last-child{background:#7a4f20!important;color:#fff!important;font-weight:700!important}
