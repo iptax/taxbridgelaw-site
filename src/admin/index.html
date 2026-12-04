@@ -12,6 +12,7 @@
 </head>
 <body>
 <a class="stats-entry" href="/admin/stats/">访问统计 →</a>
-<script src="/assets/cms/decap-cms.js"></script>
+<div id="cms-error" style="display:none;font:14px/1.7 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;padding:24px;color:#9b3b2e">后台脚本加载失败，请检查网络后刷新页面。</div>
+<script src="https://registry.npmmirror.com/decap-cms/3.19.0/files/dist/decap-cms.js" onerror="document.getElementById('cms-error').style.display='block'"></script>
 </body>
 </html>
