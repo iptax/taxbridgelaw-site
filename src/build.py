@@ -690,7 +690,7 @@ def render(rel, meta):
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="%s">
-<link rel="stylesheet" href="/assets/style.css?v=26">
+<link rel="stylesheet" href="/assets/style.css?v=27">
 <style>
 /* 手机端关键样式内联：即使外部 CSS 缓存失效也生效 */
 html,body{max-width:100%%!important;overflow-x:hidden!important}
