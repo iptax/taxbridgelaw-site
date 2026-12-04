@@ -334,3 +334,14 @@ td p{margin:0;font-size:14.5px;max-width:none}
 body[data-path^="/en"] .main-nav{gap:2px 9px}
 body[data-path^="/en"] .main-nav a{font-size:11.5px}
 body[data-path^="/en"] .header-actions{gap:10px}
+
+/* 英文页信息表：标签较长，加宽首列并允许换行，避免与右侧数值重叠 */
+body[data-path^="/en"] .info-list>div{grid-template-columns:120px 1fr;gap:12px}
+body[data-path^="/en"] .info-list dt{white-space:normal}
+
+/* 手机端（≤1000px）：header-actions 原被整体隐藏，这里只保留语言按钮，让 EN / 中文在手机上可见 */
+@media(max-width:1000px){
+  .header-actions{display:flex;margin-left:14px;gap:0}
+  .header-actions .header-phone,.header-actions .header-cta,.header-actions .btn{display:none}
+  .menu-toggle{margin-left:auto}
+}
