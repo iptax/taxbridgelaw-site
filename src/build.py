@@ -1304,15 +1304,80 @@ def main():
     write_index_files()
     print('done')
 
+def _page_lastmod(rel, meta):
+    """页面内容最后修改日期：优先取源文件 mtime，取不到用构建当天。"""
+    frag = (meta or {}).get('frag')
+    if frag:
+        p = os.path.join(FRAG, frag)
+        if os.path.isfile(p):
+            try:
+                return datetime.date.fromtimestamp(os.path.getmtime(p)).isoformat()
+            except OSError:
+                pass
+    return datetime.date.today().isoformat()
+
+def _sitemap_entry(rel, meta):
+    """生成单条 <url>：含 lastmod、changefreq、priority 与中英 hreflang 互指。"""
+    loc = BASE + rel
+    is_en = (meta or {}).get('lang') == 'en'
+    lastmod = _page_lastmod(rel, meta)
+    # 按页面类型精细化优先级与更新频率
+    if rel == '/':
+        pri, freq = '1.0', 'weekly'
+    elif is_en and rel == '/en/':
+        pri, freq = '0.7', 'monthly'
+    elif is_en:
+        pri, freq = '0.6', 'monthly'
+    elif rel.startswith('/blog/'):
+        pri, freq = '0.5', 'yearly'
+    elif rel.startswith('/tax-') or rel == '/cross-border-tax/':
+        pri, freq = '0.8', 'monthly'
+    else:
+        pri, freq = '0.6', 'monthly'
+    # hreflang：自身 + 另一语言版本 + x-default（默认指向中文版）
+    links = ['    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' %
+             ('en' if is_en else 'zh-CN', loc)]
+    alt = alt_lang_url(rel, meta)
+    if alt:
+        links.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' %
+                     ('zh-CN' if is_en else 'en', BASE + alt))
+    xdefault = (BASE + alt if (is_en and alt) else (BASE + '/' if is_en else loc))
+    links.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % xdefault)
+    return ('  <url>\n'
+            '    <loc>%s</loc>\n'
+            '    <lastmod>%s</lastmod>\n'
+            '    <changefreq>%s</changefreq>\n'
+            '    <priority>%s</priority>\n'
+            '%s\n'
+            '  </url>') % (loc, lastmod, freq, pri, '\n'.join(links))
+
 def write_index_files():
-    urls = list(PAGES.keys())
+    # URL 去重（保持首次出现顺序），再按中文栏目 / 文章 / 英文分组排序
+    seen, urls = set(), []
+    for u in PAGES:
+        if u not in seen:
+            seen.add(u)
+            urls.append(u)
+    def group_key(u):
+        if u.startswith('/en/'): return 2
+        if u.startswith('/blog/'): return 1
+        return 0
+    urls.sort(key=group_key)
+    group_titles = {0: '中文栏目页', 1: '律师专栏文章', 2: '英文版页面'}
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+             '<?xml-stylesheet type="text/xsl" href="/assets/sitemap.xsl"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+             '        xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    last_group = None
     for u in urls:
-        pri = '1.0' if u == '/' else ('0.8' if u.startswith('/tax-') else '0.6')
-        lines.append('  <url><loc>%s%s</loc><changefreq>monthly</changefreq><priority>%s</priority></url>' % (BASE, u, pri))
+        g = group_key(u)
+        if g != last_group:
+            lines.append('  <!-- %s -->' % group_titles[g])
+            last_group = g
+        lines.append(_sitemap_entry(u, PAGES[u]))
     lines.append('</urlset>')
-    with open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8') as f: f.write('\n'.join(lines))
+    with open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
     robots = '''User-agent: *
 Allow: /
 
