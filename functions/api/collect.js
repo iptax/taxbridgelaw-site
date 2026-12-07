@@ -69,14 +69,17 @@ export async function onRequestPost({ request, env }) {
     width: Math.min(4000, Math.max(0, parseInt(d.w, 10) || 0)),
     lang: String(d.lang || '').slice(0, 20),
     country: String(cf.country || '').slice(0, 8),
+    // 一级行政区：中国访客用于细化到省份，其他国家不用（读取端按国家显示）。
+    region: String(cf.region || '').slice(0, 60),
+    regionCode: String(cf.regionCode || '').slice(0, 16),
   };
 
   try {
     await env.DB.prepare(
-      `INSERT INTO visits (ts, day, path, title, ref, host, visitor, width, lang, country)
-       VALUES (?,?,?,?,?,?,?,?,?,?)`
+      `INSERT INTO visits (ts, day, path, title, ref, host, visitor, width, lang, country, region, regionCode)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`
     ).bind(row.ts, row.day, row.path, row.title, row.ref, row.host,
-           row.visitor, row.width, row.lang, row.country).run();
+           row.visitor, row.width, row.lang, row.country, row.region, row.regionCode).run();
   } catch (e) {
     return json({ ok: false, error: 'db' }, 500);
   }
