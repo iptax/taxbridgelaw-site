@@ -1,6 +1,6 @@
 -- Cloudflare D1 建表语句
 -- 在 Cloudflare 控制台 → Workers & Pages → D1 → 选中数据库 → Console 中粘贴执行。
--- 本文件可重复执行：所有语句均为 CREATE TABLE IF NOT EXISTS，不会覆盖已有数据。
+-- 本文件可重复执行：所有语句均为 CREATE TABLE IF NOT EXISTS / ADD COLUMN 容错写法，不会覆盖已有数据。
 
 -- ① 页面浏览表（原有维度：PV / UV / 趋势 / 来源 / 地区 / 热门页面）
 CREATE TABLE IF NOT EXISTS visits (
@@ -14,10 +14,17 @@ CREATE TABLE IF NOT EXISTS visits (
   visitor TEXT    NOT NULL,
   width   INTEGER,
   lang    TEXT,
-  country TEXT
+  country TEXT,
+  region  TEXT,     -- V33 新增：一级行政区（中国=省份），来自 request.cf.region
+  regionCode TEXT  -- V33 新增：一级行政区代码，来自 request.cf.regionCode
 );
 CREATE INDEX IF NOT EXISTS idx_visits_day ON visits(day);
 CREATE INDEX IF NOT EXISTS idx_visits_visitor ON visits(visitor, path, ts);
+
+-- 已存在的 visits 表补列（SQLite/D1 不支持 ADD COLUMN IF NOT EXISTS，重复执行会报错，
+-- 单独执行下面两条即可；若提示 duplicate column name 说明已加过，属正常）。
+-- ALTER TABLE visits ADD COLUMN region TEXT;
+-- ALTER TABLE visits ADD COLUMN regionCode TEXT;
 
 -- ② 阅读参与表（新增维度：停留 / 滚动 / 互动 / 内容深度 / 设备画像）
 -- 每个页面浏览在离开时上报一行，只存汇总数字，不存点击明细或个人身份信息。
