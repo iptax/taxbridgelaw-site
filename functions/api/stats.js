@@ -64,48 +64,70 @@ export async function onRequestGet({ request, env }) {
       generatedAt: new Date().toISOString(),
     };
 
-    // 参与度维度依赖新增的 engagement 表；表不存在时静默降级。
-    try {
-      const [sum, ret, devices, engagedPages] = await Promise.all([
-        env.DB.prepare(`SELECT COUNT(*) AS views,
-                          ROUND(AVG(dur),1) AS avgDur, ROUND(AVG(scroll),1) AS avgScroll,
-                          ROUND(AVG(depth),1) AS avgDepth,
-                          SUM(CASE WHEN scroll>=80 THEN 1 ELSE 0 END) AS readCnt,
-                          SUM(CASE WHEN cta>0 THEN 1 ELSE 0 END) AS ctaCnt,
-                          SUM(CASE WHEN nav>0 THEN 1 ELSE 0 END) AS navCnt,
-                          SUM(cta) AS ctaTotal, SUM(nav) AS navTotal
-                        FROM engagement WHERE day>=?`).bind(start).first(),
-        env.DB.prepare(`SELECT COUNT(*) AS total, SUM(CASE WHEN c>1 THEN 1 ELSE 0 END) AS returning
-                        FROM (SELECT visitor, COUNT(*) AS c FROM engagement WHERE day>=? GROUP BY visitor)`).bind(start).first(),
-        env.DB.prepare(`SELECT CASE WHEN dev='' THEN '未知' WHEN dev='mobile' THEN '手机'
-                          WHEN dev='tablet' THEN '平板' ELSE '电脑' END AS name, COUNT(*) AS c
-                        FROM engagement WHERE day>=? GROUP BY dev ORDER BY c DESC`).bind(start).all(),
-        env.DB.prepare(`SELECT e.path, MAX(v.title) AS title, COUNT(*) AS views,
-                          ROUND(AVG(e.dur),1) AS avgDur, ROUND(AVG(e.scroll),1) AS avgScroll,
-                          SUM(e.cta) AS cta
-                        FROM engagement e LEFT JOIN visits v ON v.path=e.path
-                        WHERE e.day>=? GROUP BY e.path ORDER BY avgDur DESC LIMIT 8`).bind(start).all(),
-      ]);
-      const s = sum || {};
-      const views = s.views || 0;
-      result.eng = {
-        views,
-        avgDur: s.avgDur || 0,
-        avgScroll: s.avgScroll || 0,
-        avgDepth: s.avgDepth || 0,
-        readRate: pct(s.readCnt || 0, views),
-        ctaRate: pct(s.ctaCnt || 0, views),
-        navRate: pct(s.navCnt || 0, views),
-        returnRate: pct((ret && ret.returning) || 0, (ret && ret.total) || 0),
-        ctaTotal: s.ctaTotal || 0,
-        navTotal: s.navTotal || 0,
-        devices: (devices.results || []).map(r => ({ name: r.name, c: r.c })),
-        pages: (engagedPages.results || []).map(r => ({
-          path: r.path, title: r.title || r.path, views: r.views,
-          avgDur: r.avgDur, avgScroll: r.avgScroll, cta: r.cta,
-        })),
-      };
-    } catch (e) { /* engagement 表尚未创建，保持 result.eng = null */ }
+    // 参与度维度：每条查询独立执行，单条失败不影响其余维度；错误写入 engError 便于定位。
+    const engErr = [];
+    const run = async (label, sql) => {
+      try { return await env.DB.prepare(sql).bind(start).all(); }
+      catch (e) { engErr.push(label + ': ' + (e && e.message ? e.message : String(e))); return null; }
+    };
+    // 用 .all() 取回，再在 JS 里聚合，避开 D1 对子查询别名 / 聚合别名的兼容差异。
+    const [rowsSum, rowsDev, rowsPages, rowsVisits] = await Promise.all([
+      run('eng-sum', `SELECT day, visitor, dur, scroll, nav, cta, depth, dev, path FROM engagement WHERE day>=?`),
+      run('eng-dev', `SELECT dev FROM engagement WHERE day>=?`),
+      run('eng-pages', `SELECT path, dur, scroll, cta FROM engagement WHERE day>=?`),
+      run('visit-titles', `SELECT path, MAX(title) AS title FROM visits WHERE day>=? GROUP BY path`),
+    ]);
+
+    const E = (rowsSum && rowsSum.results) || [];
+    const views = E.length;
+    const avg = (f) => E.length ? Math.round(E.reduce((a, r) => a + (Number(r[f]) || 0), 0) / E.length * 10) / 10 : 0;
+    const readCnt  = E.filter(r => (Number(r.scroll) || 0) >= 80).length;
+    const ctaCnt   = E.filter(r => (Number(r.cta) || 0) > 0).length;
+    const navCnt   = E.filter(r => (Number(r.nav) || 0) > 0).length;
+    const ctaTotal = E.reduce((a, r) => a + (Number(r.cta) || 0), 0);
+    const navTotal = E.reduce((a, r) => a + (Number(r.nav) || 0), 0);
+    const byVisitor = {};
+    E.forEach(r => { const v = r.visitor || ''; byVisitor[v] = (byVisitor[v] || 0) + 1; });
+    const visitors = Object.keys(byVisitor);
+    const returning = visitors.filter(v => byVisitor[v] > 1).length;
+
+    const devMap = { '': '未知', mobile: '手机', tablet: '平板', desktop: '电脑' };
+    const devCount = {};
+    (((rowsDev && rowsDev.results) || []).forEach(r => {
+      const k = devMap[r.dev] || '电脑'; devCount[k] = (devCount[k] || 0) + 1;
+    }));
+    const devices = Object.keys(devCount).map(k => ({ name: k, c: devCount[k] })).sort((a, b) => b.c - a.c);
+
+    const titleMap = {};
+    (((rowsVisits && rowsVisits.results) || []).forEach(r => { titleMap[r.path] = r.title; }));
+    const pageMap = {};
+    (((rowsPages && rowsPages.results) || []).forEach(r => {
+      const p = r.path || '';
+      if (!pageMap[p]) pageMap[p] = { path: p, views: 0, durSum: 0, scrollSum: 0, cta: 0 };
+      const g = pageMap[p];
+      g.views++; g.durSum += Number(r.dur) || 0; g.scrollSum += Number(r.scroll) || 0; g.cta += Number(r.cta) || 0;
+    }));
+    const pagesEng = Object.keys(pageMap).map(p => {
+      const g = pageMap[p];
+      return { path: p, title: titleMap[p] || p, views: g.views,
+               avgDur: Math.round(g.durSum / g.views * 10) / 10,
+               avgScroll: Math.round(g.scrollSum / g.views * 10) / 10, cta: g.cta };
+    }).sort((a, b) => b.avgDur - a.avgDur).slice(0, 8);
+
+    result.eng = {
+      views,
+      avgDur: avg('dur'),
+      avgScroll: avg('scroll'),
+      avgDepth: avg('depth'),
+      readRate: pct(readCnt, views),
+      ctaRate: pct(ctaCnt, views),
+      navRate: pct(navCnt, views),
+      returnRate: pct(returning, visitors.length),
+      ctaTotal, navTotal,
+      devices,
+      pages: pagesEng,
+    };
+    if (engErr.length) result.engError = engErr;
 
     return json(result);
   } catch (e) {
