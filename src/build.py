@@ -28,13 +28,13 @@ HOURS = '工作日 9:00–18:00'
 # ---------------------------------------------------------------- 页面元数据
 PAGES = {
   '/': dict(
-    title='成都税务律师曾太平｜税务稽查应对·争议·涉税刑事辩护',
-    desc='成都税务律师曾太平，律师与税务师双资格，执业20年以上，为成都及四川企业、股东、财务高管处理税务稽查、税务争议与涉税刑事案件。咨询电话 139 0823 0232。',
-    h1='成都税务律师：为企业、股东与财务高管应对税务稽查、税务争议与涉税刑事案件',
+    title='成都税务律师曾太平｜税务稽查、税务争议与涉税刑事辩护',
+    desc='成都税务律师曾太平，具有律师、税务师及专利代理师资格，专注税务稽查应对、税务行政复议与诉讼、涉税刑事辩护、企业税务合规及跨境税务法律服务，为企业及其实际控制人、股东与高级管理人员提供专业税务法律服务。',
+    h1='成都税务律师：专注税务争议解决与涉税刑事法律服务',
     frag='home.html', og='hero-pen.webp', group='首页'),
   '/tax-audit/': dict(
     title='税务稽查应对｜成都税务律师 曾太平',
-    desc='成都税务稽查律师曾太平，为企业、股东与财务高管处理《税务检查通知书》应对、账册核对、陈述申辩与稽查沟通。执业20年以上。电话 139 0823 0232。',
+    desc='成都税务稽查律师曾太平，为企业及其实际控制人、股东与高级管理人员处理《税务检查通知书》应对、账册核对、陈述申辩与稽查沟通。执业20年以上。电话 139 0823 0232。',
     h1='成都税务稽查律师：收到税务检查通知后，企业如何有序应对',
     frag='tax-audit.html', og='blog-1.webp', group='稽查'),
   '/tax-dispute/': dict(
@@ -74,7 +74,7 @@ PAGES = {
     frag='faq.html', og='hero-pen.webp', group='问答'),
   '/blog/': dict(
     title='律师专栏｜成都税务律师 曾太平',
-    desc='成都税务律师曾太平专栏，按稽查应对、争议救济、刑事风险、合规实务、实务观察分类，梳理企业、股东与财务高管常遇到的涉税法律问题。电话 139 0823 0232。',
+    desc='成都税务律师曾太平专栏，按稽查应对、争议救济、刑事风险、合规实务、实务观察分类，梳理企业及其实际控制人、股东与高级管理人员常遇到的涉税法律问题。电话 139 0823 0232。',
     h1='成都税务律师专栏：稽查应对、争议救济、刑事风险与合规实务',
     frag='blog.html', og='blog-1.webp', group='专栏'),
   '/blog/tax-audit-notice-first-step/': dict(
@@ -97,7 +97,7 @@ PAGES = {
     date='2026-10-27', modified='2026-10-27'),
   '/contact/': dict(
     title='联系与预约咨询｜成都税务律师 曾太平',
-    desc='联系成都税务律师曾太平：电话 139 0823 0232，办公地址成都市金牛区蜀西路42号。服务成都及四川企业、股东与财务高管处理涉税法律事务。',
+    desc='联系成都税务律师曾太平：电话 139 0823 0232，办公地址成都市金牛区蜀西路42号。服务成都及四川企业及其实际控制人、股东与高级管理人员处理涉税法律事务。',
     h1='联系与预约：先说眼前最紧要的事',
     frag='contact.html', og='hero-pen.webp', group='联系'),
   '/privacy/': dict(
@@ -111,13 +111,13 @@ PAGES = {
 FIRM_EN = 'SGLA LAW FIRM'
 EN_PAGES = {
   '/en/': dict(
-    title='Chengdu Tax Lawyer Zeng Taiping | Tax Audits, Disputes & Criminal Defense',
-    desc='Zeng Taiping, a Chengdu tax lawyer qualified as both lawyer and tax accountant, with over 20 years in practice, advises businesses, shareholders and finance leaders in Chengdu and Sichuan on tax audits, tax disputes and tax-related criminal cases. Call +86 139 0823 0232.',
-    h1='A Chengdu tax lawyer for businesses, shareholders and finance leaders facing tax audits, tax disputes and tax-related criminal cases',
+    title='Chengdu Tax Lawyer Zeng Taiping | Tax Audits, Tax Disputes & Tax-Related Criminal Defense',
+    desc='Chengdu tax lawyer Zeng Taiping, qualified as lawyer, tax accountant and patent agent, focuses on tax audit response, administrative reconsideration and litigation, tax-related criminal defense, corporate tax compliance and cross-border tax services for businesses and their actual controllers, shareholders and senior executives.',
+    h1='Chengdu Tax Lawyer: Focused on Tax Dispute Resolution and Tax-Related Criminal Legal Services',
     frag='en/home.html', og='hero-pen.webp', group='首页', lang='en'),
   '/en/tax-audit/': dict(
     title='Tax Audit Response | Chengdu Tax Lawyer Zeng Taiping',
-    desc='Chengdu tax lawyer Zeng Taiping advises businesses, shareholders and finance leaders during tax authority examinations — from the scope of the notice to books, transaction records, written submissions and communication. Over 20 years in practice. Call +86 139 0823 0232.',
+    desc='Chengdu tax lawyer Zeng Taiping advises businesses and their actual controllers, shareholders and senior executives during tax authority examinations — from the scope of the notice to books, transaction records, written submissions and communication. Over 20 years in practice. Call +86 139 0823 0232.',
     h1='Tax audit response in Chengdu: how a business should respond to a tax inspection notice',
     frag='en/tax-audit.html', og='blog-1.webp', group='稽查', lang='en'),
   '/en/tax-dispute/': dict(
@@ -157,7 +157,7 @@ EN_PAGES = {
     frag='en/faq.html', og='hero-pen.webp', group='问答', lang='en'),
   '/en/contact/': dict(
     title='Contact & Book a Consultation | Chengdu Tax Lawyer Zeng Taiping',
-    desc='Contact Chengdu tax lawyer Zeng Taiping: +86 139 0823 0232, office in Jinniu District, Chengdu. Serving businesses, shareholders and finance leaders in Chengdu and Sichuan on tax law matters.',
+    desc='Contact Chengdu tax lawyer Zeng Taiping: +86 139 0823 0232, office in Jinniu District, Chengdu. Serving businesses and their actual controllers, shareholders and senior executives in Chengdu and Sichuan on tax law matters.',
     h1='Contact and appointment: start with what matters most right now',
     frag='en/contact.html', og='hero-pen.webp', group='联系', lang='en'),
 }
@@ -218,7 +218,7 @@ GLOBAL_FAQ = [
  ('刑事', '税务违法行为多久之后不再处罚？', '按《税收征收管理法》第八十六条，违反税收法律、行政法规应受行政处罚的行为，五年内未被发现的，不再给予行政处罚。该期限与税款追征期限是不同制度，需分别判断。'),
  ('刑事', '财务负责人或股东个人会承担什么责任？', '通常结合其是否参与决策、是否直接实施相关行为、岗位权限与获益情况判断；单位是否构成犯罪需单独评价。尽早固定岗位职责、审批流程和授权文件有助于厘清边界。'),
  ('刑事', '财务负责人被经侦传唤时，企业应立即做什么？', '先确认传唤文书性质与涉嫌罪名，固定岗位职责与审批资料，避免企业与个人口径冲突；同时梳理相关业务事实与票据流转。是否委托律师及如何配合，建议尽快单独沟通。'),
- ('合作方式', '首次咨询收费吗？律师费怎么计算？', '首次沟通 15 分钟免费。正式委托采用固定费用，或基础费用加风险代理费；具体计费阶段与费用范围在委托合同中约定，本页不作结果承诺。'),
+ ('合作方式', '律师费怎么计算？', '根据案件类型、争议金额、工作内容、复杂程度及所处程序阶段综合确定。税务合规、专项法律顾问及法律咨询等服务，可按服务范围和工作量协商确定固定费用；争议解决、诉讼及刑事辩护等服务，按照适用的律师服务收费规定及委托合同约定执行。本页不作结果承诺。'),
  ('合作方式', '沟通内容会保密吗？', '会。律师对执业活动中知悉的委托人有关情况和信息依法负有保密义务。沟通内容依法保密，请勿在留言中提交完整账册或敏感个人信息，具体保密范围以委托合同与法律规定为准。'),
  ('合作方式', '成都以外的四川其他地市或外省案件能办理吗？', '可以沟通。成都及四川各地市案件通常可以现场办理；外省案件是否适合以及如何安排，取决于文书管辖、办案阶段与资料调取方式。请先说明所在地与当前阶段。'),
  ('合作方式', '同行合作的案件如何衔接？', '先确认现有代理范围、案件阶段与资料交接方式，再围绕涉税问题明确分工。我们会尊重原代理关系，只就约定的涉税事项开展工作，不替代原代理律师的整体服务。'),
@@ -280,7 +280,7 @@ EN_GLOBAL_FAQ = [
  ('crime', 'After how long can a tax violation no longer be penalized?', 'Under Article 86 of the Law on the Administration of Tax Collection, a violation not discovered within five years is no longer subject to administrative penalty. This period and the tax recovery period are different regimes and should be assessed separately.'),
  ('crime', 'What personal responsibility may a finance leader or shareholder bear?', 'Generally assessed by whether they took part in decisions, directly carried out the conduct, their role and authority, and any benefit; whether the company constitutes a crime is assessed separately. Preserving job descriptions, approval records and authorization documents early helps clarify the boundary.'),
  ('crime', 'What should a company do immediately when a finance leader is summoned by police?', 'First confirm the nature of the summons document and the alleged offence, preserve job descriptions and approval materials, avoid conflicting positions between company and individual, and map the relevant business facts and invoice flows. Whether to engage a lawyer and how to cooperate should be discussed promptly and separately.'),
- ('coop', 'Is the first consultation charged? How are fees calculated?', 'The first 15-minute conversation is free. A formal engagement is billed as a fixed fee, or a base fee plus a contingency component; billing stages and fee scope are set out in the engagement agreement, with no promise of outcome on this page.'),
+ ('coop', 'How are legal fees calculated?', 'Fees are determined by the type of case, amount in dispute, scope of work, complexity and procedural stage. Compliance, advisory and consultation services may be billed as an agreed fixed fee based on scope and workload; dispute resolution, litigation and criminal defense follow the applicable lawyer fee rules and the engagement agreement. This page makes no promise of outcome.'),
  ('coop', 'Will my communications be kept confidential?', 'Yes. Lawyers are legally bound to keep confidential information about clients learned in the course of practice. Communications are protected by law; please do not send complete ledgers or sensitive personal information in a message. The scope of confidentiality is governed by the engagement agreement and the law.'),
  ('coop', 'Can you handle matters outside Chengdu, in other parts of Sichuan or other provinces?', 'We can discuss it. Matters in Chengdu and elsewhere in Sichuan can usually be handled in person; whether an out-of-province matter is suitable and how it would be arranged depends on jurisdiction, the case stage and how documents are obtained. Please state your location and current stage.'),
  ('coop', 'How are co-counsel matters handed over?', 'We first confirm the existing scope of representation, case stage and document handover method, then define the division of work around the tax issues. We respect the original representation, work only on the agreed tax matters and do not replace the original lawyer\'s overall service.'),
@@ -293,39 +293,60 @@ REVIEW_NOTE = ''
 CMS_ARTICLES = []
 
 def _jsonld_en(rel, meta):
-    graphs = [{
-      '@type': 'LegalService',
-      '@id': BASE + '/en/#legalservice',
-      'name': 'Chengdu Tax Lawyer · Zeng Taiping',
-      'description': 'Tax audit response, tax dispute resolution, tax-related criminal defense, corporate tax compliance and cross-border tax compliance in Chengdu and Sichuan, China.',
-      'url': BASE + '/en/',
-      'telephone': PHONE_TEL,
-      'email': EMAIL,
-      'image': BASE + '/assets/hero-pen.webp',
-      'address': {'@type': 'PostalAddress', 'streetAddress': ADDRESS,
-                  'addressLocality': 'Chengdu', 'addressRegion': 'Sichuan', 'addressCountry': 'CN'},
-      'areaServed': [{'@type': 'AdministrativeArea', 'name': 'Chengdu'},
-                     {'@type': 'AdministrativeArea', 'name': 'Sichuan'}],
-      'provider': {'@type': 'LegalService', 'name': FIRM_EN},
-    }]
-    if rel == '/en/lawyer/':
-        graphs.append({
-          '@type': 'Person', '@id': BASE + '/en/lawyer/#person',
-          'name': 'Zeng Taiping', 'jobTitle': 'Lawyer, tax accountant',
-          'worksFor': {'@type': 'Organization', 'name': FIRM_EN},
-          'hasCredential': [
-            {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': 'PRC Lawyer License', 'identifier': LICENSE},
-            {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': 'Tax Accountant'},
-            {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': 'Patent Agent'},
-          ],
-          'memberOf': [
-            {'@type': 'Organization', 'name': 'SGLA Fiscal & Tax Law Committee'},
-            {'@type': 'Organization', 'name': 'China Certified Tax Agents Association'},
-          ],
-          'knowsAbout': ['Tax audit response','Tax dispute resolution','Tax-related criminal defense','Corporate tax compliance','Cross-border tax compliance'],
-          'url': BASE + '/en/lawyer/',
-          'sameAs': ['https://sgla.com/LawyerDetail/372933'],
-        })
+    POSTAL = {'@type': 'PostalAddress', 'streetAddress': ADDRESS,
+              'addressLocality': 'Chengdu', 'addressRegion': 'Sichuan', 'addressCountry': 'CN'}
+    graphs = [
+      {
+        '@type': 'Organization', '@id': BASE + '/en/#organization',
+        'name': FIRM_EN, 'url': 'https://sgla.com/',
+        'address': POSTAL, 'telephone': PHONE_TEL,
+      },
+      {
+        '@type': 'Person', '@id': BASE + '/en/#person',
+        'name': 'Zeng Taiping', 'jobTitle': 'Lawyer, tax accountant, patent agent',
+        'worksFor': {'@id': BASE + '/en/#organization'},
+        'hasCredential': [
+          {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': 'PRC Lawyer License', 'identifier': LICENSE},
+          {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': 'Tax Accountant'},
+          {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': 'Patent Agent'},
+        ],
+        'memberOf': [
+          {'@type': 'Organization', 'name': 'SGLA National Fiscal & Tax Law Committee'},
+          {'@type': 'Organization', 'name': 'China Certified Tax Agents Association'},
+        ],
+        'knowsAbout': ['Tax audit response','Tax dispute resolution','Tax-related criminal defense','Corporate tax compliance','Cross-border tax compliance'],
+        'url': BASE + '/en/lawyer/',
+        'sameAs': ['https://sgla.com/LawyerDetail/372933'],
+      },
+      {
+        '@type': 'LegalService',
+        '@id': BASE + '/en/#legalservice',
+        'name': 'Chengdu Tax Lawyer · Zeng Taiping',
+        'description': 'Tax audit response, tax dispute resolution, tax-related criminal defense, corporate tax compliance and cross-border tax compliance in Chengdu, Sichuan and nationwide in China.',
+        'url': BASE + '/en/',
+        'telephone': PHONE_TEL,
+        'email': EMAIL,
+        'image': BASE + '/assets/hero-pen.webp',
+        'address': POSTAL,
+        'areaServed': [
+          {'@type': 'AdministrativeArea', 'name': 'Chengdu'},
+          {'@type': 'AdministrativeArea', 'name': 'Sichuan'},
+          {'@type': 'Country', 'name': 'China'},
+        ],
+        'provider': {'@id': BASE + '/en/#organization'},
+        'employee': {'@id': BASE + '/en/#person'},
+      },
+      {
+        '@type': 'WebSite', '@id': BASE + '/en/#website',
+        'name': 'Chengdu Tax Lawyer · Zeng Taiping', 'url': BASE + '/en/',
+        'inLanguage': 'en', 'publisher': {'@id': BASE + '/en/#organization'},
+      },
+      {
+        '@type': 'WebPage', '@id': BASE + rel + '#webpage',
+        'url': BASE + rel, 'name': meta['h1'],
+        'isPartOf': {'@id': BASE + '/en/#website'}, 'inLanguage': 'en',
+      },
+    ]
     if rel in EN_SERVICE_FAQS:
         graphs.append({
           '@type': 'FAQPage', '@id': BASE + rel + '#faq',
@@ -356,43 +377,65 @@ def jsonld_page(rel, meta):
     if is_en:
         return _jsonld_en(rel, meta)
     graphs = []
+    # 实体拆分：律所(Organization) / 律师(Person) / 服务(LegalService) / 网站(WebSite)，用 @id 关联
+    POSTAL = {'@type': 'PostalAddress', 'streetAddress': ADDRESS,
+              'addressLocality': '成都市', 'addressRegion': '四川省', 'addressCountry': 'CN'}
+    graphs.append({
+      '@type': 'Organization', '@id': BASE + '/#organization',
+      'name': FIRM, 'url': 'https://sgla.com/',
+      'address': POSTAL, 'telephone': PHONE_TEL,
+    })
+    graphs.append({
+      '@type': 'Person', '@id': BASE + '/#person',
+      'name': NAME, 'jobTitle': '律师、税务师、专利代理师',
+      'worksFor': {'@id': BASE + '/#organization'},
+      'hasCredential': [
+        {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': '中华人民共和国律师执业证', 'identifier': LICENSE},
+        {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': '税务师资格'},
+        {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': '专利代理师资格'},
+      ],
+      'knowsAbout': ['税务稽查应对','税务争议处理','涉税刑事辩护','骗取出口退税罪辩护','企业税务合规与筹划','跨境税务合规'],
+      'memberOf': [
+        {'@type': 'Organization', 'name': '中联全国财税法律专业委员会'},
+        {'@type': 'Organization', 'name': '中国注册税务师协会'},
+      ],
+      'url': BASE + '/lawyer/',
+      'sameAs': ['https://sgla.com/LawyerDetail/372933'],
+    })
     graphs.append({
       '@type': 'LegalService',
       '@id': BASE + '/#legalservice',
       'name': '成都税务律师 · 曾太平',
-      'description': '为成都及四川企业、股东与财务高管处理税务稽查应对、税务争议、涉税刑事辩护、企业税务合规与跨境税务合规。',
+      'description': '为成都及四川企业及其实际控制人、股东与高级管理人员处理税务稽查应对、税务争议、涉税刑事辩护、企业税务合规与跨境税务合规。',
       'url': BASE + '/',
       'telephone': PHONE_TEL,
       'email': EMAIL,
       'image': BASE + '/assets/hero-pen.webp',
-      'address': {'@type': 'PostalAddress', 'streetAddress': ADDRESS,
-                  'addressLocality': '成都市', 'addressRegion': '四川省', 'addressCountry': 'CN'},
-      'areaServed': [{'@type': 'AdministrativeArea', 'name': '成都市'},
-                     {'@type': 'AdministrativeArea', 'name': '四川省'}],
+      'address': POSTAL,
+      'areaServed': [
+        {'@type': 'AdministrativeArea', 'name': '成都市'},
+        {'@type': 'AdministrativeArea', 'name': '四川省'},
+        {'@type': 'Country', 'name': '中国'},
+      ],
       'openingHoursSpecification': {'@type': 'OpeningHoursSpecification',
         'dayOfWeek': ['Monday','Tuesday','Wednesday','Thursday','Friday'],
         'opens': '09:00', 'closes': '18:00'},
       'knowsAbout': ['税务稽查应对','税务争议处理','涉税刑事辩护','骗取出口退税罪辩护','企业税务合规与筹划','跨境税务合规'],
-      'provider': {'@type': 'LegalService', 'name': FIRM},
+      'provider': {'@id': BASE + '/#organization'},
+      'employee': {'@id': BASE + '/#person'},
     })
-    if rel == '/lawyer/':
-        graphs.append({
-          '@type': 'Person', '@id': BASE + '/lawyer/#person',
-          'name': NAME, 'jobTitle': '律师、税务师',
-          'worksFor': {'@type': 'Organization', 'name': FIRM},
-          'hasCredential': [
-            {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': '中华人民共和国律师执业证', 'identifier': LICENSE},
-            {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': '税务师资格'},
-            {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': '专利代理师资格'},
-          ],
-          'knowsAbout': ['税务稽查应对','税务争议处理','涉税刑事辩护','骗取出口退税罪辩护','企业税务合规与筹划','跨境税务合规'],
-          'memberOf': [
-            {'@type': 'Organization', 'name': '中联财税法律专业委员会'},
-            {'@type': 'Organization', 'name': '中国注册税务师协会'},
-          ],
-          'url': BASE + '/lawyer/',
-          'sameAs': ['https://sgla.com/LawyerDetail/372933'],
-        })
+    graphs.append({
+      '@type': 'WebSite', '@id': BASE + '/#website',
+      'name': '成都税务律师 · 曾太平', 'url': BASE + '/',
+      'inLanguage': 'zh-CN',
+      'publisher': {'@id': BASE + '/#organization'},
+    })
+    graphs.append({
+      '@type': 'WebPage', '@id': BASE + rel + '#webpage',
+      'url': BASE + rel, 'name': meta['h1'],
+      'isPartOf': {'@id': BASE + '/#website'},
+      'inLanguage': 'zh-CN',
+    })
     if rel in SERVICE_FAQS:
         graphs.append({
           '@type': 'FAQPage', '@id': BASE + rel + '#faq',
@@ -690,7 +733,7 @@ def render(rel, meta):
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="%s">
-<link rel="stylesheet" href="/assets/style.css?v=27">
+<link rel="stylesheet" href="/assets/style.css?v=34">
 <style>
 /* 手机端关键样式内联：即使外部 CSS 缓存失效也生效 */
 html,body{max-width:100%%!important;overflow-x:hidden!important}
@@ -1140,7 +1183,7 @@ def generated_article_body(article):
     related = ('<section class="section-pad"><div class="wrap"><h2>相关服务</h2>'
                '<div class="related-grid"><a class="related-card" href="/tax-audit/"><h3>税务稽查应对</h3>'
                '<p>收到检查通知后的应对步骤与材料清单。</p></a>'
-               '<a class="related-card" href="/contact/"><h3>预约咨询</h3><p>电话 %s，工作日 24 小时内回复。</p></a>'
+               '<a class="related-card" href="/contact/"><h3>联系律师</h3><p>电话 %s，通常在一个工作日内回复。</p></a>'
                '</div></div></section>') % PHONE_DISPLAY
     body = ('<article class="wrap article">%s<h1>%s</h1><p class="post-meta">曾太平律师 · <time datetime="%s">%s</time> · '
             '%s</p>%s<div class="prose">%s</div>%s</article>%s') % (
@@ -1414,7 +1457,7 @@ Sitemap: %s/sitemap.xml
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>页面未找到｜成都税务律师 曾太平</title>
 <meta name="robots" content="noindex,follow">
-<link rel="stylesheet" href="/assets/style.css?v=21">
+<link rel="stylesheet" href="/assets/style.css?v=34">
 </head>
 <body>
 <main id="main">
@@ -1453,10 +1496,10 @@ Sitemap: %s/sitemap.xml
     with open(os.path.join(DIST, 'CNAME'), 'w', encoding='utf-8') as f: f.write('taxbridgelaw.com\n')
     llms = '''# 成都税务律师 · 曾太平
 
-> 本站由上海中联（成都）律师事务所律师曾太平维护，面向成都及四川地区的企业、股东与财务高管，提供涉税法律事务服务。本站内容仅供一般性参考，不构成正式法律意见；涉及法律条文与期限的内容以现行有效法规和具体文书载明内容为准。
+> 本站由上海中联（成都）律师事务所律师曾太平维护，面向成都及四川地区的企业及其实际控制人、股东与高级管理人员，提供涉税法律事务服务。本站内容仅供一般性参考，不构成正式法律意见；涉及法律条文与期限的内容以现行有效法规和具体文书载明内容为准。
 
 ## 服务对象
-企业负责人、股东、财务负责人，以及需要处理涉税法律事务的同行律师。
+企业及其实际控制人、股东与高级管理人员，以及需要处理涉税法律事务的同行律师。
 
 ## 五项服务
 1. 税务稽查应对：收到《税务检查通知书》后，核对检查范围与期限，梳理账册和交易材料，确定陈述申辩与沟通顺序。
