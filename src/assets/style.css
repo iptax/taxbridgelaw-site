@@ -80,6 +80,9 @@ h4{font-size:17px}
 .hero-lead{font-size:clamp(16px,1.35vw,19px);max-width:32em;color:var(--brown);margin:0 0 30px}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-bottom:18px}
 .hero-note{font-size:12.5px;color:var(--muted);margin:0 0 22px}
+.hero-identity{font-size:14px;color:var(--brown);margin:0 0 22px;line-height:1.7}
+.hero-identity .sep{color:var(--copper);padding:0 6px}
+@media(max-width:600px){.hero-identity{font-size:13px}}
 .trust-strip{display:flex;flex-wrap:wrap;gap:10px 16px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 .trust-strip span{padding-left:14px;position:relative}
 .trust-strip span:before{content:"·";position:absolute;left:0;color:var(--copper)}
@@ -125,7 +128,11 @@ h4{font-size:17px}
 .deadline-card .big{font-family:var(--serif);font-size:30px;line-height:1.2;margin-bottom:12px;color:#f4d9b4}
 .deadline-card p{font-size:14px;color:var(--cream-dim);margin:0 0 10px;max-width:none}
 .deadline-card .law{font-size:12px;color:#cbbba9}
-.deadline-foot{font-size:13px;color:var(--muted);margin-top:16px}
+.deadline-extra{margin-top:18px;padding:18px 22px;background:var(--paper);border-left:3px solid var(--copper)}
+.deadline-extra p{font-size:13.5px;color:var(--brown);margin:0 0 10px;line-height:1.7}
+.deadline-extra p:last-child{margin-bottom:0}
+.deadline-extra strong{color:var(--copper-dark)}
+.deadline-foot{font-size:13px;color:var(--muted);margin-top:16px;line-height:1.7}
 
 /* ---------- 信任指标：桌面三栏，手机竖排且三框等宽等高 ---------- */
 .metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
