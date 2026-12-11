@@ -68,31 +68,31 @@ PAGES = {
     h1='同行合作：涉税稽查、争议与刑事案件的协同办案方式',
     frag='referral.html', og='hero-pen.webp', group='合作'),
   '/faq/': dict(
-    title='涉税法律常见问题｜成都税务律师 曾太平',
-    desc='成都税务律师曾太平解答税务稽查追征期、复议前置、复议与诉讼期限、逃税罪不予追究条件、虚开发票罪认定、处罚时效等常见问题。电话 139 0823 0232。',
-    h1='涉税法律常见问题：稽查、争议、刑事与合作方式',
+    title='税务法律服务常见问题｜税务稽查、税务争议与涉税刑事',
+    desc='税务稽查、税务争议、涉税刑事及律师委托常见问题解答，了解律师介入时机、法律服务方式、委托流程及相关注意事项。成都税务律师曾太平。电话 139 0823 0232。',
+    h1='税务法律服务常见问题',
     frag='faq.html', og='hero-pen.webp', group='问答'),
   '/blog/': dict(
-    title='律师专栏｜成都税务律师 曾太平',
-    desc='成都税务律师曾太平专栏，按稽查应对、争议救济、刑事风险、合规实务、实务观察分类，梳理企业及其实际控制人、股东与高级管理人员常遇到的涉税法律问题。电话 139 0823 0232。',
-    h1='成都税务律师专栏：稽查应对、争议救济、刑事风险与合规实务',
+    title='曾太平律师税务法律专栏｜税务稽查、税务争议与涉税刑事',
+    desc='聚焦税务稽查应对、税务争议解决、涉税刑事、企业税务合规及跨境税务，分享税务法律实务分析与典型问题研究。成都税务律师曾太平。电话 139 0823 0232。',
+    h1='曾太平律师税务法律专栏',
     frag='blog.html', og='blog-1.webp', group='专栏'),
   '/blog/tax-audit-notice-first-step/': dict(
-    title='收到税务稽查通知书怎么办｜成都税务律师 曾太平',
-    desc='成都税务律师曾太平解析收到税务检查通知书后的内部预案、统一沟通窗口与资料核对顺序，说明相关期限与法律依据。电话 139 0823 0232。',
-    h1='收到税务稽查通知书，企业该如何迈出第一步？',
+    title='收到税务稽查通知书后，企业应当如何准备与应对？｜成都税务律师',
+    desc='收到通知书后企业有一个关键准备窗口期。本文梳理资料核查、内部沟通与对外口径统一的优先顺序，以及检查范围与期限的核对方法。成都税务律师曾太平。',
+    h1='收到税务稽查通知书后，企业应当如何准备与应对？',
     frag='post-audit-notice.html', og='blog-1.webp', group='文章',
     date='2026-11-19', modified='2026-11-19'),
   '/blog/virtual-invoice-criminal-risk/': dict(
-    title='虚开发票刑事风险识别｜成都税务律师 曾太平',
-    desc='成都涉税刑事辩护律师曾太平解析虚开增值税专用发票的认定边界、法释〔2024〕4号要点与企业票据流程风险识别。电话 139 0823 0232。',
-    h1='虚开增值税发票的刑事风险，企业如何识别与预防？',
+    title='虚开增值税专用发票罪的认定边界｜成都税务律师 曾太平',
+    desc='并非所有票据流向不一致的情形都构成虚开。本文结合法释〔2024〕4号，梳理主观故意与客观行为的认定标准，以及企业票据流程的风险识别。',
+    h1='什么情况下构成虚开增值税专用发票罪？企业关注哪些风险？',
     frag='post-virtual-invoice.html', og='blog-2.webp', group='文章',
     date='2026-11-10', modified='2026-11-10'),
   '/blog/reconsideration-or-litigation/': dict(
-    title='税务复议还是诉讼｜成都税务律师 曾太平',
-    desc='成都税务争议律师曾太平说明纳税争议复议前置、罚款可直接起诉、复议60日与起诉15日等期限，帮助选择救济路径。电话 139 0823 0232。',
-    h1='发生税务争议后，该选行政复议还是行政诉讼？',
+    title='税务争议发生后，复议与诉讼如何选择？｜成都税务律师',
+    desc='税务处理决定与税务行政处罚在救济路径上存在重要区别——前者须经复议前置，后者可直接诉讼。本文分析两类决定的识别方法与期限计算。',
+    h1='税务争议发生后，行政复议与行政诉讼应当如何选择？',
     frag='post-remedy.html', og='blog-3.webp', group='文章',
     date='2026-10-27', modified='2026-10-27'),
   '/contact/': dict(
@@ -151,9 +151,9 @@ EN_PAGES = {
     h1='Co-counsel cooperation: how tax audit, dispute and criminal cases are handled together',
     frag='en/referral.html', og='hero-pen.webp', group='合作', lang='en'),
   '/en/faq/': dict(
-    title='Tax Law FAQ | Chengdu Tax Lawyer Zeng Taiping',
-    desc='Chengdu tax lawyer Zeng Taiping answers common questions on audit recovery periods, the reconsideration prerequisite, reconsideration and litigation deadlines, tax evasion exemptions and falsified invoice offences. Call +86 139 0823 0232.',
-    h1='Tax law frequently asked questions: audits, disputes, criminal exposure and cooperation',
+    title='Tax Legal Services FAQ | Audits, Disputes & Criminal Exposure',
+    desc='Answers to common questions on tax audits, tax disputes, tax-related criminal exposure and engaging a lawyer — when to involve counsel, how matters are handled, the engagement process and key considerations. Chengdu tax lawyer Zeng Taiping.',
+    h1='Tax Legal Services — Frequently Asked Questions',
     frag='en/faq.html', og='hero-pen.webp', group='问答', lang='en'),
   '/en/contact/': dict(
     title='Contact & Book a Consultation | Chengdu Tax Lawyer Zeng Taiping',
@@ -203,27 +203,141 @@ SERVICE_FAQS = {
 }
 
 GLOBAL_FAQ = [
- ('稽查', '税务稽查一般会查几年？', '按《税收征收管理法》第五十二条，因税务机关责任少缴税款的三年内可要求补缴且不加收滞纳金；因纳税人计算错误等失误少缴的，一般追征期三年，特殊情况延长至五年；对偷税、抗税、骗税不受上述期限限制，应先确认少缴税款的形成原因。'),
- ('稽查', '收到《税务检查通知书》后先做什么？', '先核对通知的检查对象、所属期间、事项与提供资料期限，保存原始资料，指定统一的对外沟通窗口。不要在核对账务和交易事实前仓促形成统一解释；可先带上通知与核心合同沟通。'),
- ('稽查', '税务稽查期间可以自查补税吗？', '可以，但时点、范围和书面表述会影响后续定性与滞纳金计算。建议先核对所属期间与账面差异，再决定是否提交自查说明。涉及定性风险的情形，更应先固定交易事实。'),
- ('稽查', '只有股东或财务高管被调查，也能一起处理企业的事吗？', '可以。个人事项往往与企业交易、审批或财务流程相关。我们会同时梳理企业与个人的事实和程序位置，分别识别需要说明、保存和应对的问题，避免陈述相互矛盾。'),
- ('争议', '对补税决定不服，可以直接起诉吗？', '不可以。纳税争议须先缴纳税款及滞纳金或提供相应担保，经税务机关确认后申请行政复议；对复议决定不服才能起诉。前置程序依据《税收征收管理法》第八十八条。'),
- ('争议', '对税务罚款不服怎么办？', '对税务行政处罚决定不服，可以申请行政复议，也可以直接向人民法院提起行政诉讼，不需要以复议为前置程序。期限以文书告知为准，依据《税收征收管理法》第八十八条。'),
- ('争议', '税务行政复议和行政诉讼的期限是多久？', '一般情况下，复议申请应自知道行政行为之日起六十日内提出；不服复议决定的，自收到复议决定书之日起十五日内起诉；直接起诉通常自知道或应当知道行政行为之日起六个月内，起算以文书送达情况为准。'),
- ('争议', '纳税争议中“先缴税或提供担保”如何操作？', '按《税收征收管理法》第八十八条及相关实施细则，纳税担保需经税务机关确认，担保形式、金额和确认程序以主管税务机关要求为准。涉及分期或延缓缴纳的，需以批准文件为依据。'),
- ('争议', '税务文书中告知的期限和法律规定不一致怎么办？', '先以文书载明的期限作为行动基准，同时立即核对现行有效的法律依据；确有疑问的，应尽早通过书面方式向作出机关确认，避免错过救济期间。'),
- ('刑事', '补缴税款后还会被追究刑事责任吗？', '《刑法》第二百零一条第四款规定，经税务机关下达追缴通知后补缴税款、缴纳滞纳金并已受行政处罚的，不予追究刑事责任；但五年内曾因逃避缴纳税款受过刑事处罚或两次以上行政处罚的除外。法释〔2024〕4号进一步明确立案前补缴期限，需结合案件所处阶段适用。'),
- ('刑事', '什么情况会构成虚开增值税专用发票罪？', '依据《刑法》第二百零五条及法释〔2024〕4号第十条，无实际业务开票、超实际抵扣业务开票、虚构交易主体开票、篡改发票电子信息等可能构成本罪；为虚增业绩、融资、贷款等不以骗抵税款为目的且未造成税款损失的，不以本罪论处，认定重点是业务真实性与骗抵税款目的。'),
- ('刑事', '什么情况会构成骗取出口退税罪？', '依据《刑法》第二百零四条及法释〔2024〕4号第七条，假报出口或其他欺骗手段包括使用非法取得的发票申报出口退税、将未负税业务申报为已税业务、冒用他人出口业务、虚构出口业务要素、以伪造单据虚构出口事实等。骗取国家出口退税款十万元以上为“数额较大”，五十万元以上、五百万元以上分别为“数额巨大”“数额特别巨大”（该解释第八条），金额以查实的退税款为准。'),
- ('刑事', '税务违法行为多久之后不再处罚？', '按《税收征收管理法》第八十六条，违反税收法律、行政法规应受行政处罚的行为，五年内未被发现的，不再给予行政处罚。该期限与税款追征期限是不同制度，需分别判断。'),
- ('刑事', '财务负责人或股东个人会承担什么责任？', '通常结合其是否参与决策、是否直接实施相关行为、岗位权限与获益情况判断；单位是否构成犯罪需单独评价。尽早固定岗位职责、审批流程和授权文件有助于厘清边界。'),
- ('刑事', '财务负责人被经侦传唤时，企业应立即做什么？', '先确认传唤文书性质与涉嫌罪名，固定岗位职责与审批资料，避免企业与个人口径冲突；同时梳理相关业务事实与票据流转。是否委托律师及如何配合，建议尽快单独沟通。'),
- ('合作方式', '律师费怎么计算？', '根据案件类型、争议金额、工作内容、复杂程度及所处程序阶段综合确定。税务合规、专项法律顾问及法律咨询等服务，可按服务范围和工作量协商确定固定费用；争议解决、诉讼及刑事辩护等服务，按照适用的律师服务收费规定及委托合同约定执行。本页不作结果承诺。'),
- ('合作方式', '沟通内容会保密吗？', '会。律师对执业活动中知悉的委托人有关情况和信息依法负有保密义务。沟通内容依法保密，请勿在留言中提交完整账册或敏感个人信息，具体保密范围以委托合同与法律规定为准。'),
- ('合作方式', '成都以外的四川其他地市或外省案件能办理吗？', '可以沟通。成都及四川各地市案件通常可以现场办理；外省案件是否适合以及如何安排，取决于文书管辖、办案阶段与资料调取方式。请先说明所在地与当前阶段。'),
- ('合作方式', '同行合作的案件如何衔接？', '先确认现有代理范围、案件阶段与资料交接方式，再围绕涉税问题明确分工。我们会尊重原代理关系，只就约定的涉税事项开展工作，不替代原代理律师的整体服务。'),
+ # ---------- 一、税务稽查与检查 ----------
+ ('稽查', '税务稽查一般会检查哪些内容？',
+  '不少企业在收到检查通知时，最想知道的是"他们会查什么、查到什么程度"。税务检查通常围绕纳税申报的真实性展开，范围由检查通知书载明的事项与所属期间决定，并非无限扩大。了解大致范围，有助于判断需要准备哪些材料、哪些问题会成为重点。',
+  '按照《税收征收管理法》第五十四条，税务机关有权检查账簿、记账凭证、报表及相关资料，检查纳税人电子信息系统，查询存款账户与纳税人的生产经营活动，并可责成提供相关资料。检查事项与期间一般在《税务检查通知书》中载明。',
+  '检查范围因线索来源不同而各有侧重：例行检查多聚焦申报数据与账簿凭证是否一致；举报或风险线索指向的检查，往往集中在特定交易、特定年度或特定税种；涉及关联交易、私户收款或发票流向的，检查会延伸到资金流与业务流。超出通知书载明范围的检查要求，可以与检查人员核实依据。',
+  '实务上建议先以通知书为边界建立材料清单：按所属期间整理申报表、账簿凭证、合同与付款记录，对检查关注的重点事项单独归集。发现口径不一致时，先核实事实再作说明，避免在材料未核对前形成相互矛盾的陈述。'),
+
+ ('稽查', '收到《税务检查通知书》后，企业应当先做什么？',
+  '收到通知书后，企业常见的第一反应是立刻配合、尽快把材料交上去。对案情简单、金额有限的检查，这样做通常没有问题。但如果涉及重大交易定性、较大补税金额或潜在刑事风险，抢在核对事实之前提交材料或形成口径，往往会压缩后续可用的应对空间。',
+  '《税务检查通知书》通常会载明检查对象、所属期间、检查事项与要求提供资料的期限。按《税收征收管理法》第五十四条，企业有义务如实提供相关资料，不得拒绝、隐瞒。同时，纳税人依法享有陈述、申辩的权利。',
+  '关键区别在于"配合"与"仓促回应"并不是一回事：按期提供真实材料是法定义务；但在事实尚未核对清楚时对交易性质作出定性表态、或签署与账簿不符的说明，则可能带来额外风险。金额较小、事实清楚的事项可以自行处理；涉及定性争议或金额较大的，宜先核对再回应。',
+  '建议先确认文书真伪与载明事项，保存原始资料，指定一个对外沟通窗口统一口径，并按期限要求制定资料提交计划。带上通知书、申报资料与核心合同尽早做一次初步评估，有助于判断是否需要律师介入。'),
+
+ ('稽查', '税务稽查期间，什么时候需要聘请律师介入？',
+  '许多企业习惯等税务处理决定出来后再请律师，认为"到时候再救济也不迟"。对于事实清楚、金额有限的检查，这种安排通常可行。但当案件涉及重大交易定性、较大补税金额、跨年度复杂事项或潜在刑事风险时，等到处理决定作出再介入，最有价值的工作窗口往往已经过去。',
+  '依据《税收征收管理法》第五十四条，检查阶段税务机关可以要求提供资料、询问并记录；《行政处罚法》第四十四条、第四十五条则要求在作出处罚决定前告知事实、理由与依据，并听取当事人的陈述申辩。这些程序环节为律师参与提供了明确空间。',
+  '是否需要介入，可以按三点自我判断：一是补税金额是否可能达到较大规模；二是交易定性是否存在实质争议（如关联交易、股权转让、发票流向）；三是检查中是否已出现刑事风险信号（如私户收款、虚开线索）。三项中有其一，尽早介入的价值通常大于事后救济；反之，简单检查可先自行配合。',
+  '建议在收到通知书后即做一次阶段性评估，明确当前程序位置、资料准备重点与可能的争议点。律师在检查阶段可以协助核对文书范围、梳理交易事实、参与沟通并准备陈述申辩材料；需要强调的是，这不改变企业如实提供资料的法定义务。'),
+
+ ('稽查', '税务律师可以代理或陪同企业参与税务检查过程吗？',
+  '企业常问"律师能不能替我们去跟税务人员沟通"。这里需要区分两类事情：客观事实的说明与材料的提供，通常由企业自身完成最准确；而程序权利的行使、法律意见的表达与争议口径的把关，则适合由律师参与。把两者的角色分清，配合会更顺畅。',
+  '《税收征收管理法》第五十四条赋予税务机关检查权，纳税人应如实提供资料并享有陈述、申辩权。律师可以依据委托，协助企业核对检查范围、指导资料准备、参与沟通并出具法律意见；涉及听证的，《行政处罚法》第六十三条、第六十四条允许当事人要求听证并委托代理。',
+  '需要明确的边界是：律师不能替代企业完成事实陈述——交易是否真实发生、款项如何流转，企业最清楚；对于检查人员要求提供的账簿、凭证等资料，企业应按规定如实提交，律师的作用在于确保提交范围与检查事项相对应、口径前后一致。若检查中发现涉嫌犯罪线索，程序性质会发生变化，届时企业层面与个人层面的应对需要分别评估。',
+  '实务中较稳妥的做法是由企业指定一名熟悉业务的对接人，律师协助其梳理材料与口径，并在需要表达法律意见或行使程序权利时参与沟通。这样既不回避配合义务，也能避免因表述不当产生新的争议。'),
+
+ # ---------- 二、税务争议与救济 ----------
+ ('争议', '对税务处理决定不服，可以直接提起行政诉讼吗？',
+  '拿到补税决定后，很多企业的第一反应是"直接去法院告"。但对税款本身有异议的案件，这个路径通常走不通——法律要求先经过行政复议这道程序。区分"对税款有异议"和"对处罚有异议"，是选择救济路径的第一步。',
+  '《税收征收管理法》第八十八条第一款规定：纳税人、扣缴义务人、纳税担保人同税务机关在纳税上发生争议时，必须先依照税务机关的纳税决定缴纳或者解缴税款及滞纳金或者提供相应的担保，然后可以依法申请行政复议；对行政复议决定不服的，可以依法向人民法院起诉。',
+  '这里的关键是"纳税争议"的范围，主要指税款征收、计税依据、税率适用等实体争议，这类案件必须先缴税或提供经确认的担保，再申请复议，对复议决定不服才能起诉。它适用于纳税争议；对处罚决定、强制执行措施或税收保全措施不服的，属于另一类争议，不适用这一前置要求（见下一题）。此外，缴税或担保是复议的门槛，不等于认可原决定。',
+  '建议先确认文书性质究竟是《税务处理决定书》还是《税务行政处罚决定书》，再据此判断路径。若属纳税争议，应尽早规划缴税或担保安排——由于复议申请期限与缴清税款或担保确认的时点相关，资金或担保的筹措时间需要预留。'),
+
+ ('争议', '对税务罚款不服，应当如何申请救济？',
+  '与补税争议不同，企业对罚款决定不服时，法律给了更直接的选择：既可以申请行政复议，也可以直接向法院起诉，不需要先缴罚款、也不需要复议前置。这一点常被混淆，值得单独说明。',
+  '《税收征收管理法》第八十八条第二款规定：当事人对税务机关的处罚决定、强制执行措施或者税收保全措施不服的，可以依法申请行政复议，也可以依法向人民法院起诉。选择其中一种路径后，另一种路径的适用会受到程序规则限制。',
+  '需要注意的是两条路径各有利弊：复议程序相对简便、周期较短，由上级税务机关审查，适合强调专业认定与程序瑕疵的案件；行政诉讼由法院审查，独立性更强，适合法律争议突出、需要司法判断的案件。选择时要考虑期限——直接起诉一般为六个月，申请复议一般为六十日，起算点以文书送达与告知情况确定，不可两误。罚款决定作出前若已告知听证权利，听证是处罚程序中的重要环节，与事后救济是两个阶段。',
+  '建议收到处罚决定后先核对文书载明的救济方式与期限，再结合争议焦点选择路径。若同时涉及补税与罚款，两类决定的救济路径不同，需要分别规划、分别按期行动，避免用一种思路处理两份文书。'),
+
+ ('争议', '税务行政复议和行政诉讼的期限如何计算？',
+  '期限问题是税务争议中最容易造成不可逆后果的环节——错过期限，往往直接丧失救济机会。期限并非都从"收到文书之日"起算，不同程序、不同情形的起算点并不相同，这是最需要仔细核对的地方。',
+  '依《行政复议法》（2023修订，2024年1月1日施行）第二十条，一般应自知道或应当知道行政行为之日起六十日内申请复议；该条还规定，行政机关作出行政行为时未告知复议权利、机关和期限的，申请期限自知道或应当知道上述事项之日起算，但自知道或应当知道行政行为内容之日起最长不超过一年。依《行政诉讼法》第四十六条，直接起诉一般应自知道或应当知道作出行政行为之日起六个月内提出；不服复议决定的，依《行政诉讼法》第四十五条，自收到复议决定书之日起十五日内起诉。',
+  '税务案件还有一处特别规则：依《税务行政复议规则》第三十三条，纳税争议的复议申请期限，自纳税人缴清税款和滞纳金或者提供担保并得到确认之日起计算，而不是从"知道行政行为之日"起算。这一点与一般行政复议的起算点不同，容易被忽略。此外，行政处罚追责期限（如《税收征收管理法》第八十六条的五年）是另一套制度，与救济期限无关，不应混用。',
+  '建议把每份文书的送达日期、缴税或担保确认日期分别记录下来，据此推算各程序的期限，并预留材料准备时间。文书告知的期限与法律规定不一致，或对起算点有疑问时，应尽早以书面方式向作出机关确认，不要以口头答复替代核对。'),
+
+ ('争议', '税务争议已经发生，什么时候委托律师比较合适？',
+  '不少企业在争议初期选择自行沟通，希望"先试试看"，到复议或诉讼阶段再请律师。对于事实清楚、金额有限的事项，这样安排通常可行；但如果争议涉及交易定性、证据结构或程序瑕疵，等到进入正式程序再介入，证据与口径往往已经定型，调整空间会明显变小。',
+  '税务争议的处理高度依赖程序节点：陈述申辩、听证、复议申请、缴税或担保安排、起诉期限，每一步都有相应要求。以《行政处罚法》为例，当事人要求听证的，应在告知后五日内提出——这类短期限决定了委托时点不能过晚。',
+  '判断是否到了委托时点，可以看三点：一是争议金额是否已经具体到需要测算风险敞口；二是问题是否从"事实核对"转向"法律适用与程序选择"；三是是否已进入有明确期限的程序（如听证告知、复议期限起算）。当后两点出现时，委托的边际价值通常高于继续自行摸索；若仅是对某项申报口径的初步疑问，先内部核对往往更经济。',
+  '建议带上税务文书、送达凭证、相关合同与账簿资料做一次阶段性评估，明确当前程序位置、可用期限与争议焦点。律师介入后可以先解决"路径选择与期限管理"这类不可逆事项，再逐步展开实体论证，避免把有限时间花在后期难以补救的问题上。'),
+
+ # ---------- 三、涉税刑事风险 ----------
+ ('刑事', '企业涉税违法，法定代表人和财务负责人会承担刑事责任吗？',
+  '涉税案件一旦进入刑事程序，企业和相关人员最关心的是"会不会追到人"。答案不是简单的"会"或"不会"——它取决于罪名本身是否有单位犯罪形态，以及个人在决策和执行中的实际参与程度。把这两层分开看，判断会清晰很多。',
+  '《刑法》第三十条规定公司、企业等单位实施的危害社会行为，法律规定为单位犯罪的，应当负刑事责任；第三十一条规定单位犯罪的，对单位判处罚金，并对其直接负责的主管人员和其他直接责任人员判处刑罚。第二百零五条虚开增值税专用发票罪包含单位犯罪形态；而逃税罪（第二百零一条）的刑事责任实务中多落在自然人身上。',
+  '个人是否入责，关键在于是否为"直接负责的主管人员"或"其他直接责任人员"，通常结合是否参与决策、是否直接实施相关行为、岗位权限与获益情况判断，并非所有担任法定代表人或财务负责人职务的人都会被追责。名义挂职、未参与实际经营决策的人员与直接拍板、组织实施的人员，结论可能完全不同。',
+  '企业与涉案个人在利益可能冲突时，可能需要分别委托律师——例如企业强调交易真实以减轻单位责任，而个人需要说明自己未参与决策，两者口径需要分别设计。建议尽早固定岗位职责、授权审批文件与实际参与程度的证据，避免把"职务身份"直接等同于"责任承担"。'),
+
+ ('刑事', '企业补缴税款后，是否还可能被追究逃税罪的刑事责任？',
+  '很多企业认为"把税补上就没事了"。这个判断在一定条件下成立，但并非绝对——补缴的时点、是否已完成行政处理、以及此前的违法记录，都会影响结论。更要注意的是，这套规则只适用于逃税罪，不适用于虚开或骗取出口退税。',
+  '《刑法》第二百零一条第四款规定：有第一款行为，经税务机关依法下达追缴通知后，补缴应纳税款、缴纳滞纳金、已受行政处罚的，不予追究刑事责任；但是，五年内因逃避缴纳税款受过刑事处罚或者被税务机关给予二次以上行政处罚的除外。这是逃税罪特有的行政前置与免责机制。',
+  '关键要区分四种情形：税务机关通知前主动补缴且系初次违法的，适用空间较大；税务机关下达追缴通知后按规定补缴税款、缴纳滞纳金并已受行政处罚的，依法不予追究刑事责任；已被公安机关立案后再补缴的，通常不能再适用这一行政免责机制，但仍可作为量刑情节；案件涉及虚开发票或骗取出口退税的，影响机制完全不同，不能套用逃税罪的分析框架。此外，五年内曾因逃避缴纳税款受刑事处罚或两次以上行政处罚的，属于法定除外情形。',
+  '建议先确认案件所处阶段——是税务检查、行政处理还是已经立案，再判断补缴的时点与方式。补缴不仅是付款动作，还涉及追缴通知、滞纳金、行政处罚是否已完成等程序要件，宜在专业评估后推进，并完整保存缴款凭证与行政处理文书。'),
+
+ ('刑事', '什么情况下可能构成虚开增值税专用发票罪？',
+  '发票流向与真实业务对不上，是企业最紧张的情形之一。但需要明确：并非所有票据不一致都构成犯罪——是否以骗取税款为目的、是否造成国家税款损失，是区分罪与非罪的核心。这一点在近年司法解释中已经明确。',
+  '《刑法》第二百零五条规定了虚开增值税专用发票罪。最高人民法院、最高人民检察院《关于办理危害税收征管刑事案件适用法律若干问题的解释》（法释〔2024〕4号）第十条列举了构成"虚开"的情形，包括没有实际业务开具发票、有实际业务但超开、以虚构主体开具、篡改发票电子信息等；同时明确，为虚增业绩、融资、贷款等目的开具，不以骗抵税款为目的且未因抵扣造成税款被骗损失的，不以本罪论处。',
+  '适用上的关键在于两点：一是是否存在真实业务——有真实交易但票面金额、主体与实际不完全一致的，与完全无业务的虚构开票，性质不同；二是是否具有骗抵税款目的并造成税款损失。此外，此罪有单位犯罪形态，单位与直接责任人员可能同时被追究，与个人逃税案件的结构并不相同。',
+  '建议先把合同、交付凭证、资金流水、发票与抵扣情况放在同一时间线上核对，识别不一致的具体环节。发现异常时，优先固定能够证明交易真实性的材料，并评估是否已产生抵扣与税款损失；不同环节对应不同的应对策略，笼统地"补票"或"冲红"未必能消除风险。'),
+
+ ('刑事', '涉税刑事案件能否申请取保候审或不批准逮捕？',
+  '一旦相关人员被刑事拘留，家属和企业最急迫的问题往往是"能不能先出来"。取保候审与不批准逮捕是两种不同程序，适用阶段和条件各异，但都不是自动获得——需要结合涉嫌罪名、可能判处的刑罚与社会危险性具体判断。',
+  '《刑事诉讼法》第六十七条规定，可能判处管制、拘役或者独立适用附加刑的，可能判处有期徒刑以上刑罚但采取取保候审不致发生社会危险性的，患严重疾病、生活不能自理或怀孕哺乳自己婴儿的妇女且不致发生社会危险性的，以及羁押期限届满案件尚未办结的，可以取保候审。关于逮捕，第八十一条规定，人民检察院在审查批准逮捕时可以讯问犯罪嫌疑人、听取辩护律师意见；犯罪嫌疑人认罪认罚的，应当告知其诉讼权利。',
+  '涉税案件在这两项程序上有其特点：一是案件多与资金、账册、书证等证据相关，证据固定程度影响社会危险性判断；二是补缴税款、挽回国家税款损失的情况，可能成为评估的因素之一；三是涉税犯罪非暴力性质明显，符合条件时申请空间相对存在。但能否获批取决于具体案情，不能承诺结果；处于侦查阶段的案件，律师可以提交不予批准逮捕的法律意见或取保候审申请。',
+  '建议尽早委托律师会见，了解涉嫌罪名与案件阶段，再据此准备申请材料：包括固定居住与工作证明、家庭需要照护的情形、退缴税款或挽回损失的材料等。同时要避免企业与个人就事实作出相互矛盾的陈述，否则可能影响后续辩护空间。'),
+
+ ('刑事', '财务负责人被公安机关传唤，企业和当事人应当如何应对？',
+  '财务负责人被经侦传唤，企业和当事人往往的第一反应是慌乱，或急于"把事情说清楚"。但传唤的性质、涉嫌罪名与个人参与程度尚未明确时，仓促陈述容易留下前后不一的记录，反而增加后续说明难度。先弄清程序位置，再决定如何应对，是更稳妥的顺序。',
+  '依据《刑事诉讼法》，公安机关可以依法对犯罪嫌疑人进行讯问、传唤；当事人有如实回答与辨认的权利义务，也有拒绝回答与本案无关问题的权利。单位是否构成单位犯罪另需单独评价——这取决于是否以单位名义实施、违法所得是否归单位等，并不因某个人被传唤就自动成立。',
+  '个人层面与单位层面的关注点不同：个人要判断是否属于"直接负责的主管人员"或"其他直接责任人员"，关键在于是否参与决策、是否直接实施及岗位权限；单位则要梳理相关交易与票据流程、固定岗位职责与授权审批材料。若企业与涉案个人的利益出现分歧，可能需要分别委托律师，避免用一套口径处理两个层面的问题。',
+  '建议先确认传唤文书的性质与涉嫌罪名，核实是否有拘留等强制措施；当事人接受询问时应就已知事实如实陈述，对不清楚的事项不作推测性回答。企业侧同步固定岗位职责与审批流程材料，梳理业务事实与票据流转，并尽快就是否需要律师介入作出决定。'),
+
+ # ---------- 四、律师委托与合作 ----------
+ ('合作方式', '税务律师与注册税务师（税务师）有什么区别？',
+  '企业在选择专业人士时，容易把"税务律师"和"税务师"混为一谈——两者都处理税务问题，但专业训练、执业依据与工作重点不同。了解区别，有助于判断当前问题更适合由谁来解决，或者是否需要两者协作。',
+  '税务律师是依法取得律师执业证书、以律师身份执业的专业人员，执业受《律师法》规范，工作重心在法律适用、程序权利、争议解决与刑事辩护；税务师是通过税务师职业资格考试并依法执业的专业人员，工作重心在税务申报、涉税鉴证、税务咨询与筹划等财税专业领域。曾太平律师同时具有律师与税务师资格，可在两类视角下协同处理问题。',
+  '分工上的典型区别是：申报准确性、税额计算、鉴证报告等事项，通常由税务师事务所承担更为常见；而涉及法律定性、行政复议与诉讼、听证程序、涉税刑事风险与证据规则的事项，属于律师的核心工作范围。案件往往跨越两者——比如补税金额的计算需要财税核对，而救济路径的选择与期限管理则由律师把关。',
+  '建议按问题性质判断：如果是申报或核算层面的疑问，税务师可以高效解决；如果涉及"是否构成偷税""该走复议还是诉讼""是否触及刑事风险"这类法律判断，建议由税务律师评估。复杂案件中，律师与税务师协作往往比单一视角更有效。'),
+
+ ('合作方式', '税务律师的服务费用如何确定？',
+  '委托前最实际的问题之一便是费用。税务案件在金额、复杂程度与程序阶段上差异很大，因此收费通常不是统一定价，而是根据案件具体情况与服务范围协商确定，并在委托合同中明确约定。',
+  '律师服务收费一般综合案件类型、争议金额、工作内容、复杂程度、耗时与所处程序阶段等因素确定。税务合规审查、专项法律顾问与法律咨询等服务，可按服务范围与工作量约定固定费用；税务行政复议、行政诉讼与涉税刑事辩护等服务，则结合案件复杂程度与程序阶段确定。具体计费方式与费用范围以委托合同约定为准。',
+  '需要明确的边界是：本页不对案件结果作出承诺，收费也不与案件结果直接挂钩作出保证。交谈阶段可以先说明案件所处环节与核心争议，据此判断工作范围——是阶段性评估、专项法律意见，还是覆盖多个程序的全程服务。范围不同，费用结构自然不同；在范围未明确前比较报价，意义有限。',
+  '建议在首次沟通时准备好税务文书、所处阶段与大致争议金额，以便对工作内容作出具体评估。费用条款、服务范围、双方权利义务均以书面委托合同为准，沟通阶段可以先就工作范围达成一致，再讨论费用安排。'),
+
+ ('合作方式', '税务案件能否只委托律师处理其中某一个环节？',
+  '不少企业并不打算把整个案件全程委托出去，而是希望"只做这一段"——比如只评估是否应复议、只参与听证、或只处理取保候审申请。这种分阶段委托在实践中是可行的，关键是事先把阶段边界写清楚。',
+  '律师服务范围由委托合同约定，可以针对特定事项或特定程序阶段提供法律服务，例如阶段性法律评估、听证代理、复议或诉讼代理、刑事程序中的会见与取保候审申请等。每个阶段的工作内容、交付成果与费用应分别明确。',
+  '分阶段委托的边界在于：阶段性服务只覆盖约定事项，不自动延伸到其他程序。例如完成听证代理后，若进入复议或诉讼，需要另行确认是否继续委托；刑事程序中，侦查、审查起诉与审判阶段通常也需要分别约定。此外，不同阶段之间存在信息与策略衔接，若后续更换或增加受托律师，需要注意材料交接与口径一致。',
+  '建议先明确当前最需要解决的具体问题，据此确定委托范围——把"先做一次评估"和"全程代理"区分开来，有助于控制成本。阶段性工作完成后，再根据案件进展决定是否进入下一阶段，避免一次性约定超出实际需要的服务范围。'),
+
+ ('合作方式', '企业已经聘请会计师事务所或税务师事务所，还需要税务律师吗？',
+  '很多企业已有长期合作的会计师或税务师团队，因此在考虑律师时会问"是不是重复了"。事实上，两类专业人员在税务事务中承担的角色并不相同——是否需要律师，取决于问题是否进入法律判断与程序争议层面。',
+  '会计师事务所、税务师事务所的工作重点在财务核算、纳税申报、涉税鉴证与税务筹划等财税专业事项；税务律师的工作重点在法律适用、程序权利、争议解决与刑事辩护。曾太平律师同时具有律师与税务师资格，能够在两类视角之间衔接，但律师的业务范围仍以法律服务为限。',
+  '判断是否需要律师，可以看问题性质：如果争议停留在"税额如何计算、申报如何更正"层面，现有财税顾问团队通常可以处理；当问题转向"是否构成偷税、救济路径如何选择、听证与复议期限如何把握、是否触及刑事风险"时，就进入了律师的专业范围。有时还需要两类机构协作——由税务师核对税额与账目，由律师处理法律定性与程序。',
+  '建议在出现法律定性争议、收到处罚或处理文书、或发现刑事风险信号时，安排一次独立的法律评估。已有财税顾问并不意味着多余：相反，把事实与数据准备交由熟悉的财税团队，把法律判断交由律师，往往分工更清晰、成本更有效。'),
+
+ ('合作方式', '委托律师后，企业提供的资料和商业信息如何保密？',
+  '企业在委托前常有顾虑：把账册、合同、交易安排交给律师，信息是否安全。这种顾虑是合理的——涉税材料往往包含企业经营的核心信息，保密既是律师的职业义务，也应在委托关系中落实为具体安排。',
+  '《律师法》第三十八条规定，律师应当保守在执业活动中知悉的国家秘密、商业秘密，不得泄露当事人的隐私。依照律师执业规范，律师对执业中知悉的委托人有关情况和信息负有保密义务，该义务不因委托关系结束而终止，法律规定应当披露的情形除外。',
+  '需要区分的是：律师的保密义务覆盖执业中知悉的委托人信息，但具体保密范围、资料使用方式与返还或销毁安排，仍应在委托合同中明确。沟通阶段建议先提供阶段性材料与事实说明，避免在委托关系成立前提交完整账册或敏感个人信息；涉密程度较高的资料，可约定专人保管、限定使用范围与传递方式。',
+  '建议在委托合同中写明保密条款与资料处理方式，交接材料时制作清单并约定返还或留存期限。对于特别敏感的商业模式或客户信息，可以在沟通初期说明保密要求，由律师据此安排相应的资料接收与保管流程。'),
+
+ ('合作方式', '成都以外的企业或外地案件可以委托办理吗？',
+  '外地企业常担心"成都在地律师能不能办我们这里的案子"。地理距离本身通常不是障碍——税务法律事务大量依赖书面材料与程序节点，是否适合委托，更多取决于案件管辖、程序阶段与资料调取方式。',
+  '律师执业不受地域限制，可以接受异地当事人的委托。税务案件中，复议、诉讼与刑事程序各有管辖规则，需要按具体机关与文书确定；材料交接、现场沟通与出庭安排，则依案件阶段分别处理。',
+  '按案件类型看，合规审查、法律意见出具、复议与诉讼材料准备等工作，主要依靠书面材料完成，异地办理通常不存在实质障碍；需要现场配合的事项，如检查阶段的沟通、听证、开庭会见等，则需结合地点与时间安排具体方案。是否适合异地委托，取决于案件对现场工作的依赖程度，而非企业所在地。',
+  '建议先说明企业所在地、文书载明的机关与当前程序阶段，据此评估哪些工作可以远程完成、哪些需要现场安排。异地案件更应重视材料交接清单与沟通节点的约定，确保期限管理不因距离而延误。'),
 ]
 
+
+# 规范化：将 (group, question, p1, p2, p3, p4) 合并为 (group, question, answer)，
+# 四段之间用 </p><p> 连接，配合 build.py 的 <p>%s</p> 渲染为四个段落。
+def _normalize(rows):
+    out = []
+    for r in rows:
+        if len(r) == 6:
+            g, q, *paras = r
+            out.append((g, q, '</p><p>'.join(paras)))
+        else:
+            out.append(r)
+    return out
+
+GLOBAL_FAQ = _normalize(GLOBAL_FAQ)
+
+# ---------------------------------------------------------------- 英文版 FAQ 数据
 # ---------------------------------------------------------------- 英文版 FAQ 数据
 EN_SERVICE_FAQS = {
  '/en/tax-audit/': [
@@ -265,26 +379,138 @@ EN_SERVICE_FAQS = {
 }
 
 EN_GLOBAL_FAQ = [
- ('audit', 'How many years does a tax audit usually cover?', 'Under Article 52 of the Law on the Administration of Tax Collection, the general recovery period is three years, extended to five in special cases; tax evasion, refusal to pay tax and tax fraud are not time-limited. The reason the tax was underpaid must be established first.'),
- ('audit', 'What should I do first after receiving a Tax Inspection Notice?', 'Check the scope, period and deadline for documents stated in the notice, preserve the original records, and designate a single communication channel. Do not rush into a unified explanation before the books and transaction facts have been checked; you can start with the notice and key contracts.'),
- ('audit', 'Can I make a voluntary self-correction payment during an audit?', 'Yes, but the timing, scope and written wording affect how the matter is characterized and how the late payment surcharge is calculated. Check the period and book differences first, then decide whether to submit a self-check statement; where characterization risk exists, fix the transaction facts first.'),
- ('audit', 'Can the company\'s matters be handled together if only a shareholder or finance leader is investigated?', 'Yes. Individual matters are often linked to company transactions, approvals or financial processes. We map the facts and procedural positions of both the company and the individual, identify what each needs to explain, preserve and respond to, and avoid contradictory statements.'),
- ('dispute', 'Can I sue directly if I disagree with an additional tax assessment?', 'No. In a tax payment dispute you must first pay the tax and late payment surcharge or provide accepted security, obtain confirmation and apply for administrative reconsideration; only if you disagree with the reconsideration decision may you sue. The prerequisite is based on Article 88 of the Law on the Administration of Tax Collection.'),
- ('dispute', 'What can I do if I disagree with a tax penalty?', 'For an administrative penalty you may apply for administrative reconsideration or sue directly in court, with no reconsideration prerequisite. The deadline is as stated in the document, under Article 88 of the Law on the Administration of Tax Collection.'),
- ('dispute', 'What are the deadlines for reconsideration and administrative litigation?', 'Generally, reconsideration must be applied for within 60 days from the date you became aware of the act; a lawsuit after disagreeing with a reconsideration decision within 15 days of receiving it; a direct lawsuit generally within six months from the date you knew or should have known of the act, with the starting point depending on service of the document.'),
- ('dispute', 'How does "pay first or provide security" work in a tax payment dispute?', 'Under Article 88 of the Law on the Administration of Tax Collection and its implementing rules, tax security must be confirmed by the tax authority; form, amount and procedure follow the competent authority\'s requirements. Instalment or deferred payment requires an approval document.'),
- ('dispute', 'What if the deadline in the tax document conflicts with the law?', 'Use the deadline stated in the document as the operating baseline while immediately checking the law in force; if in doubt, confirm in writing with the issuing authority as early as possible so as not to miss the relief period.'),
- ('crime', 'Can criminal liability still arise after paying the tax?', 'Article 201(4) of the Criminal Law provides that after a recovery notice, paying the tax and surcharge and fully complying with the administrative penalty means no criminal liability is pursued; except where the person received a criminal penalty or two or more administrative penalties for tax evasion within five years. Judicial Interpretation No. 4 (2024) clarifies the pre-filing payment period, applied by case stage.'),
- ('crime', 'What constitutes the offence of falsifying special VAT invoices?', 'Under Article 205 of the Criminal Law and Article 10 of Judicial Interpretation No. 4 (2024), invoicing without a real transaction, above the actual creditable amount, through a fabricated counterparty, or altering invoice electronic data may constitute the offence; invoicing to inflate performance, obtain financing or loans without intent to fraudulently claim tax credits and without tax loss is not punished. The focus is on transaction reality and intent to claim tax credits fraudulently.'),
- ('crime', 'What constitutes the offence of fraudulent export tax refunds?', 'Under Article 204 of the Criminal Law and Article 7 of Judicial Interpretation No. 4 (2024), false declarations or other fraudulent means include using illegally obtained invoices to claim refunds, declaring untaxed business as taxed, using another\'s export business, fabricating export details or using forged documents. A refund of RMB 100,000 or more is "relatively large"; RMB 500,000 and RMB 5,000,000 are "large" and "especially large" (Article 8), based on the verified amount.'),
- ('crime', 'After how long can a tax violation no longer be penalized?', 'Under Article 86 of the Law on the Administration of Tax Collection, a violation not discovered within five years is no longer subject to administrative penalty. This period and the tax recovery period are different regimes and should be assessed separately.'),
- ('crime', 'What personal responsibility may a finance leader or shareholder bear?', 'Generally assessed by whether they took part in decisions, directly carried out the conduct, their role and authority, and any benefit; whether the company constitutes a crime is assessed separately. Preserving job descriptions, approval records and authorization documents early helps clarify the boundary.'),
- ('crime', 'What should a company do immediately when a finance leader is summoned by police?', 'First confirm the nature of the summons document and the alleged offence, preserve job descriptions and approval materials, avoid conflicting positions between company and individual, and map the relevant business facts and invoice flows. Whether to engage a lawyer and how to cooperate should be discussed promptly and separately.'),
- ('coop', 'How are legal fees calculated?', 'Fees are determined by the type of case, amount in dispute, scope of work, complexity and procedural stage. Compliance, advisory and consultation services may be billed as an agreed fixed fee based on scope and workload; dispute resolution, litigation and criminal defense follow the applicable lawyer fee rules and the engagement agreement. This page makes no promise of outcome.'),
- ('coop', 'Will my communications be kept confidential?', 'Yes. Lawyers are legally bound to keep confidential information about clients learned in the course of practice. Communications are protected by law; please do not send complete ledgers or sensitive personal information in a message. The scope of confidentiality is governed by the engagement agreement and the law.'),
- ('coop', 'Can you handle matters outside Chengdu, in other parts of Sichuan or other provinces?', 'We can discuss it. Matters in Chengdu and elsewhere in Sichuan can usually be handled in person; whether an out-of-province matter is suitable and how it would be arranged depends on jurisdiction, the case stage and how documents are obtained. Please state your location and current stage.'),
- ('coop', 'How are co-counsel matters handed over?', 'We first confirm the existing scope of representation, case stage and document handover method, then define the division of work around the tax issues. We respect the original representation, work only on the agreed tax matters and do not replace the original lawyer\'s overall service.'),
+ # ---------- 1. Tax audits and inspections ----------
+ ('audit', 'What does a tax audit usually examine?',
+  'When an inspection notice arrives, the first question is often how far the tax authority will go. In practice an audit centres on the accuracy of tax returns, and its scope is defined by the matters and period stated in the notice rather than being open-ended. Knowing the rough boundaries helps you decide what to prepare and which issues are likely to matter.',
+  'Under Article 54 of the Law on the Administration of Tax Collection, the tax authority may inspect books, vouchers, statements and related materials, examine electronic systems, inquire about bank accounts and business operations, and require relevant documents to be provided. The subject matter and period are generally stated in the Tax Inspection Notice.',
+  'Scope varies with the source of the case: routine checks often focus on consistency between filed returns and accounting records; checks triggered by a tip-off or risk signal concentrate on particular transactions, years or taxes; and where related-party dealings, private-account receipts or invoice flows are involved, the review extends to the movement of funds and goods. Requirements beyond the stated scope can be clarified with the inspecting officers.',
+  'Build a document checklist around the notice: organise returns, books, vouchers, contracts and payment records by period, and group materials specific to the issues under review. Where accounts do not agree, verify the facts before explaining them, so that later statements do not contradict one another.'),
+
+ ('audit', 'What should a company do first after receiving a Tax Inspection Notice?',
+  'The common first reaction is to cooperate immediately and hand over documents as quickly as possible. For a straightforward, low-value inspection that is usually fine. But where a major transaction characterisation, a large potential assessment or criminal exposure is involved, submitting materials or stating a position before the facts are checked can narrow the options available later.',
+  'A Tax Inspection Notice usually states the subject, the period covered, the matters to be examined and the deadline for providing documents. Under Article 54 of the Law on the Administration of Tax Collection, the company must provide truthful materials and may not refuse or conceal them; at the same time it retains the right to make representations and defences.',
+  'Cooperation and a rushed response are not the same thing. Providing truthful materials on time is a legal duty; but characterising a transaction or signing a statement that conflicts with the books before the facts are verified can create additional risk. Small, clear matters can often be handled in-house; where characterisation is disputed or amounts are significant, an early review is usually worthwhile.',
+  'Verify that the document is genuine and note what it states, preserve original materials, appoint a single point of contact for all external communication, and plan document production against the stated deadline. Bringing the notice, filed returns and key contracts to an initial assessment helps determine whether a lawyer should be involved.'),
+
+ ('audit', 'When should a lawyer be brought into a tax audit?',
+  'Many companies wait until a tax assessment is issued before instructing a lawyer, assuming that a challenge can be mounted later. For clear, low-value inspections that can work. But where a major transaction characterisation, a large assessment, a complex multi-year matter or potential criminal exposure is involved, waiting until the decision is made often means the most valuable window has already closed.',
+  'During an audit the tax authority may require documents and record statements under Article 54 of the Law on the Administration of Tax Collection. Articles 44 and 45 of the Administrative Penalty Law require that, before a penalty is imposed, the facts, reasons and basis be communicated and the party heard. These stages provide clear room for lawyer involvement.',
+  'Three questions help judge the timing: could the assessment reach a significant size; is there a genuine dispute about how a transaction should be characterised (related-party dealings, share transfers, invoice flows); and have there been signals of criminal exposure (private-account receipts, falsified-invoice leads). If any applies, early involvement is usually worth more than a later challenge; if none applies, handling it internally first may be more economical.',
+  'Arrange a stage assessment on receipt of the notice to fix the current procedural position, the documents to prepare and the likely points of dispute. A lawyer can help check the stated scope, organise the facts, take part in communications and prepare representations or defence materials. This does not change the company\'s duty to provide truthful materials.'),
+
+ ('audit', 'Can a lawyer act for or accompany a company during a tax inspection?',
+  'Companies often ask whether a lawyer can speak to the tax officers on their behalf. Two kinds of work need to be separated: explaining facts and producing documents are usually done most accurately by the company itself; exercising procedural rights, expressing legal positions and checking the consistency of a position are where a lawyer adds value. Keeping the roles distinct makes cooperation smoother.',
+  'Article 54 of the Law on the Administration of Tax Collection gives the tax authority inspection powers, while the taxpayer must provide truthful materials and has rights of representation and defence. Acting under instruction, a lawyer can help check the inspection scope, guide document preparation, take part in communications and give legal opinions; where a hearing is involved, Articles 63 and 64 of the Administrative Penalty Law allow a party to request a hearing and be represented.',
+  'The boundary matters: a lawyer cannot replace the company in stating what actually happened — whether a transaction occurred and how funds moved is something the company knows best. Required books and vouchers must be submitted as prescribed; the lawyer\'s role is to ensure that what is produced corresponds to the stated scope and that positions remain consistent. If a possible criminal lead emerges, the nature of the process changes and company-level and individual-level responses need separate assessment.',
+  'A workable approach is for the company to designate one knowledgeable contact, with the lawyer helping organise materials and positions and joining communications where a legal view or a procedural right is at issue. This meets the duty to cooperate while reducing the risk of an inconsistent statement.'),
+
+ # ---------- 2. Tax disputes and remedies ----------
+ ('dispute', 'Can I bring an administrative lawsuit directly if I disagree with a tax assessment?',
+  'On receiving an assessment, many companies think of going straight to court. For disputes about the tax itself, that route is generally not available: the law requires administrative reconsideration first. Distinguishing a dispute about tax from one about a penalty is the first step in choosing the right path.',
+  'Article 88(1) of the Law on the Administration of Tax Collection provides that where a taxpayer, withholding agent or tax guarantor disputes a matter of tax payment with the tax authority, it must first pay or remit the tax and late-payment surcharge, or provide security, and may then apply for administrative reconsideration; only if dissatisfied with the reconsideration decision may it bring an administrative lawsuit.',
+  'The key is the meaning of "tax payment dispute" — essentially disputes over tax collection, the tax base or rate application. These require payment or confirmed security before reconsideration, and a lawsuit only after the reconsideration decision. This prerequisite applies to tax payment disputes; challenges to a penalty decision, enforced execution or tax preservation measures fall into a different category and do not require prior reconsideration (see the next question). Paying or securing the tax is a gateway to reconsideration, not an acceptance of the original decision.',
+  'First confirm whether the document is a Tax Disposition Decision or a Tax Administrative Penalty Decision, then determine the route. For a tax payment dispute, plan the payment or security arrangement early — because the reconsideration period is linked to the point when tax and surcharges are paid or security is confirmed, time needed to arrange funds or security must be built in.'),
+
+ ('dispute', 'How should I challenge a tax penalty?',
+  'Unlike a dispute over tax itself, a company that disagrees with a penalty has a more direct route: it may apply for administrative reconsideration or bring an administrative lawsuit, without first paying the penalty and without a reconsideration prerequisite. This is often confused with tax assessment disputes and is worth stating separately.',
+  'Article 88(2) of the Law on the Administration of Tax Collection provides that a party dissatisfied with a penalty decision, enforced execution measure or tax preservation measure may apply for administrative reconsideration or bring an administrative lawsuit. Once one route is chosen, the rules on the other route may be affected.',
+  'Each route has trade-offs. Reconsideration is relatively streamlined and faster, reviewed by the higher tax authority, and suits cases about specialised findings or procedural defects. A lawsuit is heard by a court and offers greater independence, suiting cases where the legal issue dominates. Deadlines differ: a direct lawsuit is generally six months and reconsideration generally sixty days, with the start point depending on service and notice of the document. A hearing, if requested before the penalty decision, is a distinct stage from a later challenge.',
+  'Check the remedies and deadlines stated in the decision, then choose the route in light of the points in dispute. Where both an assessment and a penalty are involved, the two decisions follow different routes and must be planned and actioned separately — do not apply one approach to two documents.'),
+
+ ('dispute', 'How are the deadlines for reconsideration and administrative litigation calculated?',
+  'Deadlines are where tax disputes most often become irreversibly damaged — miss one and the remedy is usually lost. Not all periods run from the date a document is received; start points differ by procedure and by circumstance, and this is what needs the closest checking.',
+  'Under Article 20 of the Administrative Reconsideration Law (revised 2023, effective 1 January 2024), an application is generally due within sixty days from when the party knew or should have known of the act. The same article provides that where the authority did not notify the party of the right to reconsideration, the competent body or the time limit, the period runs from when the party knew or should have known those matters, but no longer than one year from when it knew or should have known of the act. Under Article 46 of the Administrative Litigation Law, a direct lawsuit is generally within six months from when the party knew or should have known of the act; under Article 45, a suit after an unfavourable reconsideration decision is within fifteen days of receipt of that decision.',
+  'Tax cases have an additional rule: under Article 33 of the Rules on Tax Administrative Reconsideration, the period for a tax payment dispute runs from the date the tax and surcharges are paid in full or security is provided and confirmed — not from the date the party became aware of the act. This differs from the general start point and is easy to overlook. The limitation on administrative penalties (five years under Article 86 of the Law on the Administration of Tax Collection) is a separate regime and must not be confused with remedy deadlines.',
+  'Record the service date of each document and the date tax or security was confirmed, and calculate each period from the correct point, allowing time to prepare materials. If a stated deadline conflicts with the law, or the start point is unclear, confirm in writing with the issuing authority as early as possible rather than relying on a verbal reply.'),
+
+ ('dispute', 'When is the right time to instruct a lawyer in a tax dispute?',
+  'Many companies try to resolve a dispute in-house at first and only instruct a lawyer at the reconsideration or litigation stage. For clear, low-value matters that may be reasonable. But where the dispute turns on transaction characterisation, the structure of evidence or procedural defects, waiting until formal proceedings begin often means the evidence and positions have already hardened and the room to adjust is much smaller.',
+  'Tax disputes turn on procedural milestones: representations, hearings, reconsideration applications, payment or security arrangements and limitation periods. Under the Administrative Penalty Law, a request for a hearing must be made within five days of notification — a short window that itself determines when instruction cannot be delayed.',
+  'Consider three indicators: whether the amount in dispute is large enough to require a quantified risk assessment; whether the question has moved from fact-checking to legal characterisation and procedural choice; and whether a procedurally time-bound stage has begun (a hearing notice, or the start of a reconsideration period). When the latter two appear, the value of instructing a lawyer typically exceeds continuing alone; a preliminary question about a filing position can often be checked internally first.',
+  'Bring the tax documents, proof of service, relevant contracts and books to a stage assessment to fix the current position, available deadlines and points in dispute. A lawyer can first resolve irreversible matters — route selection and deadline management — before developing the substantive argument, avoiding time spent on issues that cannot later be remedied.'),
+
+ # ---------- 3. Tax-related criminal exposure ----------
+ ('crime', 'Can a legal representative or finance leader bear criminal liability for a company\'s tax violation?',
+  'Once a tax case enters the criminal process, the urgent question is whether individuals will be pursued. The answer is not a simple yes or no: it depends on whether the offence has a corporate form and on the individual\'s actual involvement in decisions and implementation. Separating those two layers makes the analysis much clearer.',
+  'Article 30 of the Criminal Law provides that an offence committed by a company or other unit is criminally liable where the law provides for unit crime. Article 31 provides that where a unit commits a crime, it is fined and its directly responsible supervisors and other directly responsible persons are punished. The offence of falsifying special VAT invoices (Article 205) can be committed by a unit; in tax evasion cases (Article 201) criminal responsibility in practice often falls on natural persons.',
+  'Whether an individual is pursued turns on whether they are a "directly responsible supervisor" or "other directly responsible person", assessed by participation in decisions, direct conduct, role and authority and any benefit — not simply by holding the title of legal representative or finance leader. A person nominal in role but uninvolved in operating decisions may be viewed quite differently from one who directed and carried out the conduct.',
+  'Where the interests of the company and an individual diverge, separate representation may be needed — for example, the company emphasises transaction reality to reduce unit liability while the individual must explain non-participation in decisions; these positions need to be designed separately. Preserve early evidence of job duties, authorisation and approvals and of the extent of actual participation, rather than equating title with responsibility.'),
+
+ ('crime', 'Can criminal liability still arise after the tax has been paid?',
+  'Many companies assume that paying the tax settles the matter. That is true within limits, but not absolutely — the timing of payment, whether administrative handling is complete and any prior record all affect the outcome. Above all, this framework applies only to tax evasion, not to falsified invoices or fraudulent export refunds.',
+  'Article 201(4) of the Criminal Law provides that where a person engages in the conduct in paragraph 1, pays the tax and late-payment surcharge and has fully complied with the administrative penalty after a recovery notice from the tax authority, criminal liability is not pursued; except where the person received a criminal penalty or two or more administrative penalties for tax evasion within five years. This administrative prerequisite and exemption mechanism is specific to tax evasion.',
+  'Four situations need to be distinguished. Voluntary payment before a tax authority notice, where it is a first offence, leaves the widest room. Payment after a recovery notice, together with the surcharge and completion of the administrative penalty, falls within the statutory exemption. Payment after police have filed a case normally cannot rely on that administrative exemption, though it may still mitigate sentence. Cases involving falsified invoices or fraudulent export refunds work differently and cannot be analysed under the tax evasion framework. A prior criminal penalty, or two or more administrative penalties for tax evasion, within five years is a statutory exception.',
+  'Establish the stage first — tax inspection, administrative handling or a filed criminal case — then assess the timing and method of payment. Payment is not merely a transfer of funds: the recovery notice, surcharge and completion of the administrative penalty are procedural elements. It should be progressed after professional assessment, with full records of payment evidence and administrative documents retained.'),
+
+ ('crime', 'What circumstances may constitute the offence of falsifying special VAT invoices?',
+  'When invoices and real transactions do not match, companies worry immediately. It is important to be clear that not every inconsistency is a crime — whether there was intent to obtain a tax credit fraudulently and whether tax was lost are central to distinguishing offence from non-offence, as recent judicial interpretation makes explicit.',
+  'Article 205 of the Criminal Law defines the offence of falsifying special VAT invoices. Article 10 of the Interpretation of the Supreme People\'s Court and Supreme People\'s Procuratorate on Several Issues Concerning the Application of Law in Handling Criminal Cases of Endangering Tax Collection (Fa Shi [2024] No. 4) lists conduct constituting falsification, including issuing invoices without an actual transaction, issuing beyond an actual creditable amount, issuing through a fabricated counterparty and altering invoice electronic data. It also provides that issuance to inflate performance, obtain financing or secure loans, without intent to claim tax credits fraudulently and without resulting loss of tax through deduction, is not punished under this offence.',
+  'Two points drive application. First, whether there was a real transaction — a genuine deal with mismatched amounts or parties differs from a wholly fabricated invoice. Second, whether there was intent to claim a tax credit fraudulently and a resulting tax loss. The offence has a unit form, so both the unit and responsible individuals may be pursued, a structure different from individual tax evasion cases.',
+  'Place contracts, delivery records, fund flows, invoices and deduction details on one timeline and identify precisely where they diverge. Where anomalies appear, preserve first the material proving transaction reality and assess whether a deduction and tax loss have occurred; a blanket "reissue" or "red-letter reversal" does not necessarily remove the risk.'),
+
+ ('crime', 'Can bail or non-approval of arrest be sought in tax-related criminal cases?',
+  'When a person is detained, the urgent question for the family and company is whether release is possible. Bail and non-approval of arrest are different procedures operating at different stages; neither is automatic, and both depend on the alleged offence, the likely sentence and the assessment of social danger.',
+  'Article 67 of the Criminal Procedure Law provides that bail may be granted where a person may receive public surveillance, criminal detention or a supplementary punishment alone; where a sentence of fixed-term imprisonment or above is likely but bail would not pose social danger; where the person is seriously ill, unable to care for themselves, pregnant or breastfeeding and bail would not pose social danger; or where the detention period has expired and the case is not concluded. On arrest, Article 81 allows the procuratorate to question the suspect and hear the defence lawyer\'s views when reviewing an arrest application.',
+  'Tax cases have particular features here: because they turn heavily on funds, books and documentary evidence, the degree to which evidence has been secured affects the social-danger assessment; payment of tax and recovery of losses may be a relevant factor; and the non-violent nature of tax offences can leave room where conditions are met. Outcomes cannot be promised. At the investigation stage a lawyer can submit an opinion against approval of arrest or apply for bail.',
+  'Instruct a lawyer early to meet the client and identify the alleged offence and case stage, then prepare supporting material: proof of residence and employment, family care responsibilities, and evidence of tax payment or recovery of losses. At the same time, avoid contradictory accounts between company and individual, which can weaken the defence position.'),
+
+ ('crime', 'What should a company and the individual do when a finance leader is summoned by police?',
+  'A summons to a finance leader often triggers panic or an urge to explain everything at once. But when the nature of the summons, the alleged offence and the person\'s actual involvement are still unclear, a rushed account can leave inconsistent records that are harder to explain later. Establish the procedural position before deciding how to respond.',
+  'Under the Criminal Procedure Law, police may lawfully question and summon a suspect; the person must answer questions relevant to the case truthfully and may decline to answer questions unrelated to it. Whether a unit committed a crime is assessed separately, by reference to such matters as whether the conduct was carried out in the unit\'s name and whether proceeds went to the unit; it does not follow automatically from one person being summoned.',
+  'The individual and the company have different concerns. The individual needs to assess whether they are a "directly responsible supervisor" or "other directly responsible person", turning on participation in decisions, direct conduct and role and authority. The company needs to review the relevant transactions and invoice flows and preserve job descriptions and approval records. Where interests diverge, separate representation may be needed rather than one position for both layers.',
+  'Confirm the nature of the summons and the alleged offence, and whether any coercive measure has been imposed. In questioning, answer truthfully on matters within knowledge and avoid speculative answers on matters unknown. On the company side, preserve job descriptions and approval materials, map the business facts and invoice flows, and decide promptly whether legal representation is needed.'),
+
+ # ---------- 4. Instruction and working together ----------
+ ('coop', 'What is the difference between a tax lawyer and a certified tax agent?',
+  'Businesses often conflate "tax lawyer" and "tax agent" because both deal with tax matters. Their training, regulatory basis and focus differ, however, and understanding the difference helps decide who should handle a given problem — or whether both are needed.',
+  'A tax lawyer is a person admitted to practise as a lawyer, regulated by the Lawyers Law, whose work centres on legal interpretation, procedural rights, dispute resolution and criminal defence. A certified tax agent passes the professional qualification and practises in filing, tax verification, tax advisory and planning. Attorney Zeng Taiping holds both lawyer and tax accountant qualifications and can work across the two perspectives.',
+  'In practice, filing accuracy, tax computation and verification reports are commonly handled by tax agent firms; questions of legal characterisation, reconsideration and litigation, hearing procedure and criminal exposure fall within the lawyer\'s core work. Cases often span both — tax computation needs a tax-specialist review while route selection and deadline management belong to the lawyer.',
+  'Decide by the nature of the question: filing or computation issues can often be resolved efficiently by a tax adviser; questions such as "does this amount to tax evasion", "reconsideration or litigation" or "is there criminal exposure" call for a tax lawyer. In complex matters, collaboration between the two is often more effective than a single perspective.'),
+
+ ('coop', 'How are a tax lawyer\'s fees determined?',
+  'Fees are a practical question before instruction. Tax cases vary widely in amount, complexity and procedural stage, so fees are generally agreed on the basis of the specific case and scope of service, and set out in the engagement agreement.',
+  'Legal fees are generally determined by the type of case, amount in dispute, scope of work, complexity, time involved and procedural stage. Compliance reviews, retainer advisory work and legal consultations may be charged as an agreed fixed fee based on scope and workload; administrative reconsideration, litigation and tax-related criminal defence are determined by reference to complexity and stage. The specific charging method and fee scope are governed by the engagement agreement.',
+  'One boundary should be clear: this page makes no promise as to outcome, and fees are not presented as guaranteed against results. At the discussion stage you can set out the case stage and the core issues to define the scope of work — a stage assessment, a discrete legal opinion, or engagement across several procedures. Different scopes produce different fee structures; comparing quotes before the scope is defined is of limited value.',
+  'Bring the tax documents, the current stage and an approximate amount in dispute to the first conversation so the work can be scoped concretely. Fees, scope and the rights and obligations of both parties are set out in the written engagement agreement; it is sensible to agree the scope first, then discuss the fee arrangement.'),
+
+ ('coop', 'Can a lawyer be instructed for just one stage of a tax case?',
+  'Many companies do not want to commit to full engagement and would rather instruct a lawyer for one segment — an assessment on whether to seek reconsideration, representation at a hearing, or a bail application. Stage-by-stage instruction is possible in practice, provided the boundaries are agreed at the outset.',
+  'The scope of legal services is governed by the engagement agreement and may cover a specific matter or procedural stage, such as a stage assessment, hearing representation, reconsideration or litigation representation, or representation and bail applications in criminal proceedings. Each stage\'s work content, deliverables and fee should be agreed separately.',
+  'The boundary is that a stage service covers only the agreed matter and does not automatically extend to other procedures. Completing hearing representation, for example, does not carry over into reconsideration or litigation unless further instruction is agreed; in criminal cases the investigation, review-for-prosecution and trial stages are usually agreed separately. Stages also need to connect — if representation changes or is added, handover of materials and consistency of position matter.',
+  'Start with the specific question most needing an answer and define the scope accordingly — separating "an initial assessment" from "full representation" helps control cost. Once the stage is complete, decide whether to move to the next based on how the case has developed, rather than committing at the outset to services beyond what is actually needed.'),
+
+ ('coop', 'We already work with an accounting or tax firm — do we still need a tax lawyer?',
+  'Companies with an established accounting or tax adviser often wonder whether a lawyer would duplicate their work. The two professions play different roles in tax matters; whether a lawyer is needed depends on whether the issue has reached legal judgment and procedural dispute.',
+  'Accounting and tax firms focus on financial accounting, tax filing, verification and planning; a tax lawyer focuses on legal interpretation, procedural rights, dispute resolution and criminal defence. Attorney Zeng Taiping holds both lawyer and tax accountant qualifications and can connect the two perspectives, while the lawyer\'s practice remains legal services.',
+  'The test is the nature of the question. If the dispute stays at "how is the tax calculated, how is the filing corrected", the existing tax team can usually handle it. When it turns to "does this constitute tax evasion, which remedy route applies, how are hearing and reconsideration deadlines managed, is there criminal exposure", it enters the lawyer\'s domain. Some cases need both — a tax specialist checks the figures and accounts while the lawyer handles legal characterisation and procedure.',
+  'Arrange an independent legal assessment when a legal characterisation dispute arises, a disposition or penalty decision is received, or a criminal-risk signal appears. An existing tax adviser is not redundant: having facts and figures prepared by the team that knows them, and legal judgment provided by the lawyer, is often a clearer and more cost-effective division of work.'),
+
+ ('coop', 'Once I instruct a lawyer, how will my company\'s materials and commercial information be kept confidential?',
+  'Before instructing, companies reasonably worry about handing over books, contracts and commercial arrangements. Tax materials often contain core business information, so confidentiality is both a professional obligation and something that should be made concrete in the engagement.',
+  'Article 38 of the Lawyers Law requires lawyers to keep state secrets, commercial secrets and clients\' privacy they learn in practice. Under professional rules, lawyers are bound to keep confidential information about a client learned in the course of practice; the duty survives the end of the engagement, subject to exceptions required by law.',
+  'The lawyer\'s duty covers client information learned in practice, but the specific confidentiality scope, how materials are used and how they are returned or destroyed should be set out in the agreement. At the discussion stage, provide staged materials and a factual outline rather than complete ledgers or sensitive personal data; for highly sensitive material, agree on designated custody, limited use and controlled transfer methods.',
+  'Include a confidentiality clause and material-handling terms in the engagement agreement, keep a handover list and agree retention or return periods. For particularly sensitive business models or client information, state the confidentiality requirement at the outset so the lawyer can put an appropriate receiving and custody process in place.'),
+
+ ('coop', 'Can companies outside Chengdu, or cases elsewhere, be handled?',
+  'Out-of-town companies often wonder whether a Chengdu-based lawyer can act on their matter. Distance is usually not the obstacle: tax legal work depends heavily on documents and procedural deadlines. Suitability turns on jurisdiction, case stage and how materials are obtained.',
+  'Lawyers are not restricted by geography in accepting instructions. Tax cases have jurisdiction rules for reconsideration, litigation and criminal proceedings, determined by the specific authority and document; document handover, on-site communication and court attendance are arranged according to the stage.',
+  'By case type, compliance reviews, legal opinions and preparation of reconsideration or litigation materials are largely document-based and usually present no substantive barrier remotely. Matters needing on-site work — inspection-stage communication, hearings, court appearances or client visits — require arrangements around location and timing. Suitability for remote engagement depends on how much on-site work the case requires, not on where the company is based.',
+  'State the company\'s location, the authority named in the document and the current procedural stage so we can assess which work can be done remotely and what needs an on-site arrangement. Remote matters especially benefit from a clear handover list and agreed communication checkpoints, so deadlines are not put at risk by distance.'),
 ]
+
+
+# Normalise (group, question, p1, p2, p3, p4) into (group, question, answer).
+def _normalize(rows):
+    out = []
+    for r in rows:
+        if len(r) == 6:
+            g, q, *paras = r
+            out.append((g, q, '</p><p>'.join(paras)))
+        else:
+            out.append(r)
+    return out
+
+EN_GLOBAL_FAQ = _normalize(EN_GLOBAL_FAQ)
 
 REVIEW_NOTE = ''
 
@@ -476,10 +702,10 @@ def jsonld_page(rel, meta):
         graphs.append({'@type':'BreadcrumbList','@id':BASE + rel + '#breadcrumb','itemListElement':crumbs})
     return {'@context':'https://schema.org','@graph':graphs}
 
-def faq_html(items):
+def faq_html(items, anchor_prefix='faq'):
     out = ['<div class="faq-list">']
-    for q, a in items:
-        out.append('<details class="faq-item"><summary><span class="faq-q">%s</span><span class="faq-icon" aria-hidden="true">＋</span></summary><div class="faq-a"><p>%s</p></div></details>' % (html.escape(q), a))
+    for i, (q, a) in enumerate(items, 1):
+        out.append('<details class="faq-item" id="%s-%d"><summary><span class="faq-q">%s</span><span class="faq-icon" aria-hidden="true">＋</span></summary><div class="faq-a"><p>%s</p></div></details>' % (anchor_prefix, i, html.escape(q), a))
     out.append('</div>')
     return '\n'.join(out)
 
@@ -644,14 +870,14 @@ def render(rel, meta):
         if rel == '/en/faq/':
             for group, anchor in [('audit','AUDIT'), ('dispute','DISPUTE'), ('crime','CRIME'), ('coop','COOP')]:
                 items = [(q,a) for g,q,a in EN_GLOBAL_FAQ if g == group]
-                body = body.replace('{{FAQ_LIST_%s}}' % anchor, faq_html(items))
+                body = body.replace('{{FAQ_LIST_%s}}' % anchor, faq_html(items, anchor.lower()))
     else:
         if rel in SERVICE_FAQS:
             body = body.replace('{{FAQ_BLOCK}}', faq_html(SERVICE_FAQS[rel]))
         if rel == '/faq/':
             for group, anchor in [('稽查','audit'), ('争议','dispute'), ('刑事','crime'), ('合作方式','coop')]:
                 items = [(q,a) for g,q,a in GLOBAL_FAQ if g == group]
-                body = body.replace('{{FAQ_LIST_%s}}' % anchor.upper(), faq_html(items))
+                body = body.replace('{{FAQ_LIST_%s}}' % anchor.upper(), faq_html(items, anchor))
     if '{{CMS_ARTICLES' in body:
         for key, cat in [('{{CMS_ARTICLES_AUDIT}}', '稽查应对'),
                          ('{{CMS_ARTICLES_DISPUTE}}', '争议救济'),
@@ -733,7 +959,7 @@ def render(rel, meta):
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="%s">
-<link rel="stylesheet" href="/assets/style.css?v=34">
+<link rel="stylesheet" href="/assets/style.css?v=35">
 <style>
 /* 手机端关键样式内联：即使外部 CSS 缓存失效也生效 */
 html,body{max-width:100%%!important;overflow-x:hidden!important}
@@ -1457,7 +1683,7 @@ Sitemap: %s/sitemap.xml
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>页面未找到｜成都税务律师 曾太平</title>
 <meta name="robots" content="noindex,follow">
-<link rel="stylesheet" href="/assets/style.css?v=34">
+<link rel="stylesheet" href="/assets/style.css?v=35">
 </head>
 <body>
 <main id="main">
