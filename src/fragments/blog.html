@@ -1,46 +1,38 @@
 <article class="wrap">
-  <p class="eyebrow-dark">曾太平律师税务法律专栏 / 税务稽查、税务争议与涉税刑事</p>
-  <p class="lead">聚焦企业税务法律问题，持续分享法律分析、实务研究与典型问题解读。</p>
-  <p class="blog-intro">曾太平律师税务法律专栏，聚焦企业经营中的税务法律问题，围绕税务稽查应对、税务争议解决、涉税刑事风险、企业税务合规及跨境税务等领域，持续分享法律分析、实务研究与典型问题解读。</p>
-  <p class="blog-intro">文章重点关注税务检查与稽查、税务处理及处罚、行政复议与诉讼、虚开发票、骗取出口退税、逃税等问题，结合相关法律法规、司法解释及实务案例，分析法律适用、争议焦点与风险应对路径，为企业实际控制人、股东、财务负责人及管理人员提供专业参考。</p>
-  <p class="blog-intro blog-intro-note">本站文章仅供一般性法律信息参考，不构成针对具体事项的法律意见。</p>
+  <p class="eyebrow-dark">曾太平律师税务法律专栏 / 律师专业文章</p>
+  <p class="lead">按税务稽查、税务争议、涉税刑事、企业税务合规、跨境税务合规五个领域整理。</p>
+  <p class="blog-intro">本栏目集中呈现曾太平律师围绕企业经营中的税务法律问题撰写的专业文章，按五个业务领域归类，并标注文章类型，便于按需检索。文章正文聚焦具体问题的判断方法、规则理解与案例分析。</p>
+  <p class="blog-intro">领域划分：税务稽查应对、税务争议处理、涉税刑事辩护、企业税务合规与筹划、跨境税务合规。文章类型包括实务解析、案例复盘、规则观察与常见问答。文章将持续发布，尚未成稿的选题暂不列入。</p>
+  <p class="blog-intro blog-intro-note">本站文章仅供一般性法律信息参考，不构成针对具体事项的法律意见；涉及期限、金额与条文适用的，以现行有效法规为准。</p>
 
-  <nav class="cat-nav" aria-label="栏目分类"><a href="#cat-audit">税务稽查应对</a><a href="#cat-dispute">税务争议解决</a><a href="#cat-crime">涉税刑事</a><a href="#cat-compliance">企业税务合规</a><a href="#cat-observe">实务研究与专项分析</a></nav>
-
-  <h2 id="cat-audit" style="margin-top:34px">税务稽查应对</h2>
-  <p class="cat-desc">围绕税务检查程序，提供资料准备、企业权利与应对顺序的操作指引。</p>
-  <div class="post-list">
-    {{CMS_ARTICLES_AUDIT}}
-    <a class="post-row" href="/blog/tax-audit-notice-first-step/"><time datetime="2026-11-19">2026年11月19日</time><div><h3>收到税务稽查通知书后，企业应当如何准备与应对？</h3><p>收到通知书后，企业在正式配合检查之前有一个关键准备窗口期。本文梳理资料核查、内部沟通与对外口径统一的优先顺序。</p></div></a>
+  <div class="blog-filters" id="blogFilters">
+    <div class="filter-group">
+      <span class="filter-label">业务领域</span>
+      <div class="filter-chips" data-filter-kind="area">
+        <button type="button" class="chip is-active" data-filter="all">全部</button>
+        <button type="button" class="chip" id="f-audit" data-filter="audit">税务稽查</button>
+        <button type="button" class="chip" id="f-dispute" data-filter="dispute">税务争议</button>
+        <button type="button" class="chip" id="f-crime" data-filter="crime">涉税刑事</button>
+        <button type="button" class="chip" id="f-compliance" data-filter="compliance">企业合规</button>
+        <button type="button" class="chip" id="f-crossborder" data-filter="crossborder">跨境税务</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">文章类型</span>
+      <div class="filter-chips" data-filter-kind="type">
+        <button type="button" class="chip is-active" data-filter="all">全部类型</button>
+        <button type="button" class="chip" data-filter="实务解析">实务解析</button>
+        <button type="button" class="chip" data-filter="案例复盘">案例复盘</button>
+        <button type="button" class="chip" data-filter="规则观察">规则观察</button>
+        <button type="button" class="chip" data-filter="常见问答">常见问答</button>
+      </div>
+    </div>
+    <p class="filter-status" id="filterStatus" aria-live="polite"></p>
   </div>
 
-  <h2 id="cat-dispute" style="margin-top:52px">税务争议解决</h2>
-  <p class="cat-desc">围绕行政复议与行政诉讼，分析救济路径的选择、期限计算与证据组织。</p>
-  <div class="post-list">
-    {{CMS_ARTICLES_DISPUTE}}
-    <a class="post-row" href="/blog/reconsideration-or-litigation/"><time datetime="2026-10-27">2026年10月27日</time><div><h3>税务争议发生后，行政复议与行政诉讼应当如何选择？</h3><p>税务处理决定与税务行政处罚在救济路径上存在重要区别——前者须经复议前置，后者可直接诉讼。本文分析两类决定的识别方法与期限计算。</p></div></a>
+  <div class="post-list" id="blogFeed">
+    {{BLOG_FEED}}
   </div>
-
-  <h2 id="cat-crime" style="margin-top:52px">涉税刑事</h2>
-  <p class="cat-desc">围绕虚开、逃税、骗取出口退税等风险，提供罪名边界与辩护要点的识别框架。</p>
-  <div class="post-list">
-    {{CMS_ARTICLES_CRIME}}
-    <a class="post-row" href="/blog/virtual-invoice-criminal-risk/"><time datetime="2026-11-10">2026年11月10日</time><div><h3>什么情况下构成虚开增值税专用发票罪？企业关注哪些风险？</h3><p>并非所有票据流向不一致的情形都构成虚开。本文结合法释〔2024〕4号，梳理主观故意与客观行为的认定标准。</p></div></a>
-  </div>
-
-  <h2 id="cat-compliance" style="margin-top:52px">企业税务合规</h2>
-  <p class="cat-desc">围绕交易、股权与票据安排，梳理经营中的涉税风险识别与整改思路。</p>
-  <div class="post-list">
-    {{CMS_ARTICLES_COMPLIANCE}}
-  </div>
-
-  <h2 id="cat-observe" style="margin-top:52px">实务研究与专项分析</h2>
-  <p class="cat-desc">围绕新政策、新司法解释、典型判决与跨领域议题，呈现具有独立视角的深度分析。</p>
-  <div class="post-list">
-    {{CMS_ARTICLES_OBSERVE}}
-  </div>
-
-  {{CMS_ARTICLES_OTHER_BLOCK}}
 
   <div class="hero-actions" style="margin-top:34px"><a class="btn btn-copper" href="/contact/">预约咨询</a><a class="text-link" href="/faq/">查看常见问题</a></div>
 </article>
