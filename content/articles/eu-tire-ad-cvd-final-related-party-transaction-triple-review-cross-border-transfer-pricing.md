@@ -1,6 +1,7 @@
 ---
 title: 欧盟轮胎双反终裁后，跨境架构如何通过“三重审查”？——原产地、反规避与转让定价合规指南（最高52%税率）
-category: 合规实务
+category: 跨境税务合规
+article_type: 规则观察
 slug: eu-tire-ad-cvd-final-related-party-transaction-triple-review-cross-border-transfer-pricing
 summary: 欧盟轮胎双反终裁税率分四档，双重救济改逐项扣减；产能外移须过原产地、反规避、转让定价三审并防反吸收。
 ---
