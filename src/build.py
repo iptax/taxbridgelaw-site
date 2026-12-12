@@ -73,27 +73,30 @@ PAGES = {
     h1='税务法律服务常见问题',
     frag='faq.html', og='hero-pen.webp', group='问答'),
   '/blog/': dict(
-    title='曾太平律师税务法律专栏｜税务稽查、税务争议与涉税刑事',
-    desc='聚焦税务稽查应对、税务争议解决、涉税刑事、企业税务合规及跨境税务，分享税务法律实务分析与典型问题研究。成都税务律师曾太平。电话 139 0823 0232。',
-    h1='曾太平律师税务法律专栏',
+    title='律师专业文章｜税务稽查、争议、刑事与合规｜成都税务律师 曾太平',
+    desc='曾太平律师专业文章，按税务稽查应对、税务争议处理、涉税刑事辩护、企业税务合规与筹划、跨境税务合规五个领域整理，分享税务法律实务分析与典型问题研究。电话 139 0823 0232。',
+    h1='律师专业文章',
     frag='blog.html', og='blog-1.webp', group='专栏'),
   '/blog/tax-audit-notice-first-step/': dict(
     title='收到税务稽查通知书后，企业应当如何准备与应对？｜成都税务律师',
     desc='收到通知书后企业有一个关键准备窗口期。本文梳理资料核查、内部沟通与对外口径统一的优先顺序，以及检查范围与期限的核对方法。成都税务律师曾太平。',
     h1='收到税务稽查通知书后，企业应当如何准备与应对？',
     frag='post-audit-notice.html', og='blog-1.webp', group='文章',
+    area='税务稽查应对', article_type='实务解析',
     date='2026-11-19', modified='2026-11-19'),
   '/blog/virtual-invoice-criminal-risk/': dict(
     title='虚开增值税专用发票罪的认定边界｜成都税务律师 曾太平',
     desc='并非所有票据流向不一致的情形都构成虚开。本文结合法释〔2024〕4号，梳理主观故意与客观行为的认定标准，以及企业票据流程的风险识别。',
     h1='什么情况下构成虚开增值税专用发票罪？企业关注哪些风险？',
     frag='post-virtual-invoice.html', og='blog-2.webp', group='文章',
+    area='涉税刑事辩护', article_type='实务解析',
     date='2026-11-10', modified='2026-11-10'),
   '/blog/reconsideration-or-litigation/': dict(
     title='税务争议发生后，复议与诉讼如何选择？｜成都税务律师',
     desc='税务处理决定与税务行政处罚在救济路径上存在重要区别——前者须经复议前置，后者可直接诉讼。本文分析两类决定的识别方法与期限计算。',
     h1='税务争议发生后，行政复议与行政诉讼应当如何选择？',
     frag='post-remedy.html', og='blog-3.webp', group='文章',
+    area='税务争议处理', article_type='实务解析',
     date='2026-10-27', modified='2026-10-27'),
   '/contact/': dict(
     title='联系与预约咨询｜成都税务律师 曾太平',
@@ -284,7 +287,69 @@ GLOBAL_FAQ = [
   '个人层面与单位层面的关注点不同：个人要判断是否属于"直接负责的主管人员"或"其他直接责任人员"，关键在于是否参与决策、是否直接实施及岗位权限；单位则要梳理相关交易与票据流程、固定岗位职责与授权审批材料。若企业与涉案个人的利益出现分歧，可能需要分别委托律师，避免用一套口径处理两个层面的问题。',
   '建议先确认传唤文书的性质与涉嫌罪名，核实是否有拘留等强制措施；当事人接受询问时应就已知事实如实陈述，对不清楚的事项不作推测性回答。企业侧同步固定岗位职责与审批流程材料，梳理业务事实与票据流转，并尽快就是否需要律师介入作出决定。'),
 
- # ---------- 四、律师委托与合作 ----------
+ # ---------- 四、企业税务合规与筹划 ----------
+ ('企业合规', '什么是税务筹划的法律风险边界？',
+  '很多企业把"税务筹划"理解为找政策、套优惠，但真正决定风险高低的，是安排有没有真实交易支撑。筹划与偷税的界限，往往就落在交易实质、商业目的与票据资金是否一致上。',
+  '税务安排应以真实交易为基础，与合同、发票、资金和交付相互印证。风险通常出现在交易实质与票据不符、缺乏合理商业目的、政策适用条件不成立等环节，判断时不能只看形式是否合规。',
+  '相关依据散见于《税收征收管理法》及各类税收规范性文件，具体政策能否适用需逐项核对主体、交易与备案条件。本文为一般性说明，个案须结合业务事实核验，具体以现行有效法规为准，待律师审核。',
+  '若交易结构较复杂或金额较大，建议在方案落地前做一次合规审查。深入阅读见律师专栏《税务筹划的法律风险边界在哪里？》；系统性判断可进入企业税务合规与筹划服务页。'),
+
+ ('企业合规', '股权转让中哪些税务问题容易被忽视？',
+  '股权转让看似只是签合同、办工商变更，但税务上的关注点集中在"价格是否合理、计税依据如何确定、何时申报"这几处，稍有疏忽就容易在交割后补税或被核定。',
+  '常见关注点包括计税依据如何确定、自然人股东与法人股东的差异、转让价格明显偏低时的核定、分期收款与交割安排，以及工商变更与纳税申报的先后顺序，需按转让主体与交易结构分别核对。',
+  '涉及计税依据与核定征收的规则以现行有效税收法规为准，价格是否明显偏低的判断亦需结合具体交易，具体以文书载明和法规为准，待律师审核。',
+  '建议在签约前准备定价依据、净资产资料与作价说明。深入阅读见律师专栏《股权转让前的税务底稿：交易价格、计税依据与资料准备》。'),
+
+ ('企业合规', '企业被风险提示后，还能做合规体检吗？',
+  '收到税务机关风险提示后，不少企业以为"已经来不及了"。实际上，风险提示通常仍处于核查前的窗口期，此时主动梳理交易与票据，仍有机会控制风险范围。',
+  '风险提示阶段仍是梳理交易与票据流程、补齐内部证据、规范后续申报的窗口。合规体检产出通常是风险清单与整改顺序，重点在于把事实固定下来，而非对既往事项作结论性判断。',
+  '若在窗口期内补材料、改口径或删记录，反而可能加大后续风险。相关判断以现行有效法规与文书载明为准，待律师审核。',
+  '建议先核对提示涉及的范围与所属期间，再有针对性地整理材料。深入阅读见律师专栏《从风险提示到立案检查：企业什么时候该启动税务应对预案》。'),
+
+ ('企业合规', '技术成果入股能否递延纳税？',
+  '以技术成果作价入股，符合条件时可以适用递延纳税，但"技术成果"的范围、权属、备案等都有条件，不能仅凭一纸评估就默认适用。',
+  '符合条件的科技成果转化成果作价入股可适用递延纳税政策，但需满足主体、成果权属、备案等条件，且不属于本页一般性说明范围。判断时应先看成果权属是否清晰、是否属于政策列举范围。',
+  '递延纳税属于税收规范性文件规定的优惠，适用条件与备案要求以现行有效规定为准，本条不构成对个案能否适用的判断，待律师审核。',
+  '建议就具体成果、权属与交易结构单独咨询，并同步准备权属证明与作价依据。'),
+
+ ('企业合规', '合规审查一般会产出什么？',
+  '企业委托合规审查，最关心的是"能拿到什么"。合规审查的价值在于把散落的风险点系统梳理出来，并按优先级排序，而不是给出一句"没问题"的结论。',
+  '通常产出交易与票据流程图、风险点清单、法规依据对照表、整改优先级建议以及需要补充留存的证据目录。产出物侧重风险识别与整改顺序，不涉及对结果的承诺。',
+  '合规审查的定位是事前治理工具，不能替代税务机关的认定，也不对检查或稽查结果作保证。具体依据以现行有效法规为准，待律师审核。',
+  '建议先明确审查范围与目标交易，再据产出清单逐项落实整改与证据留存。可进入企业税务合规与筹划服务页了解办理步骤。'),
+
+ # ---------- 五、跨境税务合规 ----------
+ ('跨境税务', '非居民企业在中国取得收入，谁负责申报？',
+  '涉外交易中，"谁来申报"取决于境外主体在中国有没有设立机构、场所。主体不同，申报义务和扣缴责任的分配也不同。',
+  '一般区分非居民企业是否设立机构场所：未设立机构场所而取得来源于中国境内的所得，通常由支付人依法履行源泉扣缴义务；已设立机构场所的，按其实际联系所得申报，申报口径与税收协定待遇相关。',
+  '源泉扣缴与协定待遇的适用以《企业所得税法》及相关规范性文件、适用税收协定为准，具体判断以交易事实与文书载明内容为准，待律师审核。',
+  '建议先确认境外主体是否构成机构场所、所得来源地及适用协定，再确定申报或扣缴路径。服务页已梳理跨境支付的备案义务，可作进一步参考。'),
+
+ ('跨境税务', '跨境支付需要办理税务备案吗？',
+  '向境外付款前，企业常问"要不要先做税务备案"。是否备案取决于付款性质与单笔金额是否达到标准，通常需要先判断再向银行提交。',
+  '境内机构向境外单笔支付达到一定金额的服务贸易款项等情形，通常需要办理税务备案并提交给银行；金额标准、适用项目与流程以现行规定为准。未见豁免情形的，不能仅凭合同金额自行判断。',
+  '备案标准、适用项目与流程以现行有效规定为准，本条为一般性说明，个案是否触发备案须结合付款项目与金额判断，待律师审核。',
+  '建议先按合同核对付款项目与金额，再据现行标准判断是否备案并准备材料。深入阅读见律师专栏《跨境支付需要办理税务备案吗？金额标准是多少？》。'),
+
+ ('跨境税务', '关联交易需要准备什么？',
+  '跨境关联交易被重点关注的是"定价是否公允"。企业要证明定价符合独立交易原则，靠的不是一句说明，而是成体系的资料。',
+  '重点是关联关系说明、交易定价方法、可比性分析以及功能风险资产分析资料，用于说明定价是否符合独立交易原则，并按留存资料要求整理归档。',
+  '同期资料与留存要求依据《企业所得税法》及其实施办法、特别纳税调整相关规范性文件，具体门槛与内容以现行有效规定为准，待律师审核。',
+  '建议按关联关系、功能风险、定价方法、可比性分析四条线归集资料，并注意资料形成时间。深入阅读见律师专栏《关联交易要准备哪些转让定价资料？》。'),
+
+ ('跨境税务', '常设机构风险如何识别？',
+  '境外人员长期在华工作，是否让境外企业在中国形成常设机构，是跨境税务里的高频争议点。判断要看停留时间、场所与签约权，还要看适用协定的具体口径。',
+  '通常从境外人员在华停留时间、是否构成营业场所、是否以企业名义签订合同等方面判断，不同税收协定的口径存在差异，须按适用的协定逐项核对。',
+  '常设机构的判定以适用税收协定与国内法为准，协定间条款不同，结论也会不同，本条不替代个案分析，具体以现行有效规定为准，待律师审核。',
+  '建议先梳理境外人员在华行程与工作权限，再对照适用协定判断。可进入跨境税务合规服务页了解资料准备清单。'),
+
+ ('跨境税务', '跨境交易资料应保存哪些？',
+  '跨境交易的事后核查，往往取决于企业能否拿出完整资料证明交易真实、定价合理、资金清晰。资料留存不是形式要求，而是应对核查的基础。',
+  '建议保存合同、发票或账单、付汇凭证、服务成果证明、转让定价相关资料以及备案回执，确保交易实质、定价依据与资金流向能够相互印证。',
+  '资料留存期限与内容要求以现行有效税收法规及规范性文件为准，具体保存范围须结合交易类型判断，待律师审核。',
+  '建议建立按交易归集的留存目录，标注资料形成时间与对应关系。深入阅读见律师专栏《跨境支付税务备案：合同、发票与申报材料怎么对上？》。'),
+
+ # ---------- 六、律师委托与合作 ----------
  ('合作方式', '税务律师与注册税务师（税务师）有什么区别？',
   '企业在选择专业人士时，容易把"税务律师"和"税务师"混为一谈——两者都处理税务问题，但专业训练、执业依据与工作重点不同。了解区别，有助于判断当前问题更适合由谁来解决，或者是否需要两者协作。',
   '税务律师是依法取得律师执业证书、以律师身份执业的专业人员，执业受《律师法》规范，工作重心在法律适用、程序权利、争议解决与刑事辩护；税务师是通过税务师职业资格考试并依法执业的专业人员，工作重心在税务申报、涉税鉴证、税务咨询与筹划等财税专业领域。曾太平律师同时具有律师与税务师资格，可在两类视角下协同处理问题。',
@@ -460,7 +525,69 @@ EN_GLOBAL_FAQ = [
   'The individual and the company have different concerns. The individual needs to assess whether they are a "directly responsible supervisor" or "other directly responsible person", turning on participation in decisions, direct conduct and role and authority. The company needs to review the relevant transactions and invoice flows and preserve job descriptions and approval records. Where interests diverge, separate representation may be needed rather than one position for both layers.',
   'Confirm the nature of the summons and the alleged offence, and whether any coercive measure has been imposed. In questioning, answer truthfully on matters within knowledge and avoid speculative answers on matters unknown. On the company side, preserve job descriptions and approval materials, map the business facts and invoice flows, and decide promptly whether legal representation is needed.'),
 
- # ---------- 4. Instruction and working together ----------
+ # ---------- 4. Corporate tax compliance & planning ----------
+ ('compliance', 'Where is the legal boundary for tax planning?',
+  'Many companies treat tax planning as finding preferential policies, but what really determines risk is whether the arrangement rests on a real transaction. The line between planning and tax evasion often lies in whether the substance, commercial purpose, invoices and funds agree.',
+  'A tax arrangement should rest on a real transaction and be consistent with contracts, invoices, funds and delivery. Risk typically arises where the substance does not match the paperwork, there is no commercial rationale, or the conditions for a policy do not apply; formal compliance alone is not decisive.',
+  'The relevant rules are found in the Law on the Administration of Tax Collection and various tax normative documents, and whether a policy applies must be checked item by item. This is a general note; the specific matter must be verified against the law in force and reviewed by the lawyer.',
+  'For a complex or high-value structure, arrange a compliance review before implementation. See the blog article "Where is the legal boundary for tax planning?" or the corporate tax compliance service page for the process.'),
+
+ ('compliance', 'Which tax issues in a share transfer are often overlooked?',
+  'A share transfer can look like a simple contract and registration change, but the tax focus is on whether the price is reasonable, how the tax base is determined and when filing is due. Overlooking these can lead to an assessment or a deemed price after closing.',
+  'Common points include how the tax base is determined, differences between individual and corporate shareholders, assessment where the price is clearly low, instalment payment and closing arrangements, and the order of company registration change and tax filing; these must be checked by reference to the transferor and the deal structure.',
+  'Rules on the tax base and deemed assessment follow the tax laws and regulations in force, and whether a price is clearly low depends on the specific transaction, subject to what the document states and review by the lawyer.',
+  'Prepare the pricing basis, net-asset figures and a valuation note before signing. See the blog article "The tax dossier before a share transfer: price, tax base and documents."'),
+
+ ('compliance', 'After a risk alert, can a company still do a compliance check?',
+  'After a tax risk alert, many companies assume it is too late. In fact a risk alert is often still a window before formal review, when actively organising transactions and invoices can help contain the scope of the issue.',
+  'The risk-alert stage is still a window for reviewing transaction and invoice processes, completing internal evidence and regularising later filings. The output is usually a risk list and a remediation order, focused on fixing the facts rather than reaching a conclusion on past matters.',
+  'Adding documents, changing positions or deleting records during this window can increase risk. The relevant assessment follows the law in force and what the document states, subject to review by the lawyer.',
+  'First check the scope and period named in the alert, then organise materials accordingly. See the blog article "From risk alert to formal audit: when to start a tax response plan."'),
+
+ ('compliance', 'Can equity contributed in technology qualify for tax deferral?',
+  'Contributing technology as equity may qualify for deferred tax treatment where conditions are met, but the scope of qualifying technology, ownership and filing requirements are all conditions — an appraisal alone does not establish eligibility.',
+  'Where the conditions are met, deferred tax treatment may apply to qualifying technology commercialization contributed as equity, subject to the entity, ownership of the technology and filing requirements. Start by checking whether ownership is clear and the technology falls within the listed scope.',
+  'Deferral is a preferential treatment under tax normative documents; the conditions and filing requirements follow the rules in force, and this note does not determine eligibility in any specific case, subject to review by the lawyer.',
+  'Seek advice on the specific technology, ownership and deal structure, and prepare ownership evidence and the valuation basis.'),
+
+ ('compliance', 'What does a compliance review typically produce?',
+  'When commissioning a compliance review, companies want to know what they will receive. Its value lies in systematically mapping scattered risks and prioritising them, rather than giving a bare "no problem" conclusion.',
+  'Usually a map of transaction and invoice flows, a list of risk points, a table of applicable rules, recommended remediation priorities and a list of evidence to retain. The output focuses on risk identification and remediation order and involves no promise as to outcome.',
+  'A compliance review is a preventive governance tool; it cannot replace a tax authority determination and gives no guarantee as to the outcome of an inspection or audit. The relevant basis follows the law in force, subject to review by the lawyer.',
+  'Define the scope and target transactions first, then work through the output list to implement remediation and retain evidence. See the corporate tax compliance service page for the process.'),
+
+ # ---------- 5. Cross-border tax compliance ----------
+ ('crossborder', 'Who files for income earned in China by a non-resident enterprise?',
+  'In a foreign-related transaction, who files depends on whether the overseas entity has a place of business in China. Different structures allocate filing and withholding duties differently.',
+  'Generally, distinguish whether the non-resident enterprise has a place of business in China: where it has no place of business and earns income sourced in China, the payer normally fulfils withholding obligations; where it has a place of business, income effectively connected with it is reported, and the reporting position relates to treaty benefits.',
+  'Withholding and treaty benefits follow the Enterprise Income Tax Law, related normative documents and the applicable tax treaty; the specific assessment depends on the facts and what the document states, subject to review by the lawyer.',
+  'First establish whether the overseas entity constitutes a place of business, where the income originates and which treaty applies, then determine the filing or withholding route. The service page maps cross-border payment filing duties.'),
+
+ ('crossborder', 'Is tax recordation required for cross-border payments?',
+  'Before paying abroad, companies often ask whether tax recordation is needed. It depends on the nature of the payment and whether a single payment reaches the threshold; the assessment normally precedes submission to the bank.',
+  'Where a domestic institution makes a single payment abroad reaching a threshold for trade in services and similar items, tax recordation is generally required and provided to the bank; thresholds, covered items and procedures follow the rules in force. Absent an exemption, the decision cannot be made from the contract amount alone.',
+  'Thresholds, covered items and procedures follow the rules in force, and this note does not determine any specific case, subject to review by the lawyer.',
+  'See the blog article "Is tax recordation required for cross-border payments? What is the threshold?" for the relevant framework.'),
+
+ ('crossborder', 'What records should be kept for cross-border transactions?',
+  'After-the-fact review of a cross-border transaction often turns on whether the company can produce complete records showing the deal was genuine, the pricing reasonable and the funds traceable. Retention is not a formality but the basis for responding to review.',
+  'It is advisable to keep contracts, invoices or statements, foreign exchange payment records, proof of services, transfer pricing materials and recordation receipts, so that the transaction substance, pricing basis and flow of funds corroborate one another.',
+  'Documentation requirements and filing duties follow the rules in force and the applicable treaty; the specific position depends on the facts, subject to review by the lawyer.',
+  'Build the file by transaction and keep pricing evidence and fund-flow records in the same timeline. See the cross-border tax compliance service page for the process.'),
+
+ ('crossborder', 'How is permanent establishment risk identified?',
+  'Permanent establishment risk turns less on a single trip and more on the overall pattern of activity in China. Different treaties set different thresholds, so the applicable treaty must be identified first.',
+  'Usually by the duration of the overseas individual\'s stay in China, whether a place of business exists, and whether contracts are concluded in the enterprise\'s name; treaty positions differ and must be checked item by item under the applicable treaty.',
+  'The definition and thresholds follow the applicable treaty and domestic law, and conclusions differ between treaties; this note does not replace an assessment of the specific case, subject to review by the lawyer.',
+  'Map overseas personnel\'s itinerary and authority in China, then assess against the applicable treaty. See the FAQ "What records should be kept for cross-border transactions?" for the document checklist.'),
+
+ ('crossborder', 'What is needed for related-party transactions?',
+  'The central question in a cross-border related-party transaction is whether pricing is arm\'s length. Demonstrating that requires a structured set of materials rather than a single statement.',
+  'Chiefly an explanation of the relationship, pricing methods, comparability analysis and functional, risk and asset analyses, showing that pricing follows the arm\'s length principle, organized and retained in line with documentation requirements.',
+  'Contemporaneous documentation and retention requirements follow the Enterprise Income Tax Law and special tax adjustment rules; thresholds and content follow the rules in force, subject to review by the lawyer.',
+  'Organise materials along four lines — relationship, functions and risks, pricing method and comparability — and note when each document was created. See the blog article "What transfer pricing documents are needed for related-party transactions?"'),
+
+ # ---------- 6. Instruction and working together ----------
  ('coop', 'What is the difference between a tax lawyer and a certified tax agent?',
   'Businesses often conflate "tax lawyer" and "tax agent" because both deal with tax matters. Their training, regulatory basis and focus differ, however, and understanding the difference helps decide who should handle a given problem — or whether both are needed.',
   'A tax lawyer is a person admitted to practise as a lawyer, regulated by the Lawyers Law, whose work centres on legal interpretation, procedural rights, dispute resolution and criminal defence. A certified tax agent passes the professional qualification and practises in filing, tax verification, tax advisory and planning. Attorney Zeng Taiping holds both lawyer and tax accountant qualifications and can work across the two perspectives.',
@@ -515,8 +642,54 @@ EN_GLOBAL_FAQ = _normalize(EN_GLOBAL_FAQ)
 REVIEW_NOTE = ''
 
 # ---------------------------------------------------------------- 结构化数据
-# 后台（content/articles）新写的文章，供 /blog/ 列表页渲染
+# 后台（content/articles）新写的文章，供 /blog/ 列表页与各服务领域页渲染
 CMS_ARTICLES = []
+
+# ---------------------------------------------------------------- 业务领域归并
+# 五个业务领域：服务页「推荐文章」与专栏筛选标签共用同一套领域键。
+# key = 领域中文名（后台 category / related_area 使用），value = 相关参数。
+AREAS = {
+  '税务稽查应对':     dict(key='audit',      anchor='area-audit',      page='/tax-audit/',          short='税务稽查', en='Tax Audit Response'),
+  '税务争议处理':     dict(key='dispute',    anchor='area-dispute',    page='/tax-dispute/',        short='税务争议', en='Tax Dispute Resolution'),
+  '涉税刑事辩护':     dict(key='crime',      anchor='area-crime',      page='/tax-crime-defense/',  short='涉税刑事', en='Tax-Related Criminal Defense'),
+  '企业税务合规与筹划': dict(key='compliance',  anchor='area-compliance',  page='/tax-compliance/',      short='企业合规', en='Corporate Tax Compliance'),
+  '跨境税务合规':     dict(key='crossborder', anchor='area-crossborder', page='/cross-border-tax/',   short='跨境税务', en='Cross-Border Tax Compliance'),
+}
+AREA_ORDER = ['税务稽查应对', '税务争议处理', '涉税刑事辩护', '企业税务合规与筹划', '跨境税务合规']
+# 后台旧栏目值 -> 新领域（兼容线上两篇只读旧 category 的文章）
+OLD_CATEGORY_TO_AREA = {
+  '稽查应对': '税务稽查应对', '争议救济': '税务争议处理', '刑事风险': '涉税刑事辩护',
+  '合规实务': '企业税务合规与筹划', '实务观察': '企业税务合规与筹划',
+}
+ARTICLE_TYPES = ['实务解析', '案例复盘', '规则观察', '常见问答']
+ARTICLE_TYPE_KEYS = set(ARTICLE_TYPES)
+
+def normalize_area(value):
+    """把后台 category / related_area 归一到五个领域名；未识别返回空串。"""
+    v = (value or '').strip()
+    if v in AREAS:
+        return v
+    return OLD_CATEGORY_TO_AREA.get(v, '')
+
+def article_area(a):
+    """文章主领域：优先用归一后的 category，其次按 slug 关键词兜底。"""
+    area = normalize_area(a.get('category', ''))
+    if area:
+        return area
+    slug = (a.get('slug', '') or '').lower()
+    if any(k in slug for k in ('late-fee', 'remedy', 'reconsideration', 'dispute', 'tax-decision')):
+        return '税务争议处理'
+    if any(k in slug for k in ('cross-border', 'tire', 'export', 'customs')):
+        return '跨境税务合规'
+    if any(k in slug for k in ('virtual-invoice', 'crime', 'evasion', 'criminal')):
+        return '涉税刑事辩护'
+    if any(k in slug for k in ('audit', 'inspection', 'notice')):
+        return '税务稽查应对'
+    return '企业税务合规与筹划'
+
+def article_type(a):
+    t = (a.get('article_type', '') or '').strip()
+    return t if t in ARTICLE_TYPE_KEYS else '实务解析'
 
 def _jsonld_en(rel, meta):
     POSTAL = {'@type': 'PostalAddress', 'streetAddress': ADDRESS,
@@ -801,15 +974,95 @@ EN_FOOTER = '''<footer class="site-footer">
 
 CMS_CATEGORIES = ['稽查应对', '争议救济', '刑事风险', '合规实务', '实务观察']
 
+def _area_of(a):
+    """文章主领域中文名（内置文章用 area 字段，后台文章用 category 或 slug 兜底）。"""
+    return (a.get('area') or '').strip() or article_area(a)
+
+def _type_of(a):
+    return (a.get('article_type') or '').strip() or article_type(a)
+
 def article_row_html(a):
-    """单条文章列表项。日期永远由 build.py 自动生成，后台无需填写。"""
+    """单条文章列表项（带领域/类型 data 属性，供专栏前端筛选）。日期由 build.py 生成。"""
     date = a.get('date', '') or ''
     date_txt = fmt_date(date) if re.match(r'^\d{4}-\d{2}-\d{2}', date) else date
-    return ('<a class="post-row" href="/blog/%s/"><time datetime="%s">%s</time>'
+    area = _area_of(a)
+    area_key = AREAS.get(area, {}).get('key', '')
+    typ = _type_of(a)
+    return ('<a class="post-row" data-area="%s" data-type="%s" href="/blog/%s/"><time datetime="%s">%s</time>'
             '<div><h3>%s</h3><p>%s</p></div></a>' % (
+                html.escape(area_key, quote=True), html.escape(typ, quote=True),
                 html.escape(a.get('slug', ''), quote=True), html.escape(date, quote=True),
                 html.escape(date_txt), html.escape(a.get('title', '')),
                 html.escape(a.get('summary', ''))))
+
+BUILTIN_SUMMARIES = {
+    'tax-audit-notice-first-step': '收到通知书后的关键准备窗口：资料核查、内部沟通与对外口径统一的优先顺序。',
+    'virtual-invoice-criminal-risk': '结合法释〔2024〕4号，梳理虚开增值税专用发票的主观故意与客观行为认定标准。',
+    'reconsideration-or-litigation': '税务处理决定与处罚决定的救济路径区别——复议前置与直接诉讼的识别与期限。',
+}
+
+def all_blog_articles():
+    """内置文章 + 后台文章，统一成一篇文章列表，按日期倒序。"""
+    rows = []
+    for rel, meta in PAGES.items():
+        m = re.match(r'^/blog/([^/]+)/$', rel)
+        if not m or meta.get('body') is not None:
+            continue  # 只取内置三篇（用 frag），跳过后台注入的动态页（正文已在 CMS_ARTICLES，避免重复）
+        slug = m.group(1)
+        rows.append({
+            'slug': slug, 'title': meta.get('h1', ''),
+            'summary': BUILTIN_SUMMARIES.get(slug, ''),
+            'date': meta.get('date', ''), 'area': meta.get('area', ''),
+            'article_type': meta.get('article_type', ''), 'builtin': True,
+        })
+    for a in CMS_ARTICLES:
+        rows.append(dict(a, builtin=False))
+    rows.sort(key=lambda x: (x.get('date', '') or ''), reverse=True)
+    return rows
+
+def blog_feed_html():
+    """律师专栏统一信息流：一个列表，含全部文章，带领域/类型筛选属性。"""
+    rows = all_blog_articles()
+    if not rows:
+        return '<p class="post-empty">文章正在整理中，稍后按领域陆续发布。如需就具体问题分析，请先查看常见问题或预约咨询。</p>'
+    return '\n    '.join(article_row_html(a) for a in rows)
+
+def service_related_block(area_name, is_en=False):
+    """服务页「推荐文章」：按主领域（含关联领域）从后台文章生成卡片，最多 4 张。
+    后台预留端口：编辑在后台把文章「主业务领域」选为本领域，文章即自动出现在此处。
+    无文章时用稳定的站内入口补齐，绝不生成尚未发布的文章死链。
+    """
+    area_key = AREAS.get(area_name, {}).get('key', '')
+    matched = []
+    for a in CMS_ARTICLES:
+        primary = article_area(a)
+        related = normalize_area(a.get('related_area', ''))
+        if primary == area_name or related == area_name:
+            matched.append(a)
+    matched.sort(key=lambda x: (x.get('date', '') or ''), reverse=True)
+    cards = []
+    for a in matched[:4]:
+        cards.append('<a class="related-card" href="/blog/%s/"><h3>%s</h3><p>%s</p></a>' % (
+            html.escape(a.get('slug', ''), quote=True), html.escape(a.get('title', '')),
+            html.escape(a.get('summary', ''))))
+    # 不足 4 张时，用专栏该领域筛选锚点、常见问题、联系预约补齐（均为稳定页面，非死链）
+    fallback = ([] if is_en else [
+        ('/blog/#f-%s' % area_key, '律师专栏 · %s' % area_name,
+         '按领域浏览该方向已发布的实务文章与分析。'),
+        ('/faq/', '常见问题', '先看高频问题与简要结论，再决定是否深入阅读。'),
+        ('/contact/', '预约咨询', '说明当前阶段与期限，获取针对性的处理建议。'),
+    ])
+    for href, title, desc in fallback:
+        if len(cards) >= 4:
+            break
+        cards.append('<a class="related-card" href="%s"><h3>%s</h3><p>%s</p></a>' % (
+            html.escape(href, quote=True), html.escape(title), html.escape(desc)))
+    if is_en and not cards:
+        cards.append('<a class="related-card" href="/en/faq/"><h3>Frequently asked questions</h3>'
+                     '<p>Short answers on audits, disputes and criminal exposure.</p></a>')
+        cards.append('<a class="related-card" href="/en/contact/"><h3>Book a consultation</h3>'
+                     '<p>Discuss your current stage and deadlines with the lawyer.</p></a>')
+    return '\n    '.join(cards)
 
 def cms_rows_by_category(articles, category):
     """只返回 <a class="post-row"> 行，用于注入已有栏目的 post-list。"""
@@ -868,16 +1121,25 @@ def render(rel, meta):
         if rel in EN_SERVICE_FAQS:
             body = body.replace('{{FAQ_BLOCK}}', faq_html(EN_SERVICE_FAQS[rel]))
         if rel == '/en/faq/':
-            for group, anchor in [('audit','AUDIT'), ('dispute','DISPUTE'), ('crime','CRIME'), ('coop','COOP')]:
+            for group, anchor in [('audit','AUDIT'), ('dispute','DISPUTE'), ('crime','CRIME'),
+                                  ('compliance','COMPLIANCE'), ('crossborder','CROSSBORDER'), ('coop','COOP')]:
                 items = [(q,a) for g,q,a in EN_GLOBAL_FAQ if g == group]
                 body = body.replace('{{FAQ_LIST_%s}}' % anchor, faq_html(items, anchor.lower()))
     else:
         if rel in SERVICE_FAQS:
             body = body.replace('{{FAQ_BLOCK}}', faq_html(SERVICE_FAQS[rel]))
         if rel == '/faq/':
-            for group, anchor in [('稽查','audit'), ('争议','dispute'), ('刑事','crime'), ('合作方式','coop')]:
+            for group, anchor in [('稽查','audit'), ('争议','dispute'), ('刑事','crime'),
+                                  ('企业合规','compliance'), ('跨境税务','crossborder'), ('合作方式','coop')]:
                 items = [(q,a) for g,q,a in GLOBAL_FAQ if g == group]
                 body = body.replace('{{FAQ_LIST_%s}}' % anchor.upper(), faq_html(items, anchor))
+    # ---- 五领域内容重构：专栏统一信息流 + 服务页推荐文章（后台按领域挂载）----
+    if '{{BLOG_FEED}}' in body:
+        body = body.replace('{{BLOG_FEED}}', blog_feed_html())
+    # 形如 {{RELATED_ARTICLES:税务稽查应对}} 的占位符，按领域从后台文章生成卡片
+    for m in re.findall(r'\{\{RELATED_ARTICLES:([^}]+)\}\}', body):
+        key = '{{RELATED_ARTICLES:%s}}' % m
+        body = body.replace(key, service_related_block(m, is_en=is_en))
     if '{{CMS_ARTICLES' in body:
         for key, cat in [('{{CMS_ARTICLES_AUDIT}}', '稽查应对'),
                          ('{{CMS_ARTICLES_DISPUTE}}', '争议救济'),
@@ -959,7 +1221,7 @@ def render(rel, meta):
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="%s">
-<link rel="stylesheet" href="/assets/style.css?v=35">
+<link rel="stylesheet" href="/assets/style.css?v=36">
 <style>
 /* 手机端关键样式内联：即使外部 CSS 缓存失效也生效 */
 html,body{max-width:100%%!important;overflow-x:hidden!important}
@@ -1366,7 +1628,10 @@ def load_site_content():
                 meta['date'] = date
                 meta.setdefault('modified', date)
                 articles.append({'slug': slug, 'file': fn, 'title': meta.get('title', ''), 'date': date,
-                                 'category': meta.get('category', ''), 'summary': meta.get('summary', ''),
+                                 'category': meta.get('category', ''),
+                                 'related_area': meta.get('related_area', ''),
+                                 'article_type': meta.get('article_type', ''),
+                                 'summary': meta.get('summary', ''),
                                  'body': md_to_html(sanitize_cms_body(normalize_raw_img(body), slug, meta.get('title', '')))})
             except Exception as e:
                 print('skip article', fn, e)
@@ -1683,7 +1948,7 @@ Sitemap: %s/sitemap.xml
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>页面未找到｜成都税务律师 曾太平</title>
 <meta name="robots" content="noindex,follow">
-<link rel="stylesheet" href="/assets/style.css?v=35">
+<link rel="stylesheet" href="/assets/style.css?v=36">
 </head>
 <body>
 <main id="main">
@@ -1703,7 +1968,7 @@ Sitemap: %s/sitemap.xml
 <li><a href="/tax-compliance/">企业税务合规与筹划</a>：交易与票据流程</li>
 <li><a href="/cross-border-tax/">跨境税务合规</a>：非居民企业与跨境支付</li>
 <li><a href="/lawyer/">律师介绍</a>：资质与代表性案例</li>
-<li><a href="/faq/">常见问题</a>：稽查、争议、刑事与合作方式</li>
+<li><a href="/faq/">常见问题</a>：稽查、争议、刑事、合规、跨境与合作方式</li>
 <li><a href="/contact/">联系与预约</a>：电话、微信与办公地址</li>
 </ul>
 <p style="margin-top:24px">
@@ -1757,8 +2022,8 @@ Sitemap: %s/sitemap.xml
     '- 跨境税务合规：%s/cross-border-tax/ — 非居民企业、跨境支付备案与常设机构' % BASE,
     '- 律师介绍：%s/lawyer/ — 资质、专业领域与代表性案例' % BASE,
     '- 同行合作：%s/referral/ — 适合合作的案件类型与分工流程' % BASE,
-    '- 常见问题：%s/faq/ — 稽查、争议、刑事与合作方式分组问答' % BASE,
-    '- 律师专栏：%s/blog/ — 稽查应对、争议救济、刑事风险、合规实务、实务观察五类文章' % BASE,
+    '- 常见问题：%s/faq/ — 税务稽查应对、税务争议处理、涉税刑事辩护、企业税务合规与筹划、跨境税务合规与合作方式六组问答' % BASE,
+    '- 律师专栏：%s/blog/ — 按税务稽查、税务争议、涉税刑事、企业合规、跨境税务五个领域与四种文章类型整理' % BASE,
     '- 联系预约：%s/contact/ — 表单、电话、微信二维码与办公地址' % BASE,
     '- 隐私政策：%s/privacy/ — 信息收集与使用说明' % BASE,
 ])
