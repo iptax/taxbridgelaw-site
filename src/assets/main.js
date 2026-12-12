@@ -109,4 +109,52 @@
       e.preventDefault();
     });
   }
+
+  /* 律师专栏：按业务领域 + 文章类型组合筛选（两维同时满足） */
+  var feed = document.getElementById('blogFeed');
+  var filters = document.getElementById('blogFilters');
+  if (feed && filters) {
+    var state = { area: 'all', type: 'all' };
+    var chips = filters.querySelectorAll('.chip');
+    var rows = feed.querySelectorAll('.post-row');
+    var status = document.getElementById('filterStatus');
+    function applyFilter() {
+      var shown = 0;
+      Array.prototype.forEach.call(rows, function (row) {
+        var okArea = state.area === 'all' || row.getAttribute('data-area') === state.area;
+        var okType = state.type === 'all' || row.getAttribute('data-type') === state.type;
+        var visible = okArea && okType;
+        row.style.display = visible ? '' : 'none';
+        if (visible) shown++;
+      });
+      if (status) {
+        status.textContent = (state.area === 'all' && state.type === 'all')
+          ? '共 ' + shown + ' 篇文章'
+          : '当前筛选显示 ' + shown + ' 篇文章';
+      }
+    }
+    Array.prototype.forEach.call(chips, function (chip) {
+      chip.addEventListener('click', function () {
+        var group = chip.closest('.filter-chips');
+        var kind = group ? group.getAttribute('data-filter-kind') : '';
+        if (!kind) return;
+        Array.prototype.forEach.call(group.querySelectorAll('.chip'), function (c) {
+          c.classList.toggle('is-active', c === chip);
+        });
+        state[kind] = chip.getAttribute('data-filter') || 'all';
+        applyFilter();
+      });
+    });
+    // 从服务页推荐卡片带锚点进入时（如 /blog/#f-audit），自动激活对应领域筛选
+    var hash = (location.hash || '').replace('#', '');
+    if (hash.indexOf('f-') === 0) {
+      var target = document.getElementById(hash);
+      if (target && target.classList.contains('chip')) {
+        Array.prototype.forEach.call(chips, function (c) { c.classList.remove('is-active'); });
+        target.classList.add('is-active');
+        state.area = target.getAttribute('data-filter') || 'all';
+      }
+    }
+    applyFilter();
+  }
 })();
