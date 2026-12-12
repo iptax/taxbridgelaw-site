@@ -50,7 +50,24 @@ collections:
     summary: "{{title}}"
     fields:
       - { label: "标题（建议不超过 26 字）", name: "title", widget: "string" }
-      - { label: "栏目", name: "category", widget: "select", options: ["稽查应对", "争议救济", "刑事风险", "合规实务", "实务观察"] }
+      - label: "主业务领域（决定文章挂载到哪个服务板块与专栏筛选标签）"
+        name: "category"
+        widget: "select"
+        options: ["税务稽查应对", "税务争议处理", "涉税刑事辩护", "企业税务合规与筹划", "跨境税务合规", "稽查应对", "争议救济", "刑事风险", "合规实务", "实务观察"]
+        hint: "必选。新文章请选择前五个领域之一；文章发布后会自动出现在对应服务领域页的「推荐文章」区，并归入专栏对应筛选标签。后五个为旧栏目值，仅供已发布旧文章保留，新文章不要选。"
+      - label: "关联业务领域（可选，用于跨板块推荐）"
+        name: "related_area"
+        widget: "select"
+        options: ["无", "税务稽查应对", "税务争议处理", "涉税刑事辩护", "企业税务合规与筹划", "跨境税务合规"]
+        default: "无"
+        required: false
+        hint: "一篇文章只设一个主领域；若与其他领域相关，可在此选一个关联领域，文章也会出现在该领域页的推荐区。"
+      - label: "文章类型（用于专栏筛选）"
+        name: "article_type"
+        widget: "select"
+        options: ["实务解析", "案例复盘", "规则观察", "常见问答"]
+        default: "实务解析"
+        required: false
       - label: "网址短名（英文小写字母、数字、连字符）"
         name: "slug"
         widget: "string"
