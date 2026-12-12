@@ -393,3 +393,26 @@ body[data-path^="/en"] .info-list dt{white-space:normal}
   .header-actions .header-phone,.header-actions .header-cta,.header-actions .btn{display:none}
   .menu-toggle{margin-left:auto}
 }
+
+/* ===== V36：服务页材料四类归集 ===== */
+.material-group{margin:22px 0}
+.material-group>h3{font-size:15.5px;font-weight:700;color:var(--copper-dark);margin:0 0 10px;padding-left:12px;border-left:3px solid var(--copper);letter-spacing:.02em}
+.material-group .checklist{margin-top:0}
+/* ===== V36：律师专栏领域/类型筛选 ===== */
+.blog-filters{margin:30px 0 8px;padding:20px 22px;background:var(--paper,#f7f4ef);border:1px solid var(--line);border-radius:8px}
+.filter-group{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.filter-group:last-of-type{margin-bottom:6px}
+.filter-label{font-size:13px;font-weight:700;color:var(--brown);min-width:64px;padding-top:9px}
+.filter-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13.5px;line-height:1.2;padding:8px 14px;min-height:38px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--copper);color:var(--copper-dark)}
+.chip.is-active{background:var(--copper);border-color:var(--copper);color:#fff;font-weight:600}
+.filter-status{font-size:12.5px;color:var(--muted);margin:6px 0 0 78px}
+.post-row[data-area]{transition:opacity .12s}
+@media(max-width:600px){
+  .blog-filters{padding:16px 14px}
+  .filter-group{gap:6px}
+  .filter-label{min-width:100%;padding-top:0}
+  .chip{font-size:13px;padding:7px 12px;min-height:36px}
+  .filter-status{margin-left:0}
+}
