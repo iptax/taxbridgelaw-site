@@ -49,18 +49,18 @@ PAGES = {
     frag='tax-crime-defense.html', og='blog-2.webp', group='刑事'),
   '/tax-compliance/': dict(
     title='企业税务合规与筹划｜成都税务律师 曾太平',
-    desc='成都企业税务合规律师曾太平，为成都及四川企业提供交易与票据流程梳理、股权转让税务、税务筹划法律风险评估。律师税务师双资格，电话 139 0823 0232。',
+    desc='成都企业税务合规律师曾太平，为成都及四川企业提供交易与票据流程梳理、股权转让税务、税务筹划法律风险评估。律师、税务师、专利代理师三重专业资格，电话 139 0823 0232。',
     h1='成都企业税务合规律师：在稽查之前识别交易与票据中的涉税风险',
     frag='tax-compliance.html', og='card-04.webp', group='合规'),
   '/cross-border-tax/': dict(
     title='跨境税务合规｜成都税务律师 曾太平',
-    desc='成都跨境税务律师曾太平，协助企业梳理非居民企业税务、跨境支付税务备案与涉外交易申报义务，服务成都及四川企业。律师税务师双资格，电话 139 0823 0232。',
+    desc='成都跨境税务律师曾太平，协助企业梳理非居民企业税务、跨境支付税务备案与涉外交易申报义务，服务成都及四川企业。律师、税务师、专利代理师三重专业资格，电话 139 0823 0232。',
     h1='成都跨境税务律师：梳理涉外交易与跨境资金往来的申报义务',
     frag='cross-border-tax.html', og='card-05.webp', group='合规'),
   '/lawyer/': dict(
     title='曾太平律师介绍｜成都税务律师 曾太平',
-    desc='曾太平律师，上海中联（成都）律师事务所律师，兼具税务师资格，执业20年以上，专注税务稽查应对、税务争议与涉税刑事辩护。咨询电话 139 0823 0232。',
-    h1='曾太平律师：律师与税务师双资格，专注涉税法律事务20年以上',
+    desc='曾太平，上海中联（成都）律师事务所律师，具有律师、税务师及专利代理师专业资格，律师执业20年以上，主要从事税务稽查应对、税务行政复议与诉讼、涉税刑事辩护及企业税务合规业务。咨询电话 139 0823 0232。',
+    h1='曾太平律师：律师、税务师、专利代理师三重专业背景',
     frag='lawyer.html', og='hero-pen.webp', group='律师'),
   '/referral/': dict(
     title='同行合作｜成都税务律师 曾太平',
@@ -851,8 +851,9 @@ def jsonld_page(rel, meta):
         graphs.append({
           '@type': 'Article', '@id': BASE + rel + '#article',
           'headline': meta['h1'], 'description': meta['desc'],
-          'author': {'@type': 'Person', 'name': NAME, 'url': BASE + '/lawyer/'},
-          'publisher': {'@type': 'Organization', 'name': FIRM},
+          # 统一作者实体：引用首页 #person，使全站作者指向同一可核验的律师实体（GEO 实体关联）
+          'author': {'@id': BASE + '/#person'},
+          'publisher': {'@id': BASE + '/#organization'},
           'datePublished': meta['date'], 'dateModified': meta['modified'],
           'mainEntityOfPage': BASE + rel,
           'image': BASE + '/assets/' + meta['og'],
@@ -1153,6 +1154,8 @@ def render(rel, meta):
         body = body.replace('{{CMS_ARTICLES_OTHER_BLOCK}}', cms_other_block(CMS_ARTICLES))
         body = body.replace('{{CMS_ARTICLES}}', cms_articles_html(CMS_ARTICLES))
     body = body.replace('{{REVIEW_NOTE}}', REVIEW_NOTE)
+    # FAQ 条数动态读取，避免首页数字与 FAQ 页失同步（报告 P0：18 条→实际 29 条）。
+    body = body.replace('{{FAQ_COUNT}}', str(len(EN_GLOBAL_FAQ) if is_en else len(GLOBAL_FAQ)))
     # 发布日期一律由生成器给出；后台不再提供日期字段，也不会留下 {{DATE_TAG}} 占位符。
     date = meta.get('date') or datetime.date.today().isoformat()
     modified = meta.get('modified') or date
@@ -1221,7 +1224,7 @@ def render(rel, meta):
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="%s">
-<link rel="stylesheet" href="/assets/style.css?v=36">
+<link rel="stylesheet" href="/assets/style.css?v=37">
 <style>
 /* 手机端关键样式内联：即使外部 CSS 缓存失效也生效 */
 html,body{max-width:100%%!important;overflow-x:hidden!important}
@@ -1627,7 +1630,8 @@ def load_site_content():
                 date = derive_date(meta, fn, path)
                 meta['date'] = date
                 meta.setdefault('modified', date)
-                articles.append({'slug': slug, 'file': fn, 'title': meta.get('title', ''), 'date': date,
+                articles.append({'slug': slug, 'file': fn, 'title': meta.get('title', ''),
+                                 'seo_title': meta.get('seo_title', ''), 'date': date,
                                  'category': meta.get('category', ''),
                                  'related_area': meta.get('related_area', ''),
                                  'article_type': meta.get('article_type', ''),
@@ -1664,6 +1668,41 @@ def load_site_content():
     except Exception:
         return {'articles': [], 'videos': []}
 
+# 文章末尾导流：按主业务领域匹配相关服务专题（报告 P0：形成 文章→服务→咨询 闭环）
+ARTICLE_SERVICE_MAP = {
+  '税务稽查应对': ('/tax-audit/', '税务稽查应对', '核对检查范围、期限与资料准备的应对步骤。'),
+  '税务争议处理': ('/tax-dispute/', '税务争议处理', '补税、滞纳金与处罚决定的救济路径与期限。'),
+  '涉税刑事辩护': ('/tax-crime-defense/', '涉税刑事辩护', '虚开、逃税与骗取出口退税案件的证据分析。'),
+  '企业税务合规与筹划': ('/tax-compliance/', '企业税务合规与筹划', '交易与票据流程梳理，前置识别涉税风险。'),
+  '跨境税务合规': ('/cross-border-tax/', '跨境税务合规', '非居民企业、跨境支付与转让定价合规。'),
+}
+
+def article_footer_blocks(article):
+    """后台文章末尾：相关服务（按领域）+ 延伸阅读（真实站内链接）。"""
+    area = article_area(article)
+    svc_href, svc_title, svc_desc = ARTICLE_SERVICE_MAP.get(area, ('/contact/', '预约咨询', '说明当前问题与期限，获取针对性建议。'))
+    related = ('<section class="article-cta"><h2>与本文相关的法律服务</h2>'
+               '<div class="related-grid">'
+               '<a class="related-card" href="%s"><h3>%s</h3><p>%s</p></a>'
+               '<a class="related-card" href="/contact/"><h3>预约曾太平律师</h3><p>说明文书名称、当前阶段与期限，电话 %s。</p></a>'
+               '</div></section>') % (svc_href, svc_title, svc_desc, PHONE_DISPLAY)
+    # 延伸阅读：排除本文，取同领域/全站稳定文章，最多 3 篇，均为真实存在的内链。
+    others = [a for a in CMS_ARTICLES if a.get('slug') != article.get('slug') and a.get('slug')]
+    others.sort(key=lambda x: (x.get('date', '') or ''), reverse=True)
+    links = []
+    for a in others:
+        if len(links) >= 3:
+            break
+        links.append('<li><a href="/blog/%s/">%s</a></li>' % (
+            html.escape(a.get('slug', ''), quote=True), html.escape(a.get('title', ''))))
+    # 站内稳定的深度入口补足到 3 条
+    for href, txt in [('/faq/', '常见问题：六组涉税法律问答'), ('/lawyer/', '曾太平律师介绍与代表性项目')]:
+        if len(links) >= 3:
+            break
+        links.append('<li><a href="%s">%s</a></li>' % (href, txt))
+    further = ('<section class="article-cta"><h2>延伸阅读</h2><ul class="link-list">%s</ul></section>') % ''.join(links)
+    return related + further
+
 def generated_article_body(article):
     pts = article.get('points', [])
     points_html = ''
@@ -1671,16 +1710,11 @@ def generated_article_body(article):
         points_html = '<div class="keypoints"><h2>本文要点</h2><ol>%s</ol></div>' % ''.join('<li>%s</li>' % html.escape(str(p)) for p in pts)
     date = article.get('date', '')
     byline = ('<p class="byline">作者：<a href="/lawyer/" style="color:var(--copper-dark)">曾太平律师</a>｜%s。</p>') % FIRM
-    related = ('<section class="section-pad"><div class="wrap"><h2>相关服务</h2>'
-               '<div class="related-grid"><a class="related-card" href="/tax-audit/"><h3>税务稽查应对</h3>'
-               '<p>收到检查通知后的应对步骤与材料清单。</p></a>'
-               '<a class="related-card" href="/contact/"><h3>联系律师</h3><p>电话 %s，通常在一个工作日内回复。</p></a>'
-               '</div></div></section>') % PHONE_DISPLAY
     body = ('<article class="wrap article">%s<h1>%s</h1><p class="post-meta">曾太平律师 · <time datetime="%s">%s</time> · '
-            '%s</p>%s<div class="prose">%s</div>%s</article>%s') % (
+            '%s</p>%s<div class="prose">%s</div>%s%s</article>') % (
         points_html, html.escape(article.get('title', '')), date, fmt_date(date) if date else '',
         html.escape(article.get('category', '')), (('<p class="lead">%s</p>' % html.escape(article.get('summary', ''))) if article.get('summary') else ''),
-        article.get('body', ''), byline, related)
+        article.get('body', ''), byline, article_footer_blocks(article))
     return body
 
 def clean_stale_article_pages(live_slugs):
@@ -1788,10 +1822,18 @@ def main():
         if not slug or not re.match(r'^[a-z0-9][a-z0-9-]*$', slug): continue
         date = a.get('date', '')
         rel = '/blog/%s/' % slug
+        # SEO 标题：优先用后台独立字段；否则用完整标题（绝不硬截断）。
+        # 标题已含「曾太平」时不再重复加品牌后缀，避免冗长。
+        full_title = a.get('title', '')
+        seo = (a.get('seo_title', '') or '').strip()
+        page_title = seo if seo else full_title
+        if '曾太平' not in page_title:
+            page_title = page_title + '｜成都税务律师 曾太平'
+        summary = a.get('summary', '') or full_title
         PAGES[rel] = dict(
-            title=(a.get('title', '')[:26] + '｜成都税务律师 曾太平'),
-            desc='成都税务律师曾太平：%s 上海中联（成都）律师事务所。电话 %s。' % (a.get('summary', a.get('title', ''))[:50], PHONE_DISPLAY),
-            h1=a.get('title', ''), frag=None, body=generated_article_body(a),
+            title=page_title,
+            desc='成都税务律师曾太平：%s 上海中联（成都）律师事务所。电话 %s。' % (summary, PHONE_DISPLAY),
+            h1=full_title, frag=None, body=generated_article_body(a),
             og='blog-1.webp', group='文章', date=date, modified=date)
     if content['videos']:
         def video_card(v):
@@ -1948,7 +1990,7 @@ Sitemap: %s/sitemap.xml
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>页面未找到｜成都税务律师 曾太平</title>
 <meta name="robots" content="noindex,follow">
-<link rel="stylesheet" href="/assets/style.css?v=36">
+<link rel="stylesheet" href="/assets/style.css?v=37">
 </head>
 <body>
 <main id="main">
