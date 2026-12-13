@@ -49,7 +49,12 @@ collections:
     slug: "{{fields.slug}}"
     summary: "{{title}}"
     fields:
-      - { label: "标题（建议不超过 26 字）", name: "title", widget: "string" }
+      - { label: "标题（完整标题，用于正文 H1 与文章列表）", name: "title", widget: "string" }
+      - label: "SEO 标题（可选，用于网页 <title> 与分享；留空则自动使用完整标题）"
+        name: "seo_title"
+        widget: "string"
+        required: false
+        hint: "建议 25–32 字，可含关键词与律师姓名，例如：补税后滞纳金可以申请减免或抗辩吗？｜曾太平律师。留空时系统自动用完整标题加后缀，绝不会截断。"
       - label: "主业务领域（决定文章挂载到哪个服务板块与专栏筛选标签）"
         name: "category"
         widget: "select"
