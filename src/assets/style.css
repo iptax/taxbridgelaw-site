@@ -416,3 +416,13 @@ body[data-path^="/en"] .info-list dt{white-space:normal}
   .chip{font-size:13px;padding:7px 12px;min-height:36px}
   .filter-status{margin-left:0}
 }
+
+/* ===== V37：文章末尾相关服务与延伸阅读导流 ===== */
+.article-cta{margin:52px 0 0;padding:30px 0 4px;border-top:1px solid var(--line)}
+.article-cta>h2{font-size:20px;font-weight:700;color:var(--ink);margin:0 0 18px}
+.article-cta .related-grid{margin-top:0}
+.link-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.link-list li{margin:0;padding-left:16px;position:relative;font-size:15px;line-height:1.6}
+.link-list li::before{content:"›";position:absolute;left:0;color:var(--copper);font-weight:700}
+.link-list a{color:var(--copper-dark);border-bottom:1px solid var(--copper);text-decoration:none}
+.link-list a:hover{border-bottom-color:var(--copper-dark)}
