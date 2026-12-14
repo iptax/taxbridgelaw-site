@@ -2,6 +2,30 @@
 (function () {
   'use strict';
 
+  /* 国际化：英文页面使用英文交互提示（报告 V38：修复英文页中文提示） */
+  var isEnglish = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  var MSG = isEnglish ? {
+    openMenu: 'Open menu', closeMenu: 'Close menu', copied: 'Copied',
+    consentRequired: 'Please read and accept the Privacy Policy first.',
+    submitting: 'Submitting, please wait…',
+    success: 'Your request has been received. We will contact you shortly.',
+    failed: 'Submission failed. Please call +86 139 0823 0232 or email taiping.zeng@sgla.com.',
+    mailtoOpened: 'Your email client has opened. Please send the message to complete your request.',
+    allArticles: 'Showing all %d articles',
+    filteredArticles: 'Showing %d filtered articles',
+    emptyArticles: 'No articles match the current filters. Please select another category.'
+  } : {
+    openMenu: '打开菜单', closeMenu: '关闭菜单', copied: '已复制',
+    consentRequired: '请先阅读并同意《隐私政策》。',
+    submitting: '正在提交，请稍候…',
+    success: '已收到您的预约信息。我们会尽快与您联系。',
+    failed: '提交未成功，请直接电话咨询 139 0823 0232，或通过律所邮箱 taiping.zeng@sgla.com 联系。',
+    mailtoOpened: '已打开邮件客户端，请发送邮件完成预约。',
+    allArticles: '共 %d 篇文章',
+    filteredArticles: '当前筛选显示 %d 篇文章',
+    emptyArticles: '当前筛选下没有文章，请选择其他领域或类型。'
+  };
+
   /* 手机菜单 */
   var toggle = document.querySelector('.menu-toggle');
   var panel = document.getElementById('mobileMenu');
@@ -11,21 +35,52 @@
     toggle.classList.remove('open');
     panel.setAttribute('aria-hidden', 'true');
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', '打开菜单');
+    toggle.setAttribute('aria-label', MSG.openMenu);
   }
   if (toggle && panel) {
+    toggle.setAttribute('aria-label', MSG.openMenu);
     toggle.addEventListener('click', function () {
       var open = !panel.classList.contains('open');
       panel.classList.toggle('open', open);
       toggle.classList.toggle('open', open);
       panel.setAttribute('aria-hidden', String(!open));
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+      toggle.setAttribute('aria-label', open ? MSG.closeMenu : MSG.openMenu);
     });
     panel.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
     window.addEventListener('resize', function () { if (window.innerWidth > 1000) closeMenu(); });
   }
+
+  /* 顶部「服务领域」下拉菜单（V38.1）：点击展开/收起，点击外部与 Esc 关闭。
+     CSS 已支持悬停与 :focus-within 展开；这里补齐触屏点击与键盘可用性。 */
+  var dropdowns = Array.prototype.slice.call(document.querySelectorAll('.nav-dropdown'));
+  function closeDropdowns(except) {
+    dropdowns.forEach(function (d) {
+      if (d === except) return;
+      d.classList.remove('open');
+      var b = d.querySelector('.nav-dropdown-btn');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  dropdowns.forEach(function (d) {
+    var btn = d.querySelector('.nav-dropdown-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = !d.classList.contains('open');
+      closeDropdowns(d);
+      d.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    d.addEventListener('click', function (e) { if (e.target.closest('a')) closeDropdowns(); });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.nav-dropdown')) closeDropdowns();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeDropdowns(); var fb = document.querySelector('.nav-dropdown.open .nav-dropdown-btn'); if (fb) fb.focus(); }
+  });
 
   /* 分享链接的 sharecode 透传：仅影响点击跳转，不影响 HTML 源码中的规范链接 */
   var sharecode = new URLSearchParams(location.search).get('sharecode');
@@ -48,8 +103,9 @@
     copyBtn.addEventListener('click', function () {
       var value = copyBtn.getAttribute('data-wechat') || '';
       function done() {
-        var old = copyBtn.textContent;
-        copyBtn.textContent = '已复制';
+        var old = copyBtn.getAttribute('data-label') || copyBtn.textContent;
+        copyBtn.setAttribute('data-label', old);
+        copyBtn.textContent = MSG.copied;
         setTimeout(function () { copyBtn.textContent = old; }, 1800);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -68,45 +124,63 @@
   /* 预约表单：网页模式走 FormSubmit，本地文件模式降级为邮件预填 */
   var form = document.getElementById('contactForm');
   if (form) {
+    var submitting = false;
     form.addEventListener('submit', function (e) {
       var status = document.getElementById('formStatus');
+      var submitBtn = form.querySelector('button[type="submit"]');
       var consent = form.querySelector('input[name="consent"]');
       if (consent && !consent.checked) {
         e.preventDefault();
-        if (status) status.textContent = '请先阅读并同意《隐私政策》。';
+        if (status) status.textContent = MSG.consentRequired;
         return;
       }
+      if (submitting) { e.preventDefault(); return; }
       if (location.protocol === 'file:') {
         e.preventDefault();
         var parts = [];
         Array.prototype.forEach.call(form.elements, function (el) {
-          if (!el.name || !el.value || el.type === 'hidden') return;
+          if (!el.name || !el.value || el.type === 'hidden' || el.type === 'checkbox') return;
           parts.push(encodeURIComponent(el.name) + '=' + encodeURIComponent(el.value));
         });
         window.location.href = 'mailto:taiping.zeng@sgla.com?subject=' +
-          encodeURIComponent('网站预约咨询 - 成都税务律师') + '&body=' + parts.join('%0A');
-        if (status) status.textContent = '已打开邮件客户端，请发送邮件完成预约。';
+          encodeURIComponent(isEnglish ? 'Website consultation request' : '网站预约咨询 - 成都税务律师') + '&body=' + parts.join('%0A');
+        if (status) status.textContent = MSG.mailtoOpened;
         return;
       }
-      if (status) status.textContent = '正在提交，请稍候…';
+      e.preventDefault();
+      submitting = true;
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute('aria-busy', 'true'); }
+      if (status) status.textContent = MSG.submitting;
       var data = new FormData(form);
       var controller = new AbortController();
       var timer = setTimeout(function () { controller.abort(); }, 15000);
       fetch(form.action, { method: 'POST', body: data,
         headers: { 'Accept': 'application/json' }, signal: controller.signal })
         .then(function (r) { if (!r.ok) throw new Error('submit failed'); return r.json(); })
-        .then(function () {
+        .then(function (res) {
           clearTimeout(timer);
+          // 校验第三方返回的业务成功状态，而非只看 HTTP 与 JSON 可解析
+          // FormSubmit AJAX 成功返回形如 {"success":"Email sent successfully"}；失败会返回 error 字段
+          var ok = false;
+          if (res && typeof res === 'object') {
+            var sv = res.success;
+            ok = (sv === true || (typeof sv === 'string' && sv.length > 0)) && !res.error;
+          } else if (typeof res === 'string') { ok = res.length > 0; }
+          if (!ok) throw new Error('business failure');
           form.reset();
-          var ok = document.getElementById('formSuccess');
-          if (ok) ok.hidden = false;
-          if (status) status.textContent = '已收到您的预约信息。我们会尽快与您联系。';
+          var okBox = document.getElementById('formSuccess');
+          if (okBox) okBox.hidden = false;
+          if (status) status.textContent = MSG.success;
         })
         .catch(function () {
           clearTimeout(timer);
-          if (status) status.textContent = '提交未成功，请直接电话咨询 139 0823 0232，或通过律所邮箱 taiping.zeng@sgla.com 联系。';
+          // 失败时保留客户已填写内容，便于改用电话/邮件渠道
+          if (status) status.textContent = MSG.failed;
+        })
+        .then(function () {
+          submitting = false;
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy'); }
         });
-      e.preventDefault();
     });
   }
 
@@ -118,6 +192,13 @@
     var chips = filters.querySelectorAll('.chip');
     var rows = feed.querySelectorAll('.post-row');
     var status = document.getElementById('filterStatus');
+
+    function syncPressed(group) {
+      if (!group) return;
+      Array.prototype.forEach.call(group.querySelectorAll('.chip'), function (c) {
+        c.setAttribute('aria-pressed', String(c.classList.contains('is-active')));
+      });
+    }
     function applyFilter() {
       var shown = 0;
       Array.prototype.forEach.call(rows, function (row) {
@@ -128,33 +209,42 @@
         if (visible) shown++;
       });
       if (status) {
-        status.textContent = (state.area === 'all' && state.type === 'all')
-          ? '共 ' + shown + ' 篇文章'
-          : '当前筛选显示 ' + shown + ' 篇文章';
+        if (shown === 0) status.textContent = MSG.emptyArticles;
+        else if (state.area === 'all' && state.type === 'all') status.textContent = MSG.allArticles.replace('%d', shown);
+        else status.textContent = MSG.filteredArticles.replace('%d', shown);
       }
     }
     Array.prototype.forEach.call(chips, function (chip) {
+      chip.setAttribute('aria-pressed', String(chip.classList.contains('is-active')));
       chip.addEventListener('click', function () {
         var group = chip.closest('.filter-chips');
         var kind = group ? group.getAttribute('data-filter-kind') : '';
         if (!kind) return;
+        // 只清除所属分组的选中状态，避免影响另一维的"全部"
         Array.prototype.forEach.call(group.querySelectorAll('.chip'), function (c) {
           c.classList.toggle('is-active', c === chip);
         });
+        syncPressed(group);
         state[kind] = chip.getAttribute('data-filter') || 'all';
         applyFilter();
       });
     });
-    // 从服务页推荐卡片带锚点进入时（如 /blog/#f-audit），自动激活对应领域筛选
-    var hash = (location.hash || '').replace('#', '');
-    if (hash.indexOf('f-') === 0) {
+    function applyHash() {
+      var hash = (location.hash || '').replace('#', '');
+      if (hash.indexOf('f-') !== 0) return;
       var target = document.getElementById(hash);
-      if (target && target.classList.contains('chip')) {
-        Array.prototype.forEach.call(chips, function (c) { c.classList.remove('is-active'); });
-        target.classList.add('is-active');
-        state.area = target.getAttribute('data-filter') || 'all';
-      }
+      if (!target || !target.classList.contains('chip')) return;
+      var group = target.closest('.filter-chips');
+      if (!group) return;
+      Array.prototype.forEach.call(group.querySelectorAll('.chip'), function (c) {
+        c.classList.toggle('is-active', c === target);
+      });
+      syncPressed(group);
+      state[group.getAttribute('data-filter-kind')] = target.getAttribute('data-filter') || 'all';
+      applyFilter();
     }
+    applyHash();
+    window.addEventListener('hashchange', applyHash);
     applyFilter();
   }
 })();

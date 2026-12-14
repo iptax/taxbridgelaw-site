@@ -426,3 +426,70 @@ body[data-path^="/en"] .info-list dt{white-space:normal}
 .link-list li::before{content:"›";position:absolute;left:0;color:var(--copper);font-weight:700}
 .link-list a{color:var(--copper-dark);border-bottom:1px solid var(--copper);text-decoration:none}
 .link-list a:hover{border-bottom-color:var(--copper-dark)}
+
+/* ===== V38：首屏品牌升级（真实肖像+编辑式签名） ===== */
+.hero h1 .hero-name{font-family:var(--serif);color:var(--copper-dark);letter-spacing:.02em}
+.hero-portrait-panel{display:flex;flex-direction:column;align-items:flex-start;gap:22px;padding:26px;background:var(--paper);border-top:4px solid var(--copper)}
+.portrait-frame{margin:0}
+.portrait-frame img{display:block;width:min(237px,72vw);height:auto;border:1px solid var(--line)}
+.portrait-frame figcaption{font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.02em;line-height:1.6}
+.portrait-motto{font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.3;color:var(--brown);margin:0;padding-top:18px;border-top:2px solid var(--copper)}
+@media(max-width:900px){.hero-portrait-panel{padding:22px;gap:18px}.portrait-frame img{width:min(200px,52vw)}.portrait-motto{font-size:26px}}
+
+/* ===== V38：服务卡片 3+2 布局（前三项核心业务） ===== */
+.service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.service-grid .service-card:nth-child(4),.service-grid .service-card:nth-child(5){grid-column:span 1}
+@media(max-width:1100px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.service-grid{grid-template-columns:1fr}}
+.service-card{display:flex;flex-direction:column}
+.service-card .card-inner{display:flex;flex-direction:column;flex:1}
+.service-card .more{margin-top:auto}
+
+/* ===== V38：字号与可读性（报告表17） ===== */
+.main-nav a{font-size:14px}
+body[data-path^="/en"] .main-nav a{font-size:13px}
+@media(max-width:1180px) and (min-width:1001px){.main-nav a{font-size:13px}}
+.prose,.faq-a,.checklist li{font-size:16.5px}
+.article .prose{font-size:17px}
+
+/* ===== V38：对比度（按钮文字 WCAG AA） ===== */
+.btn-copper,.header-cta{background:#895a2b;color:#fff}
+.btn-copper:hover{background:#70441f;color:#fff}
+.mobile-action-bar a:last-child{background:#70441f!important}
+
+/* ===== V38：防横向溢出（逐项 min-width:0，替代一刀切 hidden） ===== */
+.grid-2>*,.hero-inner>*,.service-grid>*,.form-grid>*,.deadline-grid>*,.situation-grid>*{min-width:0}
+
+/* ===== V38：移动端底部栏安全区 ===== */
+.mobile-action-bar{padding-bottom:env(safe-area-inset-bottom,0px)}
+body{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+@media(min-width:701px){body{padding-bottom:0}}
+
+/* ===== V38：后两项延伸业务用轻量文字卡 ===== */
+.service-card:not(:has(img)){background:var(--paper);border-top:3px solid var(--line)}
+.service-card:not(:has(img)) .card-inner{padding-top:22px}
+
+/* ===== V38：表单扩展区 ===== */
+.form-more{width:100%;margin:4px 0}
+.form-more>summary{cursor:pointer;font-size:13.5px;color:var(--copper-dark);padding:6px 0;list-style:none}
+.form-more>summary::-webkit-details-marker{display:none}
+.form-more>summary::before{content:"+ ";font-weight:700}
+.form-more[open]>summary::before{content:"− "}
+.form-more .form-grid{padding-top:10px}
+.form-submit[disabled]{opacity:.6;cursor:not-allowed}
+
+/* ===== V38.1：顶部「服务领域」下拉菜单（中英统一，悬停+点击+键盘） ===== */
+.nav-dropdown{position:relative;display:inline-flex;align-items:center}
+.nav-dropdown-btn{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:14px;line-height:1.4;padding:8px 2px;min-height:44px;border:0;border-bottom:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+body[data-path^="/en"] .nav-dropdown-btn{font-size:13px}
+@media(max-width:1180px) and (min-width:1001px){.nav-dropdown-btn{font-size:13px}}
+.nav-caret{display:inline-block;font-size:10px;line-height:1;transition:transform .15s ease}
+.nav-dropdown.open .nav-caret,.nav-dropdown:hover .nav-caret{transform:rotate(180deg)}
+.nav-dropdown-menu{position:absolute;top:100%;left:0;z-index:60;min-width:214px;display:none;flex-direction:column;background:#fff;border:1px solid var(--line);box-shadow:0 12px 30px rgba(38,32,25,.14);padding:6px 0;margin:0}
+.nav-dropdown.open .nav-dropdown-menu,.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:flex}
+.nav-dropdown-menu a{display:block;white-space:normal;font-size:14px;padding:10px 16px;min-height:0;border:0;color:var(--ink)}
+body[data-path^="/en"] .nav-dropdown-menu a{font-size:13.5px}
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus-visible{background:var(--paper);color:var(--copper-dark);border:0;outline:none}
+@media(min-width:1001px){
+  body[data-path^="/en"] .nav-dropdown-menu{left:auto;right:0}
+}
