@@ -30,7 +30,7 @@ PAGES = {
   '/': dict(
     title='成都税务律师曾太平｜税务稽查、税务争议与涉税刑事辩护',
     desc='成都税务律师曾太平，具有律师、税务师及专利代理师资格，专注税务稽查应对、税务行政复议与诉讼、涉税刑事辩护、企业税务合规及跨境税务法律服务，为企业及其实际控制人、股东与高级管理人员提供专业税务法律服务。',
-    h1='成都税务律师：专注税务争议解决与涉税刑事法律服务',
+    h1='成都税务律师 曾太平：专注税务稽查、税务争议与涉税刑事辩护',
     frag='home.html', og='hero-pen.webp', group='首页'),
   '/tax-audit/': dict(
     title='税务稽查应对｜成都税务律师 曾太平',
@@ -116,7 +116,7 @@ EN_PAGES = {
   '/en/': dict(
     title='Chengdu Tax Lawyer Zeng Taiping | Tax Audits, Tax Disputes & Tax-Related Criminal Defense',
     desc='Chengdu tax lawyer Zeng Taiping, qualified as lawyer, tax accountant and patent agent, focuses on tax audit response, administrative reconsideration and litigation, tax-related criminal defense, corporate tax compliance and cross-border tax services for businesses and their actual controllers, shareholders and senior executives.',
-    h1='Chengdu Tax Lawyer: Focused on Tax Dispute Resolution and Tax-Related Criminal Legal Services',
+    h1='Chengdu Tax Lawyer Zeng Taiping: Tax Audits, Tax Disputes and Criminal Defense in China',
     frag='en/home.html', og='hero-pen.webp', group='首页', lang='en'),
   '/en/tax-audit/': dict(
     title='Tax Audit Response | Chengdu Tax Lawyer Zeng Taiping',
@@ -163,21 +163,26 @@ EN_PAGES = {
     desc='Contact Chengdu tax lawyer Zeng Taiping: +86 139 0823 0232, office in Jinniu District, Chengdu. Serving businesses and their actual controllers, shareholders and senior executives in Chengdu and Sichuan on tax law matters.',
     h1='Contact and appointment: start with what matters most right now',
     frag='en/contact.html', og='hero-pen.webp', group='联系', lang='en'),
+  '/en/privacy/': dict(
+    title='Privacy Policy | Chengdu Tax Lawyer Zeng Taiping',
+    desc='How this website collects, uses and protects information submitted through the contact form, how anonymous analytics work, and how to contact the lawyer. SGLA Law Firm, Chengdu.',
+    h1='Privacy Policy: how your information is used and protected',
+    frag='en/privacy.html', og='hero-pen.webp', group='隐私', lang='en'),
 }
 
 # ---------------------------------------------------------------- FAQ 数据
 SERVICE_FAQS = {
  '/tax-audit/': [
   ('收到《税务检查通知书》后，企业第一件事做什么？', '先核对文书载明的检查对象、所属期间、检查事项与要求提供资料的期限，并指定一个对外沟通窗口。在此之前不要仓促形成统一口径。可带上通知书、申报资料与核心合同先做初步沟通，具体时间要求以文书载明为准。'),
-  ('税务稽查一般会查几年？', '按《税收征收管理法》第五十二条，因税务机关责任少缴税款的，三年内可要求补缴且不加收滞纳金；因纳税人计算错误等失误少缴的，一般追征期三年，特殊情况延长至五年；对偷税、抗税、骗税不受上述期限限制。适用时先确认少缴税款的形成原因。'),
+  ('税务稽查一般会查几年？', '先区分"检查涉及的所属年度"与"税款追征期限"：前者以检查通知载明的期间为准；后者按《税收征收管理法》第五十二条，因税务机关责任少缴的三年内可要求补缴且不加收滞纳金，因纳税人计算错误等失误少缴的一般追征三年、特殊情况延长至五年，偷税、抗税、骗税不受追征期限制。两者不能等同，适用时先核对文书范围与少缴原因。'),
   ('稽查期间企业可以自查补税吗？', '可以，但时点、范围与表述会影响后续定性与滞纳金计算。一般先核对所属期间与账面差异，再决定是否、如何提交自查说明；涉及可能被认定为偷税的情形，更应先固定交易事实后再行推进。'),
   ('股东或财务高管个人被调查，企业能一起处理吗？', '可以。个人所涉事项常与企业交易、内部审批或财务执行相关。我们会把企业资料与个人程序位置放在一起看，分别识别各自需要说明、保存和应对的问题，避免企业陈述与个人陈述相互矛盾。'),
   ('税务稽查应对大约需要准备哪些材料？', '通常需要通知书、检查所属期间的纳税申报表、账簿凭证、合同、发票、银行付款记录、内部审批文件及相关沟通记录。材料不齐也可以先说明所处阶段和期限，再按清单补充。'),
  ],
  '/tax-dispute/': [
   ('对税务处理决定不服，可以直接起诉吗？', '不可以。纳税争议须先依照决定缴纳税款及滞纳金或者提供相应担保，经税务机关确认后申请行政复议；对复议决定不服才能提起行政诉讼。这一前置程序依据《税收征收管理法》第八十八条。'),
-  ('对税务罚款不服怎么办？', '对税务行政处罚决定不服，可以依法申请行政复议，也可以直接向人民法院提起行政诉讼，与纳税争议不同，处罚争议不需要复议前置。期限以文书告知为准，相关依据见《税收征收管理法》第八十八条。'),
-  ('税务行政复议和行政诉讼的期限是多久？', '一般情况下，申请行政复议应自知道该行政行为之日起六十日内提出；不服复议决定的，自收到复议决定书之日起十五日内起诉；直接起诉的，通常自知道或应当知道作出行政行为之日起六个月内提出。起算时点结合文书送达情况确定。'),
+  ('对税务罚款不服怎么办？', '对税务行政处罚决定不服，通常可以依法申请行政复议，也可以直接向人民法院提起行政诉讼；但税务机关当场作出的处罚决定属于复议前置情形，须先申请复议。是否当场作出，应查看文书载明内容。相关依据见《税收征收管理法》第八十八条、《行政复议法》第二十三条。'),
+  ('税务行政复议和行政诉讼的期限是多久？', '一般情况下，申请行政复议应自知道或应当知道该行政行为之日起六十日内提出；不服复议决定的，自收到复议决定书之日起十五日内起诉；直接起诉的，通常自知道或应当知道作出行政行为之日起六个月内提出。起算时点因送达方式而异，应保存送达凭证。'),
   ('复议前置中“提供担保”如何操作？', '按《税收征收管理法》第八十八条及实施细则相关规定，纳税担保需经税务机关确认；担保形式、金额与确认程序以主管税务机关要求和文书载明内容为准。'),
   ('税务争议案件需要准备哪些证据？', '重点是能说明交易真实发生、计税依据如何形成以及程序是否合规的材料：合同、交付凭证、发票、付款记录、账簿、申报表、税务文书及送达凭证，以及此前与税务机关沟通的书面记录。'),
  ],
@@ -239,16 +244,16 @@ GLOBAL_FAQ = [
   '建议先确认文书性质究竟是《税务处理决定书》还是《税务行政处罚决定书》，再据此判断路径。若属纳税争议，应尽早规划缴税或担保安排——由于复议申请期限与缴清税款或担保确认的时点相关，资金或担保的筹措时间需要预留。'),
 
  ('争议', '对税务罚款不服，应当如何申请救济？',
-  '与补税争议不同，企业对罚款决定不服时，法律给了更直接的选择：既可以申请行政复议，也可以直接向法院起诉，不需要先缴罚款、也不需要复议前置。这一点常被混淆，值得单独说明。',
-  '《税收征收管理法》第八十八条第二款规定：当事人对税务机关的处罚决定、强制执行措施或者税收保全措施不服的，可以依法申请行政复议，也可以依法向人民法院起诉。选择其中一种路径后，另一种路径的适用会受到程序规则限制。',
+  '与补税争议不同，企业对罚款决定不服时通常有更直接的选择：既可以申请行政复议，也可以直接向法院起诉，不需要先缴罚款。但存在一处法定例外——税务机关当场作出的行政处罚决定属于复议前置，须先申请复议。这一点常被忽略，值得单独说明。',
+  '《税收征收管理法》第八十八条第二款规定：当事人对税务机关的处罚决定、强制执行措施或者税收保全措施不服的，可以依法申请行政复议，也可以依法向人民法院起诉。《行政复议法》第二十三条则将"对当场作出的行政处罚决定不服"列为复议前置情形；修订后的《税务行政复议规则》（国家税务总局令第 63 号）第三十八条第二项亦予明确。选择其中一种路径后，另一种路径的适用会受到程序规则限制。',
   '需要注意的是两条路径各有利弊：复议程序相对简便、周期较短，由上级税务机关审查，适合强调专业认定与程序瑕疵的案件；行政诉讼由法院审查，独立性更强，适合法律争议突出、需要司法判断的案件。选择时要考虑期限——直接起诉一般为六个月，申请复议一般为六十日，起算点以文书送达与告知情况确定，不可两误。罚款决定作出前若已告知听证权利，听证是处罚程序中的重要环节，与事后救济是两个阶段。',
   '建议收到处罚决定后先核对文书载明的救济方式与期限，再结合争议焦点选择路径。若同时涉及补税与罚款，两类决定的救济路径不同，需要分别规划、分别按期行动，避免用一种思路处理两份文书。'),
 
  ('争议', '税务行政复议和行政诉讼的期限如何计算？',
   '期限问题是税务争议中最容易造成不可逆后果的环节——错过期限，往往直接丧失救济机会。期限并非都从"收到文书之日"起算，不同程序、不同情形的起算点并不相同，这是最需要仔细核对的地方。',
   '依《行政复议法》（2023修订，2024年1月1日施行）第二十条，一般应自知道或应当知道行政行为之日起六十日内申请复议；该条还规定，行政机关作出行政行为时未告知复议权利、机关和期限的，申请期限自知道或应当知道上述事项之日起算，但自知道或应当知道行政行为内容之日起最长不超过一年。依《行政诉讼法》第四十六条，直接起诉一般应自知道或应当知道作出行政行为之日起六个月内提出；不服复议决定的，依《行政诉讼法》第四十五条，自收到复议决定书之日起十五日内起诉。',
-  '税务案件还有一处特别规则：依《税务行政复议规则》第三十三条，纳税争议的复议申请期限，自纳税人缴清税款和滞纳金或者提供担保并得到确认之日起计算，而不是从"知道行政行为之日"起算。这一点与一般行政复议的起算点不同，容易被忽略。此外，行政处罚追责期限（如《税收征收管理法》第八十六条的五年）是另一套制度，与救济期限无关，不应混用。',
-  '建议把每份文书的送达日期、缴税或担保确认日期分别记录下来，据此推算各程序的期限，并预留材料准备时间。文书告知的期限与法律规定不一致，或对起算点有疑问时，应尽早以书面方式向作出机关确认，不要以口头答复替代核对。'),
+  '税务案件还有一处特别规则：对征税行为（含税款、滞纳金）申请复议，须先按《税收征收管理法》第八十八条缴纳税款及滞纳金或提供经确认的担保，这一清税条件与一般行政复议的起算规则不同。现行《税务行政复议规则》（国家税务总局令第 21 号）第三十三条对起算另有规定；修订后的规则（国家税务总局令第 63 号）自 2027 年 1 月 1 日起施行，一般申请期限改由第三十四条规定，送达起算细化于第三十六条，征税行为的清税条件依第三十九条仍按《税收征收管理法》办理。不能仅因条文序号变化就认定清税条件取消。行政处罚追责期限（《税收征收管理法》第八十六条的五年）是另一套制度，与救济期限无关。',
+  '建议把每份文书的送达日期、缴税或担保确认日期分别记录下来，据此推算各程序的期限，并预留材料准备时间。文书告知的期限与法律规定不一致，或对起算点有疑问时，应尽早以书面方式向作出机关确认，不要以口头答复替代核对。涉及 2027 年前后跨期行为的，应按行为发生时有效的规则判断。'),
 
  ('争议', '税务争议已经发生，什么时候委托律师比较合适？',
   '不少企业在争议初期选择自行沟通，希望"先试试看"，到复议或诉讼阶段再请律师。对于事实清楚、金额有限的事项，这样安排通常可行；但如果争议涉及交易定性、证据结构或程序瑕疵，等到进入正式程序再介入，证据与口径往往已经定型，调整空间会明显变小。',
@@ -910,7 +915,8 @@ def en_breadcrumb(rel, meta=None):
     labels = {'tax-audit':'Tax Audit Response','tax-dispute':'Tax Dispute Resolution',
               'tax-crime-defense':'Tax-Related Criminal Defense','tax-compliance':'Corporate Tax Compliance',
               'cross-border-tax':'Cross-Border Tax Compliance','lawyer':'Attorney Zeng Taiping',
-              'referral':'Co-Counsel Cooperation','faq':'FAQ','contact':'Contact & Appointment'}
+              'referral':'Co-Counsel Cooperation','faq':'FAQ','contact':'Contact & Appointment',
+              'privacy':'Privacy Policy'}
     li = ['<li><a href="/en/">Home</a></li>']
     for i, p in enumerate(parts):
         href = '/en/' + '/'.join(parts[:i+1]) + '/'
@@ -920,9 +926,20 @@ def en_breadcrumb(rel, meta=None):
 HEADER = '''<a class="skip-link" href="#main">跳至正文</a>
 <header class="site-header" id="top">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="成都税务律师 首页"><span class="brand-cn">成都税务律师</span><span class="brand-en">CHENGDU · TAX LAW</span></a>
+    <a class="brand" href="/" aria-label="曾太平律师 首页"><span class="brand-cn">曾太平律师</span><span class="brand-en">成都 · 税务法律服务</span></a>
     <nav class="main-nav" aria-label="主导航">
-      <a href="/tax-audit/">税务稽查</a><a href="/tax-dispute/">税务争议</a><a href="/tax-crime-defense/">刑事辩护</a><a href="/tax-compliance/">合规筹划</a><a href="/cross-border-tax/">跨境税务</a><a href="/lawyer/">律师介绍</a><a href="/blog/">律师专栏</a><a href="/faq/">常见问题</a><a href="/contact/">联系预约</a>
+      <a href="/">首页</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-btn" type="button" aria-haspopup="true" aria-expanded="false">服务领域<span class="nav-caret" aria-hidden="true">▾</span></button>
+        <div class="nav-dropdown-menu">
+          <a href="/tax-audit/">税务稽查应对</a>
+          <a href="/tax-dispute/">税务争议处理</a>
+          <a href="/tax-crime-defense/">涉税刑事辩护</a>
+          <a href="/tax-compliance/">企业税务合规与筹划</a>
+          <a href="/cross-border-tax/">跨境税务合规</a>
+        </div>
+      </div>
+      <a href="/lawyer/">律师介绍</a><a href="/blog/">律师专栏</a><a href="/faq/">常见问题</a>
     </nav>
     <div class="header-actions"><a class="header-phone" href="tel:%s">电话 %s</a><a class="btn btn-copper header-cta" href="/contact/">预约咨询</a></div>
     <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
@@ -950,7 +967,17 @@ EN_HEADER = '''<a class="skip-link" href="#main">Skip to content</a>
   <div class="header-inner">
     <a class="brand" href="/en/" aria-label="Chengdu Tax Lawyer home"><span class="brand-cn">Chengdu Tax Lawyer</span><span class="brand-en">SGLA LAW FIRM</span></a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="/en/tax-audit/">Tax Audit</a><a href="/en/tax-dispute/">Tax Disputes</a><a href="/en/tax-crime-defense/">Criminal Defense</a><a href="/en/tax-compliance/">Compliance</a><a href="/en/cross-border-tax/">Cross-Border</a><a href="/en/lawyer/">The Lawyer</a><a href="/en/faq/">FAQ</a><a href="/en/contact/">Contact</a>
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-btn" type="button" aria-haspopup="true" aria-expanded="false">Practice areas<span class="nav-caret" aria-hidden="true">▾</span></button>
+        <div class="nav-dropdown-menu">
+          <a href="/en/tax-audit/">Tax Audit Response</a>
+          <a href="/en/tax-dispute/">Tax Dispute Resolution</a>
+          <a href="/en/tax-crime-defense/">Tax-Related Criminal Defense</a>
+          <a href="/en/tax-compliance/">Corporate Tax Compliance &amp; Planning</a>
+          <a href="/en/cross-border-tax/">Cross-Border Tax Compliance</a>
+        </div>
+      </div>
+      <a href="/en/lawyer/">The Lawyer</a><a href="/en/faq/">FAQ</a><a href="/en/contact/">Contact</a>
     </nav>
     <div class="header-actions"><a class="lang-link" href="%%ZH_HOME%%" lang="zh-CN">中文</a><a class="header-phone" href="tel:%s">Call %s</a><a class="btn btn-copper header-cta" href="/en/contact/">Book</a></div>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
@@ -964,7 +991,7 @@ EN_FOOTER = '''<footer class="site-footer">
   <div class="footer-top">
     <div class="footer-col footer-about"><p class="footer-kicker">SGLA LAW FIRM, Chengdu</p><p class="footer-name">Chengdu Tax Lawyer · Zeng Taiping</p><p class="review-note">This site is for general reference and does not constitute formal legal advice.</p></div>
     <div class="footer-col"><h2>Practice areas</h2><a href="/en/tax-audit/">Tax Audit Response</a><a href="/en/tax-dispute/">Tax Dispute Resolution</a><a href="/en/tax-crime-defense/">Tax-Related Criminal Defense</a><a href="/en/tax-compliance/">Corporate Tax Compliance &amp; Planning</a><a href="/en/cross-border-tax/">Cross-Border Tax Compliance</a></div>
-    <div class="footer-col"><h2>About</h2><a href="/en/lawyer/">Attorney Zeng Taiping</a><a href="/en/referral/">Co-Counsel Cooperation</a><a href="/en/faq/">FAQ</a><a href="/en/contact/">Contact &amp; Appointment</a><a href="/privacy/" lang="zh-CN">Privacy Policy (中文)</a></div>
+    <div class="footer-col"><h2>About</h2><a href="/en/lawyer/">Attorney Zeng Taiping</a><a href="/en/referral/">Co-Counsel Cooperation</a><a href="/en/faq/">FAQ</a><a href="/en/contact/">Contact &amp; Appointment</a><a href="/en/privacy/">Privacy Policy</a></div>
     <div class="footer-col"><h2>Articles</h2><p class="footer-note">Professional articles are published in Chinese.</p><a href="/blog/" lang="zh-CN">Read articles (中文)</a></div>
     <div class="footer-col"><h2>Contact</h2><p>License no.: %s</p><p>%s</p><a href="tel:%s">Call %s</a><a href="mailto:%s">%s</a></div>
   </div>
@@ -1046,12 +1073,13 @@ def service_related_block(area_name, is_en=False):
         cards.append('<a class="related-card" href="/blog/%s/"><h3>%s</h3><p>%s</p></a>' % (
             html.escape(a.get('slug', ''), quote=True), html.escape(a.get('title', '')),
             html.escape(a.get('summary', ''))))
-    # 不足 4 张时，用专栏该领域筛选锚点、常见问题、联系预约补齐（均为稳定页面，非死链）
+    # 不足 4 张时，用专栏该领域筛选锚点、常见问题补齐（均为稳定页面，非死链）。
+    # V38.1：不再补「预约咨询」卡片——服务页下方已有独立的「预约咨询 / 电话」行动区，
+    # 卡片与按钮并存会造成同屏重复，故去掉卡片，只保留一次明确入口。
     fallback = ([] if is_en else [
         ('/blog/#f-%s' % area_key, '律师专栏 · %s' % area_name,
          '按领域浏览该方向已发布的实务文章与分析。'),
         ('/faq/', '常见问题', '先看高频问题与简要结论，再决定是否深入阅读。'),
-        ('/contact/', '预约咨询', '说明当前阶段与期限，获取针对性的处理建议。'),
     ])
     for href, title, desc in fallback:
         if len(cards) >= 4:
@@ -1059,10 +1087,12 @@ def service_related_block(area_name, is_en=False):
         cards.append('<a class="related-card" href="%s"><h3>%s</h3><p>%s</p></a>' % (
             html.escape(href, quote=True), html.escape(title), html.escape(desc)))
     if is_en and not cards:
+        # V38.1：不再补「Book a consultation」卡片——下方独立行动区已有同名按钮，
+        # 卡片与按钮并存造成同屏重复；改用律师介绍与常见问题两张稳定入口补齐。
         cards.append('<a class="related-card" href="/en/faq/"><h3>Frequently asked questions</h3>'
                      '<p>Short answers on audits, disputes and criminal exposure.</p></a>')
-        cards.append('<a class="related-card" href="/en/contact/"><h3>Book a consultation</h3>'
-                     '<p>Discuss your current stage and deadlines with the lawyer.</p></a>')
+        cards.append('<a class="related-card" href="/en/lawyer/"><h3>The lawyer</h3>'
+                     '<p>Qualifications and representative matters of Zeng Taiping.</p></a>')
     return '\n    '.join(cards)
 
 def cms_rows_by_category(articles, category):
@@ -1107,7 +1137,7 @@ def alt_lang_url(rel, meta=None):
     if rel.lstrip('/').split('/')[0] in ('blog', 'admin', 'assets', 'api'):
         return ''  # 文章/后台等无英文对应页
     en_pages = {'/tax-audit/','/tax-dispute/','/tax-crime-defense/','/tax-compliance/',
-                '/cross-border-tax/','/lawyer/','/referral/','/faq/','/contact/'}
+                '/cross-border-tax/','/lawyer/','/referral/','/faq/','/contact/','/privacy/'}
     return '/en' + rel if rel in en_pages else ''
 
 def render(rel, meta):
@@ -1224,7 +1254,7 @@ def render(rel, meta):
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="%s">
-<link rel="stylesheet" href="/assets/style.css?v=37">
+<link rel="stylesheet" href="/assets/style.css?v=39">
 <style>
 /* 手机端关键样式内联：即使外部 CSS 缓存失效也生效 */
 html,body{max-width:100%%!important;overflow-x:hidden!important}
@@ -1990,7 +2020,7 @@ Sitemap: %s/sitemap.xml
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>页面未找到｜成都税务律师 曾太平</title>
 <meta name="robots" content="noindex,follow">
-<link rel="stylesheet" href="/assets/style.css?v=37">
+<link rel="stylesheet" href="/assets/style.css?v=39">
 </head>
 <body>
 <main id="main">
@@ -2067,7 +2097,7 @@ Sitemap: %s/sitemap.xml
     '- 常见问题：%s/faq/ — 税务稽查应对、税务争议处理、涉税刑事辩护、企业税务合规与筹划、跨境税务合规与合作方式六组问答' % BASE,
     '- 律师专栏：%s/blog/ — 按税务稽查、税务争议、涉税刑事、企业合规、跨境税务五个领域与四种文章类型整理' % BASE,
     '- 联系预约：%s/contact/ — 表单、电话、微信二维码与办公地址' % BASE,
-    '- 隐私政策：%s/privacy/ — 信息收集与使用说明' % BASE,
+    '- 隐私政策：%s/privacy/ — 信息收集与使用说明（英文版 %s/en/privacy/）' % (BASE, BASE),
 ])
     with open(os.path.join(DIST, 'llms.txt'), 'w', encoding='utf-8') as f: f.write(llms)
     # verification placeholders
