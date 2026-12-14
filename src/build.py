@@ -25,6 +25,58 @@ LICENSE = '15101200510622281'
 WECHAT_ID = 'solonipr'
 HOURS = '工作日 9:00–18:00'
 
+# ---------------------------------------------------------------- 代表案例（统一数据源）
+# 说明：以下内容全部基于律师页已公开的案例描述重组，不新增金额、当事人、裁判结果等未经核实的事实。
+# 「核心争议」「律师工作」「专业价值」只描述可公开的工作方法与关注点，具体案件事实以实际委托与脱敏核实为准。
+CASES = [
+    dict(
+        no='01', title='重大工程项目亿元级税务争议专项服务',
+        tags=['工程建设', '税务争议', '交易定性', '专项法律服务'],
+        service='/tax-dispute/', service_name='税务争议处理',
+        background='某重大工程项目在推进过程中发生税企争议，涉及税款逾亿元。项目周期长、参与主体多，交易背景与合同安排交织，争议并非单一申报口径问题。',
+        dispute='争议核心在于项目交易的定性与计税事实如何确认——工程款、分包与设备材料等不同性质的款项，对应不同的税务处理；合同安排与实际履行之间是否存在差异，直接影响纳税义务的认定。',
+        work='围绕项目交易背景、合同安排与纳税事实，逐项核对款项性质与对应凭据；梳理项目各阶段的合同与付款节点，形成可用于沟通的事实链条；在此基础上前置识别争议焦点，准备应对与沟通材料，并提供风险控制建议。',
+        value='此类案件的关键不在单一数字，而在于先把交易结构还原清楚，再判断哪些事项存在说明空间、哪些需要进一步核实。事实链条一旦建立，后续沟通与救济才有共同基础。',
+    ),
+    dict(
+        no='02', title='外贸企业出口退税合规整改专项服务',
+        tags=['出口退税', '合规整改', '单证管理'],
+        service='/tax-compliance/', service_name='企业税务合规与筹划',
+        background='某外贸公司在出口退税环节面临合规整改需求。出口业务链条较长，涉及货源、单证、申报等多个环节，任一环节的资料缺口都可能影响退税的合规基础。',
+        dispute='整改的核心问题是业务链条与单证、申报之间能否相互印证：出口业务是否真实发生、单证与货物流是否匹配、申报口径与业务流程是否一致。',
+        work='结合出口业务链条、单证管理与申报流程开展合规自查；协助完善业务资料与单证归集，梳理各环节的责任分工；针对发现的问题给出整改顺序，并优化退税管理流程使其可持续执行。',
+        value='合规整改的价值不只是应对一次检查，而是把"业务—单证—申报"三者的一致性固化为日常流程，降低后续再次出现同类问题的概率。',
+    ),
+    dict(
+        no='03', title='科技公司合同纠纷中的千万级税款争议诉讼代理',
+        tags=['合同纠纷', '税款承担', '诉讼代理'],
+        service='/tax-dispute/', service_name='税务争议处理',
+        background='某科技公司因合同纠纷引发千万级税款承担争议。争议不仅涉及合同双方的权利义务，还牵涉发票开具、付款安排与实际纳税义务的归属。',
+        dispute='焦点集中在合同约定与法定纳税义务的关系：合同中对税费承担的约定能否改变法定纳税义务人；发票与付款安排如何影响责任认定；由此产生的损失应由哪一方承担。',
+        work='代理诉讼并围绕上述焦点组织证据：核对合同条款与履行情况，比对发票开具与资金流向，厘清纳税义务的法定归属与合同约定的边界，据此提出责任划分意见。',
+        value='合同可以约定税费由谁承担，但不能改变法定的纳税义务人——这一区分是此类争议的分析起点。把约定责任与法定责任分开论证，才能避免在诉讼中把两个层次混为一谈。',
+    ),
+    dict(
+        no='04', title='科创企业技术成果转化「法律＋税务＋交易结构」综合服务',
+        tags=['技术成果转化', '知识产权', '税务处理', '交易结构'],
+        service='/tax-compliance/', service_name='企业税务合规与筹划',
+        background='某科创企业推进技术成果转化，涉及知识产权安排、税务处理与交易结构设计。技术转让、许可与作价入股等不同路径，对应的税务后果差异明显。',
+        dispute='难点在于三条线需要同时成立：知识产权权属与许可安排是否清晰、税务处理是否有对应依据、交易结构能否支撑商业目标。任一条线单独成立而整体不匹配，方案就难以落地。',
+        work='提供知识产权、税务及交易结构一体化服务：先确认权属与技术成果的法律状态，再比对不同转化路径的税务处理与适用条件，最后结合商业目标确定结构安排，并提示落地环节的合规要点。',
+        value='技术成果转化的专业价值来自跨领域协同——知识产权决定"能不能转"，税务决定"转的成本"，交易结构决定"怎么转才可持续"。三者需要一并设计，而非事后拼接。',
+    ),
+    dict(
+        no='05', title='消费品牌税务筹划专项服务',
+        tags=['消费品牌', '渠道模式', '税务筹划'],
+        service='/tax-compliance/', service_name='企业税务合规与筹划',
+        background='某消费品牌在渠道拓展、促销模式与供应链安排中需要税务筹划。业务形态变化较快，渠道与促销方式直接影响收入确认与票据安排。',
+        dispute='筹划的关键不在寻找政策优惠，而在于业务安排是否有真实交易支撑：渠道与促销模式对应的收入性质如何认定、票据与资金流能否与业务实质一致、方案落地后能否持续合规执行。',
+        work='结合品牌实际业务场景设计方案：梳理渠道与促销各环节的交易实质，比对不同安排的税务后果，明确适用条件与前提；同时关注方案落地后的执行与合规管理，提示需要留存的资料。',
+        value='税务筹划的边界由交易实质决定。方案能否站得住，取决于商业目的是否合理、票据与资金是否匹配、适用条件是否真实成立——这三点比税负数字本身更值得优先确认。',
+    ),
+]
+CASE_TITLES = [c['title'] for c in CASES]
+
 # ---------------------------------------------------------------- 页面元数据
 PAGES = {
   '/': dict(
@@ -67,6 +119,21 @@ PAGES = {
     desc='成都税务律师曾太平接受同行合作涉税案件，明确案件类型、分工方式、资料交接流程并尊重原代理关系。上海中联（成都）律师事务所，电话 139 0823 0232。',
     h1='同行合作：涉税稽查、争议与刑事案件的协同办案方式',
     frag='referral.html', og='hero-pen.webp', group='合作'),
+  '/cases/': dict(
+    title='代表性涉税案例｜税务稽查、税务争议与刑事风险－曾太平律师',
+    desc='曾太平律师代表性涉税案例：重大工程项目亿元级税务争议、出口退税合规整改、合同纠纷中的千万级税款争议诉讼、技术成果转化综合服务与消费品牌税务筹划，按案件背景、核心争议、律师工作与专业价值整理。',
+    h1='代表性涉税案例：从核心争议到律师工作',
+    frag='cases.html', og='hero-pen.webp', group='案例'),
+  '/guides/': dict(
+    title='税务法律专题｜程序期限、行政复议与涉税刑事－曾太平律师',
+    desc='税务法律专题索引：税务程序与关键期限、行政复议衔接与涉税刑事认定等专题，注明法律依据与最后审核日期，与服务页面相互对应。成都税务律师曾太平。',
+    h1='税务法律专题：从具体法律问题入手',
+    frag='guides.html', og='hero-pen.webp', group='专题'),
+  '/guides/tax-procedure-deadlines/': dict(
+    title='税务程序与关键期限｜稽查、复议、诉讼与听证－曾太平律师',
+    desc='税务稽查、税务行政处罚、行政复议与行政诉讼的关键期限梳理：一般复议申请期限、纳税争议的清税或担保条件、当场处罚的复议前置、起诉期限与新旧《税务行政复议规则》衔接，注明法律依据与最后审核日期。',
+    h1='税务程序与关键期限：先分清文书，再计算期限',
+    frag='guide-deadlines.html', og='hero-pen.webp', group='专题'),
   '/faq/': dict(
     title='税务法律服务常见问题｜税务稽查、税务争议与涉税刑事',
     desc='税务稽查、税务争议、涉税刑事及律师委托常见问题解答，了解律师介入时机、法律服务方式、委托流程及相关注意事项。成都税务律师曾太平。电话 139 0823 0232。',
@@ -792,18 +859,21 @@ def jsonld_page(rel, meta):
     graphs.append({
       '@type': 'Person', '@id': BASE + '/#person',
       'name': NAME, 'jobTitle': '律师、税务师、专利代理师',
+      'description': '上海中联（成都）律师事务所律师，中联全国财税法律专业委员会委员、中国注册税务师协会会员，持有律师、税务师与专利代理师资格，执业20年以上，专注税务稽查应对、税务争议与涉税刑事辩护。',
+      'image': BASE + '/assets/lawyer-portrait.webp',
       'worksFor': {'@id': BASE + '/#organization'},
       'hasCredential': [
         {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': '中华人民共和国律师执业证', 'identifier': LICENSE},
         {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': '税务师资格'},
         {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': '专利代理师资格'},
       ],
-      'knowsAbout': ['税务稽查应对','税务争议处理','涉税刑事辩护','骗取出口退税罪辩护','企业税务合规与筹划','跨境税务合规'],
+      'knowsAbout': ['税务稽查应对','税务争议处理','涉税刑事辩护','骗取出口退税罪辩护','企业税务合规与筹划','跨境税务合规','技术成果转化税务'],
       'memberOf': [
         {'@type': 'Organization', 'name': '中联全国财税法律专业委员会'},
         {'@type': 'Organization', 'name': '中国注册税务师协会'},
       ],
       'url': BASE + '/lawyer/',
+      'email': EMAIL,
       'sameAs': ['https://sgla.com/LawyerDetail/372933'],
     })
     graphs.append({
@@ -834,12 +904,33 @@ def jsonld_page(rel, meta):
       'inLanguage': 'zh-CN',
       'publisher': {'@id': BASE + '/#organization'},
     })
-    graphs.append({
-      '@type': 'WebPage', '@id': BASE + rel + '#webpage',
-      'url': BASE + rel, 'name': meta['h1'],
-      'isPartOf': {'@id': BASE + '/#website'},
-      'inLanguage': 'zh-CN',
-    })
+    # 律师介绍页用 ProfilePage 承载人物实体（GEO：把 Person 与其主页明确对应）
+    if rel == '/lawyer/':
+        graphs.append({
+          '@type': 'ProfilePage', '@id': BASE + rel + '#webpage',
+          'url': BASE + rel, 'name': meta['h1'],
+          'isPartOf': {'@id': BASE + '/#website'},
+          'inLanguage': 'zh-CN',
+          'mainEntity': {'@id': BASE + '/#person'},
+          'about': {'@id': BASE + '/#person'},
+        })
+    else:
+        graphs.append({
+          '@type': 'WebPage', '@id': BASE + rel + '#webpage',
+          'url': BASE + rel, 'name': meta['h1'],
+          'isPartOf': {'@id': BASE + '/#website'},
+          'inLanguage': 'zh-CN',
+        })
+    # 代表案例页：用 ItemList 标注五组案例，条目指向同一律师实体
+    if rel == '/cases/':
+        graphs.append({
+          '@type': 'ItemList', '@id': BASE + rel + '#cases',
+          'name': '代表性涉税案例',
+          'itemListElement': [
+            {'@type': 'ListItem', 'position': i, 'name': t}
+            for i, t in enumerate(CASE_TITLES, 1)
+          ],
+        })
     if rel in SERVICE_FAQS:
         graphs.append({
           '@type': 'FAQPage', '@id': BASE + rel + '#faq',
@@ -868,9 +959,10 @@ def jsonld_page(rel, meta):
         crumbs = [{'@type': 'ListItem', 'position': 1, 'name': '首页', 'item': BASE + '/'}]
         labels = {'tax-audit':'税务稽查应对','tax-dispute':'税务争议处理','tax-crime-defense':'涉税刑事辩护',
                   'tax-compliance':'企业税务合规与筹划','cross-border-tax':'跨境税务合规','lawyer':'曾太平律师',
-                  'referral':'同行合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约',
+                  'referral':'同行合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约','cases':'代表案例',
                   'privacy':'隐私政策','tax-audit-notice-first-step':'收到税务稽查通知书怎么办',
-                  'virtual-invoice-criminal-risk':'虚开发票刑事风险识别','reconsideration-or-litigation':'税务复议还是诉讼','videos':'律师视频'}
+                  'virtual-invoice-criminal-risk':'虚开发票刑事风险识别','reconsideration-or-litigation':'税务复议还是诉讼','videos':'律师视频',
+                  'guides':'专题','tax-procedure-deadlines':'税务程序与关键期限'}
         # 后台发布的文章没有固定中文标签，末级面包屑改用文章标题，避免把网址短名暴露在标题上方。
         if rel.startswith('/blog/') and parts:
             if parts[-1] not in labels and meta.get('h1'):
@@ -881,10 +973,36 @@ def jsonld_page(rel, meta):
         graphs.append({'@type':'BreadcrumbList','@id':BASE + rel + '#breadcrumb','itemListElement':crumbs})
     return {'@context':'https://schema.org','@graph':graphs}
 
-def faq_html(items, anchor_prefix='faq'):
+FAQ_LAYERS_ZH = ('简要回答', '法律依据与规则', '判断重点', '实务建议')
+FAQ_LAYERS_EN = ('Short answer', 'Legal basis and rules', 'How to assess', 'Practical steps')
+
+def faq_answer_html(a, is_en=False):
+    FAQ_LAYERS = FAQ_LAYERS_EN if is_en else FAQ_LAYERS_ZH
+    """把 FAQ 答案拆成四层：简要回答 / 法律依据与规则 / 判断重点 / 实务建议。
+
+    四段结构在数据源中已固定，这里只加分层标签，使读者与 AI 都能单独取用第一段
+    （第一段即可独立成立，避免只被摘取后半段时丢失适用条件）。
+    段数不足四条时按顺序标注，不强行补足。
+    """
+    paras = [p for p in str(a).split('</p><p>') if p.strip()]
+    if len(paras) < 2:
+        return '<p>%s</p>' % a
+    out = []
+    for idx, p in enumerate(paras[:4]):
+        label = FAQ_LAYERS[idx] if idx < len(FAQ_LAYERS) else ''
+        if label:
+            out.append('<p><strong class="faq-layer">%s：</strong>%s</p>' % (label, p))
+        else:
+            out.append('<p>%s</p>' % p)
+    # 超过四段的剩余内容原样保留
+    for p in paras[4:]:
+        out.append('<p>%s</p>' % p)
+    return ''.join(out)
+
+def faq_html(items, anchor_prefix='faq', is_en=False):
     out = ['<div class="faq-list">']
     for i, (q, a) in enumerate(items, 1):
-        out.append('<details class="faq-item" id="%s-%d"><summary><span class="faq-q">%s</span><span class="faq-icon" aria-hidden="true">＋</span></summary><div class="faq-a"><p>%s</p></div></details>' % (anchor_prefix, i, html.escape(q), a))
+        out.append('<details class="faq-item" id="%s-%d"><summary><span class="faq-q">%s</span><span class="faq-icon" aria-hidden="true">＋</span></summary><div class="faq-a">%s</div></details>' % (anchor_prefix, i, html.escape(q), faq_answer_html(a, is_en=is_en)))
     out.append('</div>')
     return '\n'.join(out)
 
@@ -893,9 +1011,10 @@ def breadcrumb(rel, meta=None):
     parts = [p for p in rel.strip('/').split('/') if p]
     labels = {'tax-audit':'税务稽查应对','tax-dispute':'税务争议处理','tax-crime-defense':'涉税刑事辩护',
               'tax-compliance':'企业税务合规与筹划','cross-border-tax':'跨境税务合规','lawyer':'曾太平律师',
-              'referral':'同行合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约',
+              'referral':'同行合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约','cases':'代表案例',
               'privacy':'隐私政策','tax-audit-notice-first-step':'收到税务稽查通知书怎么办',
-              'virtual-invoice-criminal-risk':'虚开发票刑事风险识别','reconsideration-or-litigation':'税务复议还是诉讼','videos':'律师视频'}
+              'virtual-invoice-criminal-risk':'虚开发票刑事风险识别','reconsideration-or-litigation':'税务复议还是诉讼','videos':'律师视频',
+                  'guides':'专题','tax-procedure-deadlines':'税务程序与关键期限'}
     # 文章页不再输出末级面包屑：既不露出网址短名，也不在标题上方重复一小段标题。
     # 只保留「首页 / 律师专栏」两级，分隔符不再多出一条斜线。
     if rel.startswith('/blog/') and len(parts) > 1:
@@ -953,7 +1072,7 @@ FOOTER = '''<footer class="site-footer">
   <div class="footer-top">
     <div class="footer-col footer-about"><p class="footer-kicker">上海中联（成都）律师事务所</p><p class="footer-name">成都税务律师 · 曾太平</p><p class="review-note">本站内容仅供一般性参考，不构成正式法律意见。</p></div>
     <div class="footer-col"><h2>服务领域</h2><a href="/tax-audit/">税务稽查应对</a><a href="/tax-dispute/">税务争议处理</a><a href="/tax-crime-defense/">涉税刑事辩护</a><a href="/tax-compliance/">企业税务合规与筹划</a><a href="/cross-border-tax/">跨境税务合规</a></div>
-    <div class="footer-col"><h2>了解律师</h2><a href="/lawyer/">曾太平律师介绍</a><a href="/referral/">同行合作</a><a href="/faq/">常见问题</a><a href="/contact/">联系与预约</a><a href="/privacy/">隐私政策</a></div>
+    <div class="footer-col"><h2>了解律师</h2><a href="/lawyer/">曾太平律师介绍</a><a href="/cases/">代表案例</a><a href="/guides/">税务法律专题</a><a href="/referral/">同行合作</a><a href="/faq/">常见问题</a><a href="/contact/">联系与预约</a><a href="/privacy/">隐私政策</a></div>
     <div class="footer-col"><h2>律师专栏</h2><a href="/blog/tax-audit-notice-first-step/">收到税务稽查通知书怎么办</a><a href="/blog/virtual-invoice-criminal-risk/">虚开发票刑事风险识别</a><a href="/blog/reconsideration-or-litigation/">税务复议还是诉讼</a><a href="/blog/">全部文章</a></div>
     <div class="footer-col"><h2>联系方式</h2><p>执业证号：%s</p><p>%s</p><a href="tel:%s">电话咨询 %s</a><a href="mailto:%s">%s</a><p>扫码添加律师微信</p><img src="/assets/wechat-qr.webp" alt="成都税务律师曾太平微信二维码" width="120" height="120" loading="lazy"></div>
   </div>
@@ -1048,6 +1167,27 @@ def all_blog_articles():
     rows.sort(key=lambda x: (x.get('date', '') or ''), reverse=True)
     return rows
 
+def latest_articles_html():
+    """首页文章模块：1 篇重点推荐文章 + 3 篇最新文章，构建时自动取，避免首页写死与专栏脱节。
+
+    重点推荐取「收到税务稽查通知书」这篇长期入口（存在时才用），其余按日期倒序补齐最新，
+    总数控制在 4 条以内，与首页版式匹配。
+    """
+    rows = all_blog_articles()
+    if not rows:
+        return '<p class="post-empty">文章正在整理中，稍后按领域陆续发布。如需就具体问题分析，请先查看常见问题或预约咨询。</p>'
+    featured_slug = 'tax-audit-notice-first-step'
+    featured = next((a for a in rows if a.get('slug') == featured_slug), None)
+    rest = [a for a in rows if not featured or a.get('slug') != featured_slug]
+    picked = ([featured] if featured else []) + rest[:3]
+    out = []
+    for i, a in enumerate(picked):
+        row = article_row_html(a)
+        if i == 0:
+            row = row.replace('class="post-row"', 'class="post-row is-featured"', 1)
+        out.append(row)
+    return '\n    '.join(out)
+
 def blog_feed_html():
     """律师专栏统一信息流：一个列表，含全部文章，带领域/类型筛选属性。"""
     rows = all_blog_articles()
@@ -1094,6 +1234,30 @@ def service_related_block(area_name, is_en=False):
         cards.append('<a class="related-card" href="/en/lawyer/"><h3>The lawyer</h3>'
                      '<p>Qualifications and representative matters of Zeng Taiping.</p></a>')
     return '\n    '.join(cards)
+
+def cases_block():
+    """代表案例：四段式卡片（案件背景 / 核心争议 / 律师工作 / 专业价值）+ 标签 + 对应服务页链接。"""
+    out = []
+    for c in CASES:
+        tags = ''.join('<span class="case-tag">%s</span>' % html.escape(t) for t in c['tags'])
+        out.append(
+            '<section class="case-card" id="case-%s">'
+            '<div class="case-head"><span class="case-no">%s</span>'
+            '<h2>%s</h2></div>'
+            '<p class="case-tags">%s</p>'
+            '<dl class="case-body">'
+            '<dt>案件背景</dt><dd>%s</dd>'
+            '<dt>核心争议</dt><dd>%s</dd>'
+            '<dt>律师工作</dt><dd>%s</dd>'
+            '<dt>专业价值</dt><dd>%s</dd>'
+            '</dl>'
+            '<p class="case-link">相关服务：<a href="%s">%s →</a></p>'
+            '</section>' % (
+                html.escape(c['no']), html.escape(c['no']), html.escape(c['title']),
+                tags, html.escape(c['background']), html.escape(c['dispute']),
+                html.escape(c['work']), html.escape(c['value']),
+                html.escape(c['service'], quote=True), html.escape(c['service_name'])))
+    return '\n'.join(out)
 
 def cms_rows_by_category(articles, category):
     """只返回 <a class="post-row"> 行，用于注入已有栏目的 post-list。"""
@@ -1150,12 +1314,12 @@ def render(rel, meta):
             body = f.read()
     if is_en:
         if rel in EN_SERVICE_FAQS:
-            body = body.replace('{{FAQ_BLOCK}}', faq_html(EN_SERVICE_FAQS[rel]))
+            body = body.replace('{{FAQ_BLOCK}}', faq_html(EN_SERVICE_FAQS[rel], is_en=True))
         if rel == '/en/faq/':
             for group, anchor in [('audit','AUDIT'), ('dispute','DISPUTE'), ('crime','CRIME'),
                                   ('compliance','COMPLIANCE'), ('crossborder','CROSSBORDER'), ('coop','COOP')]:
                 items = [(q,a) for g,q,a in EN_GLOBAL_FAQ if g == group]
-                body = body.replace('{{FAQ_LIST_%s}}' % anchor, faq_html(items, anchor.lower()))
+                body = body.replace('{{FAQ_LIST_%s}}' % anchor, faq_html(items, anchor.lower(), is_en=True))
     else:
         if rel in SERVICE_FAQS:
             body = body.replace('{{FAQ_BLOCK}}', faq_html(SERVICE_FAQS[rel]))
@@ -1164,6 +1328,12 @@ def render(rel, meta):
                                   ('企业合规','compliance'), ('跨境税务','crossborder'), ('合作方式','coop')]:
                 items = [(q,a) for g,q,a in GLOBAL_FAQ if g == group]
                 body = body.replace('{{FAQ_LIST_%s}}' % anchor.upper(), faq_html(items, anchor))
+    # 代表案例区块（/cases/）
+    if '{{CASES_BLOCK}}' in body:
+        body = body.replace('{{CASES_BLOCK}}', cases_block())
+    # 首页文章模块：1 篇重点 + 3 篇最新，构建时自动同步
+    if '{{LATEST_ARTICLES}}' in body:
+        body = body.replace('{{LATEST_ARTICLES}}', latest_articles_html())
     # ---- 五领域内容重构：专栏统一信息流 + 服务页推荐文章（后台按领域挂载）----
     if '{{BLOG_FEED}}' in body:
         body = body.replace('{{BLOG_FEED}}', blog_feed_html())
@@ -1254,7 +1424,7 @@ def render(rel, meta):
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="%s">
-<link rel="stylesheet" href="/assets/style.css?v=39">
+<link rel="stylesheet" href="/assets/style.css?v=40">
 <style>
 /* 手机端关键样式内联：即使外部 CSS 缓存失效也生效 */
 html,body{max-width:100%%!important;overflow-x:hidden!important}
@@ -1725,8 +1895,10 @@ def article_footer_blocks(article):
             break
         links.append('<li><a href="/blog/%s/">%s</a></li>' % (
             html.escape(a.get('slug', ''), quote=True), html.escape(a.get('title', ''))))
-    # 站内稳定的深度入口补足到 3 条
-    for href, txt in [('/faq/', '常见问题：六组涉税法律问答'), ('/lawyer/', '曾太平律师介绍与代表性项目')]:
+    # 站内稳定的深度入口补足到 3 条（含代表案例与程序期限专题，形成 文章→案例/专题 内链）
+    for href, txt in [('/cases/', '代表案例：同类事项的处理思路'),
+                      ('/guides/tax-procedure-deadlines/', '税务程序与关键期限专题'),
+                      ('/faq/', '常见问题：六组涉税法律问答')]:
         if len(links) >= 3:
             break
         links.append('<li><a href="%s">%s</a></li>' % (href, txt))
@@ -1739,7 +1911,17 @@ def generated_article_body(article):
     if pts:
         points_html = '<div class="keypoints"><h2>本文要点</h2><ol>%s</ol></div>' % ''.join('<li>%s</li>' % html.escape(str(p)) for p in pts)
     date = article.get('date', '')
-    byline = ('<p class="byline">作者：<a href="/lawyer/" style="color:var(--copper-dark)">曾太平律师</a>｜%s。</p>') % FIRM
+    modified = article.get('modified', '') or date
+    # V39：作者信息模块 + 最后法律审核日期（GEO：让 AI 能核验作者身份与内容时效）
+    review_date = fmt_date(modified) if modified else ''
+    byline = (
+        '<div class="article-meta-box">'
+        '<div class="article-author"><strong>作者：<a href="/lawyer/">曾太平律师</a></strong>'
+        '｜上海中联（成都）律师事务所<br>'
+        '律师 · 税务师 · 专利代理师，执业 20 年以上，专注税务稽查应对、税务争议与涉税刑事辩护。'
+        '<br>本文为一般性法律分析，不构成对具体案件的法律意见。</div>'
+        '<div class="article-review">内容审核：曾太平律师<br>%s</div>'
+        '</div>') % (('最后法律审核日期：%s' % review_date) if review_date else '最后法律审核日期以发布信息为准')
     body = ('<article class="wrap article">%s<h1>%s</h1><p class="post-meta">曾太平律师 · <time datetime="%s">%s</time> · '
             '%s</p>%s<div class="prose">%s</div>%s%s</article>') % (
         points_html, html.escape(article.get('title', '')), date, fmt_date(date) if date else '',
@@ -2020,7 +2202,7 @@ Sitemap: %s/sitemap.xml
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>页面未找到｜成都税务律师 曾太平</title>
 <meta name="robots" content="noindex,follow">
-<link rel="stylesheet" href="/assets/style.css?v=39">
+<link rel="stylesheet" href="/assets/style.css?v=40">
 </head>
 <body>
 <main id="main">
@@ -2072,7 +2254,7 @@ Sitemap: %s/sitemap.xml
 5. 跨境税务合规：梳理非居民企业税务、跨境支付税务备案与涉外交易申报义务，协助企业留存交易与定价资料。
 
 ## 律师资质
-曾太平，上海中联（成都）律师事务所律师，中联财税法律专业委员会委员、中国注册税务师协会会员，同时持有税务师与专利代理师资格，执业20年以上。执业证号：%s。
+曾太平，上海中联（成都）律师事务所律师，中联全国财税法律专业委员会委员、中国注册税务师协会会员，同时持有税务师与专利代理师资格，执业20年以上。执业证号：%s。
 
 ## 律师主页
 上海中联（成都）律师事务所官网律师页：https://sgla.com/LawyerDetail/372933
