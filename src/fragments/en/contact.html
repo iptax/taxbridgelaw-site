@@ -15,23 +15,25 @@
 
     <div class="form-card">
       <h3 style="margin-bottom:6px">Tell us briefly about your situation</h3>
-      <p style="font-size:14px;color:var(--brown)">Fields marked <span class="req">*</span> are required. Please do not send complete accounting ledgers or sensitive personal information.</p>
+      <p style="font-size:14px;color:var(--brown)">Fields marked <span class="req">*</span> are required. For a first enquiry, just tell us what document you received, when, and what concerns you most. Please do not send complete ledgers, bank statements or identity documents.</p>
       <form id="contactForm" action="https://formsubmit.co/ajax/2901135047@qq.com" method="POST">
         <input type="hidden" name="_subject" value="Website consultation request - Chengdu tax lawyer Zeng Taiping">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
         <div class="form-grid">
-          <div class="field"><label for="fname">Name</label><input type="text" id="fname" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="fphone">Mobile <span class="req">*</span></label><input type="tel" id="fphone" name="phone" inputmode="tel" autocomplete="tel" required></div>
-          <div class="field"><label for="fwechat">WeChat ID (optional)</label><input type="text" id="fwechat" name="wechat"></div>
-          <div class="field"><label for="femail">Email (optional)</label><input type="email" id="femail" name="email" autocomplete="email"></div>
-          <div class="field"><label for="frole">I am a</label><select id="frole" name="role"><option value="">Please select</option><option>Business owner</option><option>Shareholder</option><option>Finance leader</option><option>Fellow lawyer</option><option>Other</option></select></div>
-          <div class="field"><label for="fstage">Current stage</label><select id="fstage" name="stage"><option value="">Please select</option><option>Not yet audited; seeking compliance review</option><option>Tax inspection notice received</option><option>Assessment or penalty decision received</option><option>Criminal procedure already under way</option></select></div>
-          <div class="field full"><label for="fissue">Brief description</label><textarea id="fissue" name="issue" rows="5" placeholder="For example: when you received the document, what it concerns and the current deadline" required></textarea></div>
-          <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I have read and agree to the <a href="/privacy/" style="color:var(--copper-dark);text-decoration:underline">Privacy Policy</a></span></label>
-          <div class="field full"><button type="submit" class="btn btn-copper form-submit">Book a consultation</button></div>
+          <div class="field"><label for="fname">Your name (optional)</label><input type="text" id="fname" name="name" autocomplete="name" placeholder="How should we address you"></div>
+          <div class="field"><label for="fphone">Phone <span class="req">*</span></label><input type="tel" id="fphone" name="phone" inputmode="tel" autocomplete="tel" placeholder="So we can reach you" required></div>
+          <div class="field full"><label for="fstage">What is your issue?</label><select id="fstage" name="stage"><option value="">Please select (optional)</option><option>Tax inspection notice / tax audit</option><option>Disagree with an assessment or penalty</option><option>Potential tax-related criminal exposure</option><option>Corporate tax compliance and transactions</option><option>Cross-border tax matters</option><option>Other</option></select></div>
+          <div class="field full"><label for="fissue">Brief description <span class="req">*</span></label><textarea id="fissue" name="issue" rows="5" placeholder="For example: what document you received, when, what it concerns and the current deadline" required></textarea></div>
+          <div class="field full"><details class="form-more"><summary>More contact details (optional)</summary><div class="form-grid">
+            <div class="field"><label for="fwechat">WeChat ID</label><input type="text" id="fwechat" name="wechat"></div>
+            <div class="field"><label for="femail">Email</label><input type="email" id="femail" name="email" autocomplete="email"></div>
+            <div class="field"><label for="frole">I am a</label><select id="frole" name="role"><option value="">Please select</option><option>Business owner</option><option>Shareholder</option><option>Finance leader</option><option>Fellow lawyer</option><option>Other</option></select></div>
+          </div></details></div>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I have read and agree to the <a href="/en/privacy/" style="color:var(--copper-dark);text-decoration:underline">Privacy Policy</a> <span class="req">*</span></span></label>
+          <div class="field full"><button type="submit" class="btn btn-copper form-submit">Submit consultation request</button></div>
         </div>
-        <p class="form-foot">We normally reply within one business day.<br>Communications are protected by law; please do not send complete ledgers or sensitive personal information.</p>
+        <p class="form-foot">We normally reply within one business day.<br>Communications are protected by law; please do not send complete ledgers, bank statements or sensitive personal information.</p>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
       <div id="formSuccess" hidden style="margin-top:20px;padding:20px;background:#e6eee4;border:1px solid #7a9b73">
