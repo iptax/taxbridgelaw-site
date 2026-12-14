@@ -15,21 +15,23 @@
 
     <div class="form-card">
       <h3 style="margin-bottom:6px">简要说明您的情况</h3>
-      <p style="font-size:14px;color:var(--brown)">带 <span class="req">*</span> 为必填项。请勿在留言中提交完整账册或敏感个人信息。</p>
+      <p style="font-size:14px;color:var(--brown)">带 <span class="req">*</span> 为必填项。首次联系只需说明收到的文书、收到时间及最关心的问题，无需提交完整账册、银行流水或身份证件。</p>
       <form id="contactForm" action="https://formsubmit.co/ajax/2901135047@qq.com" method="POST">
         <input type="hidden" name="_subject" value="网站预约咨询 - 成都税务律师 曾太平">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
         <div class="form-grid">
-          <div class="field"><label for="fname">称呼</label><input type="text" id="fname" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="fphone">手机号 <span class="req">*</span></label><input type="tel" id="fphone" name="phone" inputmode="tel" autocomplete="tel" required></div>
-          <div class="field"><label for="fwechat">微信号（选填）</label><input type="text" id="fwechat" name="wechat"></div>
-          <div class="field"><label for="femail">电子邮箱（选填）</label><input type="email" id="femail" name="email" autocomplete="email"></div>
-          <div class="field"><label for="frole">身份</label><select id="frole" name="role"><option value="">请选择</option><option>企业负责人</option><option>股东</option><option>财务负责人</option><option>同行律师</option><option>其他</option></select></div>
-          <div class="field"><label for="fstage">目前阶段</label><select id="fstage" name="stage"><option value="">请选择</option><option>尚未被查想做合规</option><option>已收到稽查通知</option><option>已收到处理或处罚决定</option><option>已进入刑事程序</option></select></div>
-          <div class="field full"><label for="fissue">情况简述</label><textarea id="fissue" name="issue" rows="5" placeholder="例如：收到文书的时间、涉及事项及当前期限" required></textarea></div>
-          <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>我已阅读并同意<a href="/privacy/" style="color:var(--copper-dark);text-decoration:underline">《隐私政策》</a></span></label>
-          <div class="field full"><button type="submit" class="btn btn-copper form-submit">预约咨询</button></div>
+          <div class="field"><label for="fname">您的称呼（选填）</label><input type="text" id="fname" name="name" autocomplete="name" placeholder="如何称呼您"></div>
+          <div class="field"><label for="fphone">联系电话 <span class="req">*</span></label><input type="tel" id="fphone" name="phone" inputmode="tel" autocomplete="tel" placeholder="便于我们尽快联系您" required></div>
+          <div class="field full"><label for="fstage">目前遇到的问题</label><select id="fstage" name="stage"><option value="">请选择（选填）</option><option>收到税务检查通知 / 税务稽查</option><option>对补税或处罚决定不服</option><option>面临涉税刑事风险</option><option>企业税务合规与交易安排</option><option>跨境税务问题</option><option>其他问题</option></select></div>
+          <div class="field full"><label for="fissue">情况简述 <span class="req">*</span></label><textarea id="fissue" name="issue" rows="5" placeholder="例如：收到什么文书、何时收到、涉及事项及当前期限" required></textarea></div>
+          <div class="field full"><details class="form-more"><summary>展开更多联系方式（选填）</summary><div class="form-grid">
+            <div class="field"><label for="fwechat">微信号</label><input type="text" id="fwechat" name="wechat"></div>
+            <div class="field"><label for="femail">电子邮箱</label><input type="email" id="femail" name="email" autocomplete="email"></div>
+            <div class="field"><label for="frole">身份</label><select id="frole" name="role"><option value="">请选择</option><option>企业负责人</option><option>股东</option><option>财务负责人</option><option>同行律师</option><option>其他</option></select></div>
+          </div></details></div>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>我已阅读并同意<a href="/privacy/" style="color:var(--copper-dark);text-decoration:underline">《隐私政策》</a> <span class="req">*</span></span></label>
+          <div class="field full"><button type="submit" class="btn btn-copper form-submit">提交预约申请</button></div>
         </div>
         <p class="form-foot">通常在一个工作日内回复<br>沟通内容依法保密，请勿在留言中提交完整账册或敏感个人信息。</p>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
