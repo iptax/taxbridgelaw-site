@@ -493,3 +493,55 @@ body[data-path^="/en"] .nav-dropdown-menu a{font-size:13.5px}
 @media(min-width:1001px){
   body[data-path^="/en"] .nav-dropdown-menu{left:auto;right:0}
 }
+
+/* ===== V39：代表案例页（四段式） ===== */
+.case-card{padding:26px 0 30px;border-top:1px solid var(--line)}
+.case-card:first-of-type{border-top:2px solid var(--copper)}
+.case-head{display:flex;align-items:baseline;gap:14px}
+.case-no{font-family:var(--serif);font-size:15px;color:var(--copper);letter-spacing:.08em;flex:0 0 auto}
+.case-head h2{font-size:22px;margin:0;line-height:1.4}
+.case-tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}
+.case-tag{font-size:12px;line-height:1.2;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--brown);background:var(--paper)}
+.case-body{margin:0;display:grid;grid-template-columns:96px 1fr;gap:10px 18px}
+.case-body dt{font-size:13.5px;font-weight:700;color:var(--copper-dark);letter-spacing:.02em;padding-top:2px}
+.case-body dd{margin:0;font-size:16px;line-height:1.85}
+.case-link{margin:18px 0 0;font-size:14px;color:var(--muted)}
+.case-link a{color:var(--copper-dark);border-bottom:1px solid var(--copper);text-decoration:none}
+@media(max-width:640px){
+  .case-head{flex-direction:row;gap:10px}
+  .case-head h2{font-size:19px}
+  .case-body{grid-template-columns:1fr;gap:4px}
+  .case-body dt{margin-top:12px}
+}
+
+/* ===== V39：法律依据与参考资料 ===== */
+.law-list{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.law-list li{font-size:15.5px;line-height:1.8;padding-left:14px;border-left:2px solid var(--line)}
+.law-list li strong{color:var(--brown)}
+.law-list a{color:var(--copper-dark);border-bottom:1px solid var(--copper);text-decoration:none;font-size:14px}
+.law-list a:hover{border-bottom-color:var(--copper-dark)}
+
+/* ===== V39：文章作者与审核模块 ===== */
+.article-meta-box{margin:40px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start}
+.article-author{font-size:14.5px;line-height:1.75;color:var(--brown)}
+.article-author strong{color:var(--ink)}
+.article-author a{color:var(--copper-dark);border-bottom:1px solid var(--copper);text-decoration:none}
+.article-review{font-size:12.5px;line-height:1.7;color:var(--muted);text-align:right}
+@media(max-width:640px){.article-meta-box{grid-template-columns:1fr}.article-review{text-align:left}}
+
+/* ===== V39：首页文章模块（精选 + 最新） ===== */
+.post-row.is-featured{grid-template-columns:1fr;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.post-row.is-featured h3{font-size:20px}
+
+/* ===== V39：律师页案例索引列表 ===== */
+.link-list-block{margin-top:16px}
+.link-list-block .link-list li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.link-note{font-size:12.5px;color:var(--muted)}
+
+/* ===== V39：服务页案例/专题内链 ===== */
+.case-ref{margin:18px 0 0;font-size:14px;color:var(--muted)}
+.case-ref a{color:var(--copper-dark);border-bottom:1px solid var(--copper);text-decoration:none}
+
+/* ===== V39：FAQ 四层结构标签 ===== */
+.faq-layer{color:var(--copper-dark);font-weight:700;letter-spacing:.02em}
+.faq-a p+p{margin-top:9px}
