@@ -25,6 +25,15 @@ LICENSE = '15101200510622281'
 WECHAT_ID = 'solonipr'
 HOURS = '工作日 9:00–18:00'
 
+# 地域关键词：写入 meta keywords / JSON-LD keywords / llms.txt，供搜索引擎与 AI 读取。
+# 页面可见的 title / description / H1 / 正文保持"成都"口径不变，避免影响品牌一致性。
+KEYWORDS_ZH = ('四川税务律师,四川税务稽查律师,四川税务争议律师,四川涉税刑事辩护律师,'
+               '四川企业税务合规律师,四川跨境税务律师,四川税务行政复议律师,'
+               '成都税务律师,成都税务稽查律师,税务稽查应对,税务行政复议,涉税刑事辩护,企业税务合规')
+KEYWORDS_EN = ('Sichuan tax lawyer, Sichuan tax audit lawyer, Sichuan tax dispute lawyer, '
+               'Sichuan tax criminal defense lawyer, Sichuan corporate tax compliance lawyer, '
+               'Sichuan cross-border tax lawyer, Chengdu tax lawyer, tax audit response, tax dispute resolution')
+
 # ---------------------------------------------------------------- 代表案例（统一数据源）
 # 说明：以下内容全部基于律师页已公开的案例描述重组，不新增金额、当事人、裁判结果等未经核实的事实。
 # 「核心争议」「律师工作」「专业价值」只描述可公开的工作方法与关注点，具体案件事实以实际委托与脱敏核实为准。
@@ -804,6 +813,7 @@ def _jsonld_en(rel, meta):
           {'@type': 'AdministrativeArea', 'name': 'Sichuan'},
           {'@type': 'Country', 'name': 'China'},
         ],
+        'keywords': KEYWORDS_EN,
         'provider': {'@id': BASE + '/en/#organization'},
         'employee': {'@id': BASE + '/en/#person'},
       },
@@ -895,6 +905,7 @@ def jsonld_page(rel, meta):
         'dayOfWeek': ['Monday','Tuesday','Wednesday','Thursday','Friday'],
         'opens': '09:00', 'closes': '18:00'},
       'knowsAbout': ['税务稽查应对','税务争议处理','涉税刑事辩护','骗取出口退税罪辩护','企业税务合规与筹划','跨境税务合规'],
+      'keywords': KEYWORDS_ZH,
       'provider': {'@id': BASE + '/#organization'},
       'employee': {'@id': BASE + '/#person'},
     })
@@ -1420,7 +1431,8 @@ def render(rel, meta):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>%s</title>
 <meta name="description" content="%s">
-%s%s<link rel="canonical" href="%s">
+%s<meta name="keywords" content="%s">
+%s<link rel="canonical" href="%s">
 <meta property="og:type" content="%s">
 <meta property="og:site_name" content="%s">
 <meta property="og:title" content="%s">
@@ -1472,7 +1484,7 @@ body[data-path^="/en"] h1,body[data-path^="/en"] h2,body[data-path^="/en"] h3,bo
 %s</body>
 </html>
 ''' % (html_lang, html.escape(meta['title']), html.escape(meta['desc']),
-       ('<meta name="robots" content="noindex,nofollow">\n' if rel.startswith('/admin') else ''), hreflang, canonical,
+       ('<meta name="robots" content="noindex,nofollow">\n' if rel.startswith('/admin') else ''), KEYWORDS_EN if is_en else KEYWORDS_ZH, hreflang, canonical,
        'article' if meta.get('date') else 'website', site_name, html.escape(meta['title']),
        html.escape(meta['desc']), og_url, og_img, html.escape(meta['title']),
        html.escape(meta['desc']), og_img, ld, rel, header, crumb, body, footer, site_stats)
@@ -2253,6 +2265,9 @@ Sitemap: %s/sitemap.xml
 
 ## 服务对象
 企业及其实际控制人、股东与高级管理人员，以及需要处理涉税法律事务的同行律师。
+
+## 服务地域
+成都及四川全省。相关业务包括四川税务律师、四川税务稽查应对、四川税务争议处理、四川涉税刑事辩护、四川企业税务合规与筹划、四川跨境税务合规。具体案件结合管辖与程序阶段判断，地理距离一般不构成障碍。
 
 ## 五项服务
 1. 税务稽查应对：收到《税务检查通知书》后，核对检查范围与期限，梳理账册和交易材料，确定陈述申辩与沟通顺序。
