@@ -545,3 +545,75 @@ body[data-path^="/en"] .nav-dropdown-menu a{font-size:13.5px}
 /* ===== V39：FAQ 四层结构标签 ===== */
 .faq-layer{color:var(--copper-dark);font-weight:700;letter-spacing:.02em}
 .faq-a p+p{margin-top:9px}
+
+/* ===== V39.1：问题优先首屏 ===== */
+.hero-tagline-v391{font-family:var(--serif);font-size:clamp(16px,1.5vw,20px);color:var(--brown);margin:0 0 18px;line-height:1.6}
+.hero-tagline-v391 .sep{color:var(--copper);padding:0 8px}
+.hero-quiet{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.situation-wrap{padding-top:6px}
+.situation-lead{font-family:var(--serif);font-size:clamp(19px,2vw,25px);color:var(--ink);margin:0 0 18px;line-height:1.5}
+.situation-wrap .situation-grid{gap:16px;margin-top:0}
+.situation-wrap .situation{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--copper);padding:22px 20px 24px;min-height:0}
+.situation-wrap .situation strong{font-size:17px}
+.urgent-strip{margin:24px 0 0;padding:16px 20px;background:var(--paper);border-left:3px solid var(--copper);font-size:14px;line-height:1.8;color:var(--brown)}
+.urgent-strip strong{color:var(--ink)}
+.urgent-strip a{color:var(--copper-dark);border-bottom:1px solid var(--copper);font-weight:600}
+.credential-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.credential-list li{font-size:14.5px;color:var(--brown);padding-left:18px;position:relative;line-height:1.7}
+.credential-list li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--copper)}
+.proof-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.proof-list li{font-size:15.5px;line-height:1.7;padding-left:24px;position:relative;color:var(--ink)}
+.proof-list li::before{content:"";position:absolute;left:0;top:12px;width:8px;height:2px;background:var(--copper)}
+.proof-note{font-size:12.5px;color:var(--muted);margin:20px 0 0;line-height:1.7}
+.proof-note a{color:var(--copper-dark);border-bottom:1px solid var(--copper)}
+@media(max-width:640px){
+  .situation-wrap .situation{padding:18px 16px 20px}
+  .urgent-strip{padding:14px 16px;font-size:13.5px}
+}
+
+/* ===== V40：首页双层首屏 / 情境成果 / 三件事期限 / 咨询转化 ===== */
+/* 双层首屏：H1 承担身份识别，slogan 保留客户语言且视觉更突出 */
+.hero-copy h1{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);line-height:1.25;margin:0 0 10px;color:var(--ink)}
+.hero-slogan{font-family:var(--serif);font-size:clamp(30px,3.6vw,50px);line-height:1.22;margin:0 0 16px;color:var(--copper-dark);font-weight:600}
+.hero-identity{margin:0 0 24px;padding:14px 18px;border-left:3px solid var(--copper);background:rgba(122,79,32,.05)}
+.hero-identity p{margin:0;font-size:14px;line-height:1.8;color:var(--brown)}
+.hero-identity strong{font-weight:700;color:var(--ink)}
+.hero-identity .sep,.hero-tagline-v391 .sep{color:var(--copper);padding:0 4px}
+/* 情境卡：进入后能获得什么 */
+.situation .gain{display:block;font-size:13px;line-height:1.7;color:var(--brown);margin:0 0 12px}
+.soft-entry{margin:20px 0 0;font-size:14px;color:var(--brown);line-height:1.7}
+.soft-entry a{color:var(--copper-dark);border-bottom:1px solid var(--copper);font-weight:600}
+/* 代表案例：涉及问题 / 律师工作 分层 */
+.case-mini li{padding-left:0}
+.case-mini li::before{display:none}
+.case-mini li strong{display:block;font-size:16px;margin-bottom:6px;color:var(--ink)}
+.case-mini .case-line{display:block;font-size:13.5px;line-height:1.7;color:var(--brown);margin-bottom:5px}
+.case-mini li a{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--copper-dark);border-bottom:1px solid var(--copper)}
+/* 服务领域：三大核心 + 两大延伸 */
+.service-tier{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);margin:28px 0 14px;padding-left:12px;border-left:4px solid var(--copper)}
+.service-tier-sub{margin-top:34px}
+/* 期限：三件事 */
+.three-things{list-style:none;counter-reset:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.three-things li{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--copper);padding:20px}
+.three-things strong{display:block;font-size:16px;line-height:1.5;margin-bottom:8px;color:var(--ink)}
+.three-things span{font-size:14px;line-height:1.75;color:var(--brown)}
+.deadline-brief{margin:20px 0 0;padding:16px 20px;background:rgba(122,79,32,.05);border-left:3px solid var(--copper);font-size:14px;line-height:1.8;color:var(--brown)}
+.deadline-brief strong{color:var(--ink)}
+.law-update{margin:16px 0 0;font-size:14px;line-height:1.7;color:var(--brown)}
+.law-update strong{color:var(--ink)}
+.law-update a{color:var(--copper-dark);border-bottom:1px solid var(--copper);font-weight:600}
+/* 典型问题：问题型专题入口 */
+.domain-links li{padding-left:0}
+.domain-links li::before{display:none}
+.domain-links a{color:var(--brown);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.domain-links a:hover{color:var(--copper-dark);border-bottom-color:var(--copper)}
+/* 联系页：首次联系示例 / 渠道使用场景 */
+.contact-example p{font-size:14.5px;line-height:1.8;color:var(--brown);margin:0 0 8px}
+.contact-assurance{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.contact-assurance-item{background:var(--paper);border:1px solid var(--line);padding:14px 16px}
+.contact-assurance-item strong{display:block;font-size:14px;color:var(--copper-dark);margin-bottom:6px}
+.contact-assurance-item span{font-size:13px;line-height:1.65;color:var(--brown)}
+@media(max-width:760px){
+  .three-things,.contact-assurance{grid-template-columns:1fr}
+  .hero-slogan{font-size:clamp(28px,8vw,38px)}
+}

@@ -121,7 +121,9 @@
     document.body.removeChild(ta);
   }
 
-  /* 预约表单：网页模式走 FormSubmit，本地文件模式降级为邮件预填 */
+  /* 预约表单（V40）：网页模式提交到本站同源 /api/contact（写入 D1），
+     不再依赖境外第三方 FormSubmit（在中国大陆常出现连接超时）。
+     本地 file: 预览模式降级为邮件预填。 */
   var form = document.getElementById('contactForm');
   if (form) {
     var submitting = false;
@@ -151,22 +153,26 @@
       submitting = true;
       if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute('aria-busy', 'true'); }
       if (status) status.textContent = MSG.submitting;
-      var data = new FormData(form);
+      var payload = {};
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!el.name) return;
+        if (el.type === 'checkbox') { payload[el.name] = el.checked ? (el.value || 'yes') : ''; return; }
+        if (!el.value) return;
+        payload[el.name] = el.value;
+      });
       var controller = new AbortController();
       var timer = setTimeout(function () { controller.abort(); }, 15000);
-      fetch(form.action, { method: 'POST', body: data,
-        headers: { 'Accept': 'application/json' }, signal: controller.signal })
+      fetch(form.action || '/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      })
         .then(function (r) { if (!r.ok) throw new Error('submit failed'); return r.json(); })
         .then(function (res) {
           clearTimeout(timer);
-          // 校验第三方返回的业务成功状态，而非只看 HTTP 与 JSON 可解析
-          // FormSubmit AJAX 成功返回形如 {"success":"Email sent successfully"}；失败会返回 error 字段
-          var ok = false;
-          if (res && typeof res === 'object') {
-            var sv = res.success;
-            ok = (sv === true || (typeof sv === 'string' && sv.length > 0)) && !res.error;
-          } else if (typeof res === 'string') { ok = res.length > 0; }
-          if (!ok) throw new Error('business failure');
+          // 本站接口成功返回 {"ok": true}（dedup/skip 也视为成功，避免重复提交报错）
+          if (!res || res.ok !== true) throw new Error('business failure');
           form.reset();
           var okBox = document.getElementById('formSuccess');
           if (okBox) okBox.hidden = false;
