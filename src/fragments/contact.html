@@ -3,6 +3,18 @@
   <h2 style="margin-top:0">先说眼前最紧要的事</h2>
   <p class="lead">告诉我们您目前处于稽查、争议还是刑事程序，以及已经收到的文书和时间要求。提交后我们会尽快与您联系，沟通方式与时间在预约时确认。</p>
 
+  <div class="panel contact-example" style="margin-top:28px">
+    <h3 style="font-size:17px;margin-bottom:8px">不知道如何描述情况？可以这样说</h3>
+    <p>“我们是一家成都的贸易企业，最近收到税务检查通知，涉及以前年度的进项发票，目前最担心补税和相关人员的责任问题。”</p>
+    <p class="muted" style="margin-bottom:0">不必说清全部细节，只需说明：您是谁、收到什么文书、什么时间、最担心什么。</p>
+  </div>
+
+  <div class="contact-assurance" aria-label="咨询方式说明">
+    <div class="contact-assurance-item"><strong>电话适合</strong><span>需要立即确认下一步，或已进入传唤、期限关键阶段的事项。</span></div>
+    <div class="contact-assurance-item"><strong>微信适合</strong><span>发送文书照片、约定时间，先做非敏感的初步沟通。</span></div>
+    <div class="contact-assurance-item"><strong>表单适合</strong><span>希望先书面说明情况，便于我们预留时间了解背景。</span></div>
+  </div>
+
   <div class="grid-2" style="margin-top:42px">
     <div>
       <div class="contact-info">
@@ -11,15 +23,18 @@
         <div class="contact-block"><h3>律所邮箱</h3><p><a href="mailto:taiping.zeng@sgla.com" style="color:var(--copper-dark)">taiping.zeng@sgla.com</a></p></div>
         <div class="contact-block"><h3>办公地址</h3><p>四川省成都市金牛区蜀西路42号三泰魔方B1栋5-7层</p><p><a class="text-link" href="https://uri.amap.com/marker?poiid=B0FFKY4N3J&amp;name=%E4%B8%8A%E6%B5%B7%E4%B8%AD%E8%81%94%EF%BC%88%E6%88%90%E9%83%BD%EF%BC%89%E5%BE%8B%E5%B8%88%E4%BA%8B%E5%8A%A1%E6%89%80&amp;src=taxbridgelaw&amp;callnative=1" target="_blank" rel="noopener noreferrer">在高德地图中查看位置 →</a></p></div>
       </div>
+      <div class="panel" style="margin-top:22px">
+        <h3 style="font-size:17px;margin-bottom:8px">提交后，是谁与您沟通？</h3>
+        <p style="margin-bottom:0">由曾太平律师先了解您的情况，再判断是否需要补充材料或安排进一步沟通；具体工作方式在首次沟通时说明并由双方确认。首次了解情况与预约登记不收取费用；如需审阅材料、开展专项分析或正式法律咨询，我们会事先说明服务范围与收费安排。</p>
+      </div>
     </div>
 
     <div class="form-card">
       <h3 style="margin-bottom:6px">简要说明您的情况</h3>
       <p style="font-size:14px;color:var(--brown)">带 <span class="req">*</span> 为必填项。首次联系只需说明收到的文书、收到时间及最关心的问题，无需提交完整账册、银行流水或身份证件。</p>
-      <form id="contactForm" action="https://formsubmit.co/ajax/2901135047@qq.com" method="POST">
-        <input type="hidden" name="_subject" value="网站预约咨询 - 成都税务律师 曾太平">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_template" value="table">
+      <form id="contactForm" action="/api/contact" method="POST">
+        <input type="hidden" name="lang" value="zh">
+        <input type="hidden" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
         <div class="form-grid">
           <div class="field"><label for="fname">您的称呼（选填）</label><input type="text" id="fname" name="name" autocomplete="name" placeholder="如何称呼您"></div>
           <div class="field"><label for="fphone">联系电话 <span class="req">*</span></label><input type="tel" id="fphone" name="phone" inputmode="tel" autocomplete="tel" placeholder="便于我们尽快联系您" required></div>
