@@ -25,8 +25,8 @@ LICENSE = '15101200510622281'
 WECHAT_ID = 'solonipr'
 HOURS = '工作日 9:00–18:00'
 
-# 地域关键词：写入 meta keywords / JSON-LD keywords / llms.txt，供搜索引擎与 AI 读取。
-# 页面可见的 title / description / H1 / 正文保持"成都"口径不变，避免影响品牌一致性。
+# 地域关键词：写入 JSON-LD keywords / llms.txt，供搜索引擎与 AI 读取（meta keywords 标签已移除）。
+# 页面可见 title / H1 在"成都"前加"四川 · "强化地域信号；description / 正文保持原有口径。
 KEYWORDS_ZH = ('四川税务律师,四川税务稽查律师,四川税务争议律师,四川涉税刑事辩护律师,'
                '四川企业税务合规律师,四川跨境税务律师,四川税务行政复议律师,'
                '成都税务律师,成都税务稽查律师,税务稽查应对,税务行政复议,涉税刑事辩护,企业税务合规')
@@ -89,42 +89,42 @@ CASE_TITLES = [c['title'] for c in CASES]
 # ---------------------------------------------------------------- 页面元数据
 PAGES = {
   '/': dict(
-    title='成都税务律师曾太平｜税务稽查、税务争议与涉税刑事辩护',
+    title='四川 · 成都税务律师曾太平｜税务稽查、税务争议与涉税刑事辩护',
     desc='曾太平律师，上海中联（成都）律师事务所律师，律师执业20年以上，具有律师、税务师、专利代理师三重专业资格，为企业及相关人员提供税务稽查应对、税务行政复议与诉讼、涉税刑事辩护、企业及跨境税务合规法律服务。',
-    h1='成都税务律师 曾太平：专注税务稽查、税务争议与涉税刑事辩护',
+    h1='四川 · 成都税务律师 曾太平：专注税务稽查、税务争议与涉税刑事辩护',
     frag='home.html', og='hero-pen.webp', group='首页'),
   '/tax-audit/': dict(
-    title='税务稽查应对｜成都税务律师 曾太平',
+    title='税务稽查应对｜四川 · 成都税务律师 曾太平',
     desc='成都税务稽查律师曾太平，为企业及其实际控制人、股东与高级管理人员处理《税务检查通知书》应对、账册核对、陈述申辩与稽查沟通。执业20年以上。电话 139 0823 0232。',
-    h1='成都税务稽查律师：收到税务检查通知后，企业如何有序应对',
+    h1='四川 · 成都税务稽查律师：收到税务检查通知后，企业如何有序应对',
     frag='tax-audit.html', og='blog-1.webp', group='稽查'),
   '/tax-dispute/': dict(
-    title='税务争议处理｜成都税务律师 曾太平',
+    title='税务争议处理｜四川 · 成都税务律师 曾太平',
     desc='成都税务行政复议律师曾太平，处理税务处理决定、处罚决定的复议与行政诉讼，围绕事实认定、计税依据和程序组织证据。服务成都及四川企业，电话 139 0823 0232。',
-    h1='成都税务争议律师：对税务处理或处罚决定不服，如何依法救济',
+    h1='四川 · 成都税务争议律师：对税务处理或处罚决定不服，如何依法救济',
     frag='tax-dispute.html', og='blog-3.webp', group='争议'),
   '/tax-crime-defense/': dict(
-    title='涉税刑事辩护｜成都税务律师 曾太平',
+    title='涉税刑事辩护｜四川 · 成都税务律师 曾太平',
     desc='成都涉税刑事辩护律师曾太平，处理虚开增值税专用发票、逃税罪、骗取出口退税罪等案件，财务负责人被经侦传唤时同步维护企业与个人权益。电话 139 0823 0232。',
-    h1='成都涉税刑事辩护律师：企业与个人责任交织时，如何依法维护合法权益',
+    h1='四川 · 成都涉税刑事辩护律师：企业与个人责任交织时，如何依法维护合法权益',
     frag='tax-crime-defense.html', og='blog-2.webp', group='刑事'),
   '/tax-compliance/': dict(
-    title='企业税务合规与筹划｜成都税务律师 曾太平',
+    title='企业税务合规与筹划｜四川 · 成都税务律师 曾太平',
     desc='成都企业税务合规律师曾太平，为成都及四川企业提供交易与票据流程梳理、股权转让税务、税务筹划法律风险评估。律师、税务师、专利代理师三重专业资格，电话 139 0823 0232。',
-    h1='成都企业税务合规律师：在稽查之前识别交易与票据中的涉税风险',
+    h1='四川 · 成都企业税务合规律师：在稽查之前识别交易与票据中的涉税风险',
     frag='tax-compliance.html', og='card-04.webp', group='合规'),
   '/cross-border-tax/': dict(
-    title='跨境税务合规｜成都税务律师 曾太平',
+    title='跨境税务合规｜四川 · 成都税务律师 曾太平',
     desc='成都跨境税务律师曾太平，协助企业梳理非居民企业税务、跨境支付税务备案与涉外交易申报义务，服务成都及四川企业。律师、税务师、专利代理师三重专业资格，电话 139 0823 0232。',
-    h1='成都跨境税务律师：梳理涉外交易与跨境资金往来的申报义务',
+    h1='四川 · 成都跨境税务律师：梳理涉外交易与跨境资金往来的申报义务',
     frag='cross-border-tax.html', og='card-05.webp', group='合规'),
   '/lawyer/': dict(
-    title='曾太平律师介绍｜成都税务律师 曾太平',
+    title='曾太平律师介绍｜四川 · 成都税务律师 曾太平',
     desc='曾太平，上海中联（成都）律师事务所律师，具有律师、税务师及专利代理师专业资格，律师执业20年以上，主要从事税务稽查应对、税务行政复议与诉讼、涉税刑事辩护及企业税务合规业务。咨询电话 139 0823 0232。',
     h1='曾太平律师：律师、税务师、专利代理师三重专业背景',
     frag='lawyer.html', og='hero-pen.webp', group='律师'),
   '/referral/': dict(
-    title='同行合作｜成都税务律师 曾太平',
+    title='同行合作｜四川 · 成都税务律师 曾太平',
     desc='成都税务律师曾太平接受同行合作涉税案件，明确案件类型、分工方式、资料交接流程并尊重原代理关系。上海中联（成都）律师事务所，电话 139 0823 0232。',
     h1='同行合作：涉税稽查、争议与刑事案件的协同办案方式',
     frag='referral.html', og='hero-pen.webp', group='合作'),
@@ -149,38 +149,38 @@ PAGES = {
     h1='税务法律服务常见问题',
     frag='faq.html', og='hero-pen.webp', group='问答'),
   '/blog/': dict(
-    title='律师专业文章｜税务稽查、争议、刑事与合规｜成都税务律师 曾太平',
+    title='律师专业文章｜税务稽查、争议、刑事与合规｜四川 · 成都税务律师 曾太平',
     desc='曾太平律师专业文章，按税务稽查应对、税务争议处理、涉税刑事辩护、企业税务合规与筹划、跨境税务合规五个领域整理，分享税务法律实务分析与典型问题研究。电话 139 0823 0232。',
     h1='律师专业文章',
     frag='blog.html', og='blog-1.webp', group='专栏'),
   '/blog/tax-audit-notice-first-step/': dict(
-    title='收到税务稽查通知书后，企业应当如何准备与应对？｜成都税务律师',
+    title='收到税务稽查通知书后，企业应当如何准备与应对？｜四川 · 成都税务律师',
     desc='收到通知书后企业有一个关键准备窗口期。本文梳理资料核查、内部沟通与对外口径统一的优先顺序，以及检查范围与期限的核对方法。成都税务律师曾太平。',
     h1='收到税务稽查通知书后，企业应当如何准备与应对？',
     frag='post-audit-notice.html', og='blog-1.webp', group='文章',
     area='税务稽查应对', article_type='实务解析',
     date='2026-11-19', modified='2026-11-19'),
   '/blog/virtual-invoice-criminal-risk/': dict(
-    title='虚开增值税专用发票罪的认定边界｜成都税务律师 曾太平',
+    title='虚开增值税专用发票罪的认定边界｜四川 · 成都税务律师 曾太平',
     desc='并非所有票据流向不一致的情形都构成虚开。本文结合法释〔2024〕4号，梳理主观故意与客观行为的认定标准，以及企业票据流程的风险识别。',
     h1='什么情况下构成虚开增值税专用发票罪？企业关注哪些风险？',
     frag='post-virtual-invoice.html', og='blog-2.webp', group='文章',
     area='涉税刑事辩护', article_type='实务解析',
     date='2026-11-10', modified='2026-11-10'),
   '/blog/reconsideration-or-litigation/': dict(
-    title='税务争议发生后，复议与诉讼如何选择？｜成都税务律师',
+    title='税务争议发生后，复议与诉讼如何选择？｜四川 · 成都税务律师',
     desc='税务处理决定与税务行政处罚在救济路径上存在重要区别——前者须经复议前置，后者可直接诉讼。本文分析两类决定的识别方法与期限计算。',
     h1='税务争议发生后，行政复议与行政诉讼应当如何选择？',
     frag='post-remedy.html', og='blog-3.webp', group='文章',
     area='税务争议处理', article_type='实务解析',
     date='2026-10-27', modified='2026-10-27'),
   '/contact/': dict(
-    title='联系与预约咨询｜成都税务律师 曾太平',
+    title='联系与预约咨询｜四川 · 成都税务律师 曾太平',
     desc='联系成都税务律师曾太平：电话 139 0823 0232，办公地址成都市金牛区蜀西路42号。服务成都及四川企业及其实际控制人、股东与高级管理人员处理涉税法律事务。',
     h1='联系与预约：先说眼前最紧要的事',
     frag='contact.html', og='hero-pen.webp', group='联系'),
   '/privacy/': dict(
-    title='隐私政策｜成都税务律师 曾太平',
+    title='隐私政策｜四川 · 成都税务律师 曾太平',
     desc='成都税务律师网站隐私政策，说明联系表单收集的信息、使用目的、保存方式、微信与电话沟通的保密原则及联系方式。律所邮箱 taiping.zeng@sgla.com。',
     h1='隐私政策：您提交的信息如何被使用与保护',
     frag='privacy.html', og='hero-pen.webp', group='隐私'),
@@ -1431,8 +1431,7 @@ def render(rel, meta):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>%s</title>
 <meta name="description" content="%s">
-%s<meta name="keywords" content="%s">
-%s<link rel="canonical" href="%s">
+%s%s<link rel="canonical" href="%s">
 <meta property="og:type" content="%s">
 <meta property="og:site_name" content="%s">
 <meta property="og:title" content="%s">
@@ -1484,7 +1483,7 @@ body[data-path^="/en"] h1,body[data-path^="/en"] h2,body[data-path^="/en"] h3,bo
 %s</body>
 </html>
 ''' % (html_lang, html.escape(meta['title']), html.escape(meta['desc']),
-       ('<meta name="robots" content="noindex,nofollow">\n' if rel.startswith('/admin') else ''), KEYWORDS_EN if is_en else KEYWORDS_ZH, hreflang, canonical,
+       ('<meta name="robots" content="noindex,nofollow">\n' if rel.startswith('/admin') else ''), hreflang, canonical,
        'article' if meta.get('date') else 'website', site_name, html.escape(meta['title']),
        html.escape(meta['desc']), og_url, og_img, html.escape(meta['title']),
        html.escape(meta['desc']), og_img, ld, rel, header, crumb, body, footer, site_stats)
