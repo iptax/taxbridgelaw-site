@@ -43,3 +43,23 @@ CREATE TABLE IF NOT EXISTS engagement (
 );
 CREATE INDEX IF NOT EXISTS idx_eng_day ON engagement(day);
 CREATE INDEX IF NOT EXISTS idx_eng_visitor ON engagement(visitor, ts);
+
+-- ③ 预约咨询表（V40：表单改为同源 /api/contact 提交后写入本表）
+-- 只保存表单中客户主动填写的字段与提交时间、浏览器标识，不做画像、不写第三方。
+CREATE TABLE IF NOT EXISTS contacts (
+  id      INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts      INTEGER NOT NULL,
+  day     TEXT    NOT NULL,
+  name    TEXT,
+  phone   TEXT    NOT NULL,
+  stage   TEXT,
+  issue   TEXT    NOT NULL,
+  wechat  TEXT,
+  email   TEXT,
+  role    TEXT,
+  consent TEXT,
+  lang    TEXT,
+  ua      TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_contacts_ts ON contacts(ts);
+CREATE INDEX IF NOT EXISTS idx_contacts_phone ON contacts(phone, ts);
