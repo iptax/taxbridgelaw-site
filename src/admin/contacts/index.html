@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>预约咨询记录｜成都税务律师</title>
+<link rel="stylesheet" href="/admin/stats/style.css?v=40">
+<style>
+.inq-list{display:grid;gap:14px;margin-top:18px}
+.inq-item{background:#fff;border:1px solid var(--line,#e3ded4);border-radius:10px;padding:18px 20px}
+.inq-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin-bottom:10px}
+.inq-head strong{font-size:16px;color:#2f2a24}
+.inq-head .meta{font-size:12.5px;color:#8a8378}
+.inq-body{font-size:14px;line-height:1.75;color:#4a443c;white-space:pre-wrap;word-break:break-word}
+.inq-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.inq-tags span{font-size:12px;background:#f5f1ea;color:#6b6358;border-radius:6px;padding:3px 9px}
+.inq-actions{margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
+.inq-actions a{font-size:13px;color:#9a5b32;text-decoration:none}
+.copy-tel{cursor:pointer;border:0;background:none;color:#9a5b32;font-size:13px;padding:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div><a class="back" href="/admin/">← 返回内容管理</a><h1>预约咨询记录</h1></div>
+    <div class="top-actions">
+      <select id="limit" aria-label="显示条数"><option value="50">最近 50 条</option><option value="100" selected>最近 100 条</option><option value="300">最近 300 条</option></select>
+      <button type="button" id="refresh" class="btn">刷新</button>
+    </div>
+  </header>
+
+  <div id="login" class="panel login-panel">
+    <h2>输入管理口令</h2>
+    <p class="muted">口令为 Cloudflare 环境变量 STATS_TOKEN 的值，与访问统计共用，仅保存在本次浏览器会话中。</p>
+    <div class="login-row"><input type="password" id="token" placeholder="管理口令" autocomplete="off"><button type="button" id="loginBtn" class="btn primary">查看记录</button></div>
+    <p id="loginErr" class="err" role="alert"></p>
+  </div>
+
+  <main id="dashboard" hidden>
+    <p class="muted" id="summary">—</p>
+    <div id="list" class="inq-list"></div>
+    <p id="empty" class="muted" hidden>暂无记录。请先确认已在 D1 控制台执行交付包中的 schema.sql（建立 contacts 表）。</p>
+  </main>
+</div>
+<script src="/admin/contacts/app.js?v=40"></script>
+</body>
+</html>
