@@ -81,7 +81,7 @@ CASE_TITLES = [c['title'] for c in CASES]
 PAGES = {
   '/': dict(
     title='成都税务律师曾太平｜税务稽查、税务争议与涉税刑事辩护',
-    desc='成都税务律师曾太平，具有律师、税务师及专利代理师资格，专注税务稽查应对、税务行政复议与诉讼、涉税刑事辩护、企业税务合规及跨境税务法律服务，为企业及其实际控制人、股东与高级管理人员提供专业税务法律服务。',
+    desc='曾太平律师，上海中联（成都）律师事务所律师，律师执业20年以上，具有律师、税务师、专利代理师三重专业资格，为企业及相关人员提供税务稽查应对、税务行政复议与诉讼、涉税刑事辩护、企业及跨境税务合规法律服务。',
     h1='成都税务律师 曾太平：专注税务稽查、税务争议与涉税刑事辩护',
     frag='home.html', og='hero-pen.webp', group='首页'),
   '/tax-audit/': dict(
@@ -859,7 +859,7 @@ def jsonld_page(rel, meta):
     graphs.append({
       '@type': 'Person', '@id': BASE + '/#person',
       'name': NAME, 'jobTitle': '律师、税务师、专利代理师',
-      'description': '上海中联（成都）律师事务所律师，中联全国财税法律专业委员会委员、中国注册税务师协会会员，持有律师、税务师与专利代理师资格，执业20年以上，专注税务稽查应对、税务争议与涉税刑事辩护。',
+      'description': '上海中联（成都）律师事务所律师，中联全国财税法律专业委员会委员、中国注册税务师协会会员，具有税务师事务所从业经历，持有律师、税务师与专利代理师资格，律师执业20年以上，主要从事税务稽查应对、税务行政复议与诉讼、涉税刑事辩护及企业税务合规法律服务。',
       'image': BASE + '/assets/lawyer-portrait.webp',
       'worksFor': {'@id': BASE + '/#organization'},
       'hasCredential': [
@@ -1045,7 +1045,7 @@ def en_breadcrumb(rel, meta=None):
 HEADER = '''<a class="skip-link" href="#main">跳至正文</a>
 <header class="site-header" id="top">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="曾太平律师 首页"><span class="brand-cn">曾太平律师</span><span class="brand-en">成都 · 税务法律服务</span></a>
+    <a class="brand" href="/" aria-label="成都税务律师 首页"><span class="brand-cn">成都税务律师</span><span class="brand-en">成都 · 税务法律服务</span></a>
     <nav class="main-nav" aria-label="主导航">
       <a href="/">首页</a>
       <div class="nav-dropdown">
@@ -1304,6 +1304,13 @@ def alt_lang_url(rel, meta=None):
                 '/cross-border-tax/','/lawyer/','/referral/','/faq/','/contact/','/privacy/'}
     return '/en' + rel if rel in en_pages else ''
 
+def webp_fallback(html_doc):
+    """站内图片统一改用 JPEG：避免部分浏览器 / 离线预览无法解码 WebP 时出现破图。"""
+    def repl(m):
+        tag = m.group(0)
+        return re.sub(r'src="(/assets/[A-Za-z0-9_./-]+)\.webp"', r'src="\1.jpg"', tag)
+    return re.sub(r'<img\b[^>]*>', repl, html_doc)
+
 def render(rel, meta):
     is_en = meta.get('lang') == 'en'
     if meta.get('body') is not None:
@@ -1424,7 +1431,7 @@ def render(rel, meta):
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="%s">
-<link rel="stylesheet" href="/assets/style.css?v=40">
+<link rel="stylesheet" href="/assets/style.css?v=42">
 <style>
 /* 手机端关键样式内联：即使外部 CSS 缓存失效也生效 */
 html,body{max-width:100%%!important;overflow-x:hidden!important}
@@ -1469,6 +1476,7 @@ body[data-path^="/en"] h1,body[data-path^="/en"] h2,body[data-path^="/en"] h3,bo
        'article' if meta.get('date') else 'website', site_name, html.escape(meta['title']),
        html.escape(meta['desc']), og_url, og_img, html.escape(meta['title']),
        html.escape(meta['desc']), og_img, ld, rel, header, crumb, body, footer, site_stats)
+    html_doc = webp_fallback(html_doc)
     out_dir = os.path.join(DIST, rel.strip('/'))
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
@@ -2202,7 +2210,7 @@ Sitemap: %s/sitemap.xml
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>页面未找到｜成都税务律师 曾太平</title>
 <meta name="robots" content="noindex,follow">
-<link rel="stylesheet" href="/assets/style.css?v=40">
+<link rel="stylesheet" href="/assets/style.css?v=42">
 </head>
 <body>
 <main id="main">
