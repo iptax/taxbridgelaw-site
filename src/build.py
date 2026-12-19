@@ -90,7 +90,7 @@ CASE_TITLES = [c['title'] for c in CASES]
 PAGES = {
   '/': dict(
     title='四川 · 成都税务律师曾太平｜税务稽查、税务争议与涉税刑事辩护',
-    desc='曾太平律师，上海中联（成都）律师事务所律师，律师执业20年以上，具有律师、税务师、专利代理师三重专业资格，为企业及相关人员提供税务稽查应对、税务行政复议与诉讼、涉税刑事辩护、企业及跨境税务合规法律服务。',
+    desc='曾太平律师，上海中联（成都）律师事务所律师，律师执业20年以上，具有律师、税务师、专利代理师三重专业资格，为企业及相关人员提供税务稽查应对、税务行政复议与诉讼、涉税刑事辩护、企业及跨境税务法律服务。',
     h1='成都税务律师 曾太平：专注税务稽查、税务争议与涉税刑事辩护',
     frag='home.html', og='hero-pen.webp', group='首页'),
   '/tax-audit/': dict(
@@ -114,7 +114,7 @@ PAGES = {
     h1='成都企业税务合规律师：在稽查之前识别交易与票据中的涉税风险',
     frag='tax-compliance.html', og='card-04.webp', group='合规'),
   '/cross-border-tax/': dict(
-    title='跨境税务合规｜四川 · 成都税务律师 曾太平',
+    title='跨境税务｜四川 · 成都税务律师 曾太平',
     desc='成都跨境税务律师曾太平，协助企业梳理非居民企业税务、跨境支付税务备案与涉外交易申报义务，服务成都及四川企业。律师、税务师、专利代理师三重专业资格，电话 139 0823 0232。',
     h1='成都跨境税务律师：梳理涉外交易与跨境资金往来的申报义务',
     frag='cross-border-tax.html', og='card-05.webp', group='合规'),
@@ -150,7 +150,7 @@ PAGES = {
     frag='faq.html', og='hero-pen.webp', group='问答'),
   '/blog/': dict(
     title='律师专业文章｜税务稽查、争议、刑事与合规｜四川 · 成都税务律师 曾太平',
-    desc='曾太平律师专业文章，按税务稽查应对、税务争议处理、涉税刑事辩护、企业税务合规与筹划、跨境税务合规五个领域整理，分享税务法律实务分析与典型问题研究。电话 139 0823 0232。',
+    desc='曾太平律师专业文章，按税务稽查应对、税务争议处理、涉税刑事辩护、企业税务合规与筹划、跨境税务五个领域整理，分享税务法律实务分析与典型问题研究。电话 139 0823 0232。',
     h1='律师专业文章',
     frag='blog.html', og='blog-1.webp', group='专栏'),
   '/blog/tax-audit-notice-first-step/': dict(
@@ -399,7 +399,7 @@ GLOBAL_FAQ = [
   '合规审查的定位是事前治理工具，不能替代税务机关的认定，也不对检查或稽查结果作保证。具体依据以现行有效法规为准，待律师审核。',
   '建议先明确审查范围与目标交易，再据产出清单逐项落实整改与证据留存。可进入企业税务合规与筹划服务页了解办理步骤。'),
 
- # ---------- 五、跨境税务合规 ----------
+ # ---------- 五、跨境税务 ----------
  ('跨境税务', '非居民企业在中国取得收入，谁负责申报？',
   '涉外交易中，"谁来申报"取决于境外主体在中国有没有设立机构、场所。主体不同，申报义务和扣缴责任的分配也不同。',
   '一般区分非居民企业是否设立机构场所：未设立机构场所而取得来源于中国境内的所得，通常由支付人依法履行源泉扣缴义务；已设立机构场所的，按其实际联系所得申报，申报口径与税收协定待遇相关。',
@@ -422,7 +422,7 @@ GLOBAL_FAQ = [
   '境外人员长期在华工作，是否让境外企业在中国形成常设机构，是跨境税务里的高频争议点。判断要看停留时间、场所与签约权，还要看适用协定的具体口径。',
   '通常从境外人员在华停留时间、是否构成营业场所、是否以企业名义签订合同等方面判断，不同税收协定的口径存在差异，须按适用的协定逐项核对。',
   '常设机构的判定以适用税收协定与国内法为准，协定间条款不同，结论也会不同，本条不替代个案分析，具体以现行有效规定为准，待律师审核。',
-  '建议先梳理境外人员在华行程与工作权限，再对照适用协定判断。可进入跨境税务合规服务页了解资料准备清单。'),
+  '建议先梳理境外人员在华行程与工作权限，再对照适用协定判断。可进入跨境税务服务页了解资料准备清单。'),
 
  ('跨境税务', '跨境交易资料应保存哪些？',
   '跨境交易的事后核查，往往取决于企业能否拿出完整资料证明交易真实、定价合理、资金清晰。资料留存不是形式要求，而是应对核查的基础。',
@@ -877,7 +877,7 @@ def jsonld_page(rel, meta):
         {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': '税务师资格'},
         {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': '专利代理师资格'},
       ],
-      'knowsAbout': ['税务稽查应对','税务争议处理','涉税刑事辩护','骗取出口退税罪辩护','企业税务合规与筹划','跨境税务合规','技术成果转化税务'],
+      'knowsAbout': ['税务稽查应对','税务争议处理','涉税刑事辩护','骗取出口退税罪辩护','企业税务合规与筹划','跨境税务','技术成果转化税务'],
       'memberOf': [
         {'@type': 'Organization', 'name': '中联全国财税法律专业委员会'},
         {'@type': 'Organization', 'name': '中国注册税务师协会'},
@@ -890,7 +890,7 @@ def jsonld_page(rel, meta):
       '@type': 'LegalService',
       '@id': BASE + '/#legalservice',
       'name': '成都税务律师 · 曾太平',
-      'description': '为成都及四川企业及其实际控制人、股东与高级管理人员处理税务稽查应对、税务争议、涉税刑事辩护、企业税务合规与跨境税务合规。',
+      'description': '为成都及四川企业及其实际控制人、股东与高级管理人员处理税务稽查应对、税务争议、涉税刑事辩护、企业税务合规与跨境税务。',
       'url': BASE + '/',
       'telephone': PHONE_TEL,
       'email': EMAIL,
@@ -904,7 +904,7 @@ def jsonld_page(rel, meta):
       'openingHoursSpecification': {'@type': 'OpeningHoursSpecification',
         'dayOfWeek': ['Monday','Tuesday','Wednesday','Thursday','Friday'],
         'opens': '09:00', 'closes': '18:00'},
-      'knowsAbout': ['税务稽查应对','税务争议处理','涉税刑事辩护','骗取出口退税罪辩护','企业税务合规与筹划','跨境税务合规'],
+      'knowsAbout': ['税务稽查应对','税务争议处理','涉税刑事辩护','骗取出口退税罪辩护','企业税务合规与筹划','跨境税务'],
       'keywords': KEYWORDS_ZH,
       'provider': {'@id': BASE + '/#organization'},
       'employee': {'@id': BASE + '/#person'},
@@ -969,7 +969,7 @@ def jsonld_page(rel, meta):
         parts = [p for p in rel.strip('/').split('/') if p]
         crumbs = [{'@type': 'ListItem', 'position': 1, 'name': '首页', 'item': BASE + '/'}]
         labels = {'tax-audit':'税务稽查应对','tax-dispute':'税务争议处理','tax-crime-defense':'涉税刑事辩护',
-                  'tax-compliance':'企业税务合规与筹划','cross-border-tax':'跨境税务合规','lawyer':'曾太平律师',
+                  'tax-compliance':'企业税务合规与筹划','cross-border-tax':'跨境税务','lawyer':'曾太平律师',
                   'referral':'同行合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约','cases':'代表案例',
                   'privacy':'隐私政策','tax-audit-notice-first-step':'收到税务稽查通知书怎么办',
                   'virtual-invoice-criminal-risk':'虚开发票刑事风险识别','reconsideration-or-litigation':'税务复议还是诉讼','videos':'律师视频',
@@ -1021,7 +1021,7 @@ def breadcrumb(rel, meta=None):
     if rel == '/': return ''
     parts = [p for p in rel.strip('/').split('/') if p]
     labels = {'tax-audit':'税务稽查应对','tax-dispute':'税务争议处理','tax-crime-defense':'涉税刑事辩护',
-              'tax-compliance':'企业税务合规与筹划','cross-border-tax':'跨境税务合规','lawyer':'曾太平律师',
+              'tax-compliance':'企业税务合规与筹划','cross-border-tax':'跨境税务','lawyer':'曾太平律师',
               'referral':'同行合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约','cases':'代表案例',
               'privacy':'隐私政策','tax-audit-notice-first-step':'收到税务稽查通知书怎么办',
               'virtual-invoice-criminal-risk':'虚开发票刑事风险识别','reconsideration-or-litigation':'税务复议还是诉讼','videos':'律师视频',
@@ -1066,7 +1066,7 @@ HEADER = '''<a class="skip-link" href="#main">跳至正文</a>
           <a href="/tax-dispute/">税务争议处理</a>
           <a href="/tax-crime-defense/">涉税刑事辩护</a>
           <a href="/tax-compliance/">企业税务合规与筹划</a>
-          <a href="/cross-border-tax/">跨境税务合规</a>
+          <a href="/cross-border-tax/">跨境税务</a>
         </div>
       </div>
       <a href="/lawyer/">律师介绍</a><a href="/blog/">律师专栏</a><a href="/faq/">常见问题</a>
@@ -1075,14 +1075,14 @@ HEADER = '''<a class="skip-link" href="#main">跳至正文</a>
     <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </div>
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true"><nav aria-label="手机导航">
-    <a href="/tax-audit/">税务稽查应对</a><a href="/tax-dispute/">税务争议处理</a><a href="/tax-crime-defense/">涉税刑事辩护</a><a href="/tax-compliance/">企业税务合规</a><a href="/cross-border-tax/">跨境税务合规</a><a href="/lawyer/">律师介绍</a><a href="/referral/">同行合作</a><a href="/blog/">律师专栏</a><a href="/faq/">常见问题</a><a href="/contact/">联系预约</a><a href="%%EN_HREF%%" lang="en">EN / English</a>
+    <a href="/tax-audit/">税务稽查应对</a><a href="/tax-dispute/">税务争议处理</a><a href="/tax-crime-defense/">涉税刑事辩护</a><a href="/tax-compliance/">企业税务合规</a><a href="/cross-border-tax/">跨境税务</a><a href="/lawyer/">律师介绍</a><a href="/referral/">同行合作</a><a href="/blog/">律师专栏</a><a href="/faq/">常见问题</a><a href="/contact/">联系预约</a><a href="%%EN_HREF%%" lang="en">EN / English</a>
   </nav><a class="btn btn-copper" href="/contact/">预约咨询</a><a class="mobile-phone" href="tel:%s">电话咨询 %s</a></div>
 </header>''' % (PHONE_TEL, PHONE_DISPLAY, PHONE_TEL, PHONE_DISPLAY)
 
 FOOTER = '''<footer class="site-footer">
   <div class="footer-top">
     <div class="footer-col footer-about"><p class="footer-kicker">上海中联（成都）律师事务所</p><p class="footer-name">成都税务律师 · 曾太平</p><p class="review-note">本站内容仅供一般性参考，不构成正式法律意见。</p></div>
-    <div class="footer-col"><h2>服务领域</h2><a href="/tax-audit/">税务稽查应对</a><a href="/tax-dispute/">税务争议处理</a><a href="/tax-crime-defense/">涉税刑事辩护</a><a href="/tax-compliance/">企业税务合规与筹划</a><a href="/cross-border-tax/">跨境税务合规</a></div>
+    <div class="footer-col"><h2>服务领域</h2><a href="/tax-audit/">税务稽查应对</a><a href="/tax-dispute/">税务争议处理</a><a href="/tax-crime-defense/">涉税刑事辩护</a><a href="/tax-compliance/">企业税务合规与筹划</a><a href="/cross-border-tax/">跨境税务</a></div>
     <div class="footer-col"><h2>了解律师</h2><a href="/lawyer/">曾太平律师介绍</a><a href="/cases/">代表案例</a><a href="/guides/">税务法律专题</a><a href="/referral/">同行合作</a><a href="/faq/">常见问题</a><a href="/contact/">联系与预约</a><a href="/privacy/">隐私政策</a></div>
     <div class="footer-col"><h2>律师专栏</h2><a href="/blog/tax-audit-notice-first-step/">收到税务稽查通知书怎么办</a><a href="/blog/virtual-invoice-criminal-risk/">虚开发票刑事风险识别</a><a href="/blog/reconsideration-or-litigation/">税务复议还是诉讼</a><a href="/blog/">全部文章</a></div>
     <div class="footer-col"><h2>联系方式</h2><p>执业证号：%s</p><p>%s</p><a href="tel:%s">电话咨询 %s</a><a href="mailto:%s">%s</a><p>扫码添加律师微信</p><img src="/assets/wechat-qr.webp" alt="成都税务律师曾太平微信二维码" width="120" height="120" loading="lazy"></div>
@@ -1212,6 +1212,7 @@ def service_related_block(area_name, is_en=False):
     无文章时用稳定的站内入口补齐，绝不生成尚未发布的文章死链。
     """
     area_key = AREAS.get(area_name, {}).get('key', '')
+    area_label = '跨境税务' if area_name == '跨境税务合规' else area_name
     matched = []
     for a in CMS_ARTICLES:
         primary = article_area(a)
@@ -1228,7 +1229,7 @@ def service_related_block(area_name, is_en=False):
     # V38.1：不再补「预约咨询」卡片——服务页下方已有独立的「预约咨询 / 电话」行动区，
     # 卡片与按钮并存会造成同屏重复，故去掉卡片，只保留一次明确入口。
     fallback = ([] if is_en else [
-        ('/blog/#f-%s' % area_key, '律师专栏 · %s' % area_name,
+        ('/blog/#f-%s' % area_key, '律师专栏 · %s' % area_label,
          '按领域浏览该方向已发布的实务文章与分析。'),
         ('/faq/', '常见问题', '先看高频问题与简要结论，再决定是否深入阅读。'),
     ])
@@ -1380,7 +1381,7 @@ def render(rel, meta):
     body = body.replace('{{DATE_TAG}}', '<p class="post-meta">曾太平律师 · <time datetime="%s">%s</time> · 更新于 <time datetime="%s">%s</time></p>' % (
         date, fmt_date(date), modified, fmt_date(modified)))
     if '<h1' not in body:
-        terms = [] if is_en else ['涉税刑事辩护','企业税务合规与筹划','涉税法律常见问题','跨境税务合规','同行合作',
+        terms = [] if is_en else ['涉税刑事辩护','企业税务合规与筹划','涉税法律常见问题','跨境税务','同行合作',
                  '税务稽查应对','税务争议处理','税务稽查','税务争议','曾太平律师','律师介绍',
                  '律师专栏','联系与预约','隐私政策','税务行政复议','涉税事务']
         safe = html.escape(meta['h1'])
@@ -1893,7 +1894,7 @@ ARTICLE_SERVICE_MAP = {
   '税务争议处理': ('/tax-dispute/', '税务争议处理', '补税、滞纳金与处罚决定的救济路径与期限。'),
   '涉税刑事辩护': ('/tax-crime-defense/', '涉税刑事辩护', '虚开、逃税与骗取出口退税案件的证据分析。'),
   '企业税务合规与筹划': ('/tax-compliance/', '企业税务合规与筹划', '交易与票据流程梳理，前置识别涉税风险。'),
-  '跨境税务合规': ('/cross-border-tax/', '跨境税务合规', '非居民企业、跨境支付与转让定价合规。'),
+  '跨境税务合规': ('/cross-border-tax/', '跨境税务', '非居民企业、跨境支付与转让定价合规。'),
 }
 
 def article_footer_blocks(article):
@@ -2239,7 +2240,7 @@ Sitemap: %s/sitemap.xml
 <li><a href="/tax-dispute/">税务争议处理</a>：复议与行政诉讼</li>
 <li><a href="/tax-crime-defense/">涉税刑事辩护</a>：虚开、逃税、骗取出口退税</li>
 <li><a href="/tax-compliance/">企业税务合规与筹划</a>：交易与票据流程</li>
-<li><a href="/cross-border-tax/">跨境税务合规</a>：非居民企业与跨境支付</li>
+<li><a href="/cross-border-tax/">跨境税务</a>：非居民企业与跨境支付</li>
 <li><a href="/lawyer/">律师介绍</a>：资质与代表性案例</li>
 <li><a href="/faq/">常见问题</a>：稽查、争议、刑事、合规、跨境与合作方式</li>
 <li><a href="/contact/">联系与预约</a>：电话、微信与办公地址</li>
@@ -2266,14 +2267,14 @@ Sitemap: %s/sitemap.xml
 企业及其实际控制人、股东与高级管理人员，以及需要处理涉税法律事务的同行律师。
 
 ## 服务地域
-成都及四川全省。相关业务包括四川税务律师、四川税务稽查应对、四川税务争议处理、四川涉税刑事辩护、四川企业税务合规与筹划、四川跨境税务合规。具体案件结合管辖与程序阶段判断，地理距离一般不构成障碍。
+成都及四川全省。相关业务包括四川税务律师、四川税务稽查应对、四川税务争议处理、四川涉税刑事辩护、四川企业税务合规与筹划、四川跨境税务。具体案件结合管辖与程序阶段判断，地理距离一般不构成障碍。
 
 ## 五项服务
 1. 税务稽查应对：收到《税务检查通知书》后，核对检查范围与期限，梳理账册和交易材料，确定陈述申辩与沟通顺序。
 2. 税务争议处理：针对《税务处理决定书》《税务行政处罚决定书》，围绕事实认定、计税依据与程序问题组织证据，办理行政复议与行政诉讼。
 3. 涉税刑事辩护：针对虚开增值税专用发票、逃税罪、骗取出口退税罪等指控，结合业务流程、票据与人员职责分析证据，依法维护企业与个人的合法权益。
 4. 企业税务合规与筹划：梳理交易与票据流程，识别股权转让、税务筹划中的法律风险，提出整改优先级建议。
-5. 跨境税务合规：梳理非居民企业税务、跨境支付税务备案与涉外交易申报义务，协助企业留存交易与定价资料。
+5. 跨境税务：梳理非居民企业税务、跨境支付税务备案与涉外交易申报义务，协助企业留存交易与定价资料。
 
 ## 律师资质
 曾太平，上海中联（成都）律师事务所律师，中联全国财税法律专业委员会委员、中国注册税务师协会会员，同时持有税务师与专利代理师资格，执业20年以上。执业证号：%s。
@@ -2295,10 +2296,10 @@ Sitemap: %s/sitemap.xml
     '- 税务争议处理：%s/tax-dispute/ — 复议前置、复议与诉讼期限、证据准备' % BASE,
     '- 涉税刑事辩护：%s/tax-crime-defense/ — 虚开、逃税罪、骗取出口退税罪风险与企业与个人责任边界' % BASE,
     '- 企业税务合规：%s/tax-compliance/ — 交易与票据流程、股权转让税务风险' % BASE,
-    '- 跨境税务合规：%s/cross-border-tax/ — 非居民企业、跨境支付备案与常设机构' % BASE,
+    '- 跨境税务：%s/cross-border-tax/ — 非居民企业、跨境支付备案与常设机构' % BASE,
     '- 律师介绍：%s/lawyer/ — 资质、专业领域与代表性案例' % BASE,
     '- 同行合作：%s/referral/ — 适合合作的案件类型与分工流程' % BASE,
-    '- 常见问题：%s/faq/ — 税务稽查应对、税务争议处理、涉税刑事辩护、企业税务合规与筹划、跨境税务合规与合作方式六组问答' % BASE,
+    '- 常见问题：%s/faq/ — 税务稽查应对、税务争议处理、涉税刑事辩护、企业税务合规与筹划、跨境税务与合作方式六组问答' % BASE,
     '- 律师专栏：%s/blog/ — 按税务稽查、税务争议、涉税刑事、企业合规、跨境税务五个领域与四种文章类型整理' % BASE,
     '- 联系预约：%s/contact/ — 表单、电话、微信二维码与办公地址' % BASE,
     '- 隐私政策：%s/privacy/ — 信息收集与使用说明（英文版 %s/en/privacy/）' % (BASE, BASE),
