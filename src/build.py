@@ -1231,6 +1231,51 @@ def latest_articles_hd_html():
     out.append('<div class="article-list">%s</div>' % '\n      '.join(items))
     return '\n      '.join(out)
 
+# 英文首页文章模块：与中文版同版式，标题/摘要用英文（站内文章为中文，明确标注 Chinese）。
+EN_ARTICLE_META = {
+    'tax-audit-notice-first-step': (
+        'First steps after receiving a tax audit notice (Chinese)',
+        'Internal planning, a single communication channel and the order for reviewing documents.',
+        'Tax audit'),
+    'virtual-invoice-criminal-risk': (
+        'Criminal exposure from falsified VAT invoices (Chinese)',
+        'Decision boundaries under Judicial Interpretation No. 4 (2024) and invoicing process risk.',
+        'Criminal defense'),
+    'reconsideration-or-litigation': (
+        'Reconsideration or litigation after a tax dispute (Chinese)',
+        'Reconsideration as a prerequisite, direct actions for penalties, and the different deadlines.',
+        'Tax dispute'),
+}
+
+def latest_articles_hd_en_html():
+    """英文首页设计稿版文章模块：1 深色精选卡 + 3 条最新文章，英文标注。"""
+    rows = all_blog_articles()
+    if not rows:
+        return '<p class="notice">Articles are being prepared and will be published by practice area.</p>'
+    featured_slug = 'tax-audit-notice-first-step'
+    featured = next((a for a in rows if a.get('slug') == featured_slug), None)
+    rest = [a for a in rows if not featured or a.get('slug') != featured_slug]
+
+    def en_meta(a):
+        return EN_ARTICLE_META.get(a.get('slug'), (a.get('title', ''), a.get('summary', ''), 'Tax law'))
+
+    out = []
+    if featured:
+        t, s, _ = en_meta(featured)
+        out.append('<a class="featured-article" href="/blog/%s/">'
+                   '<div><span class="tag">Featured · Tax audit</span><h3>%s</h3><p>%s</p></div>'
+                   '<span class="text-link" style="color:#e4c8a8">Read the article　→</span></a>' % (
+                       html.escape(featured['slug'], quote=True), html.escape(t), html.escape(s)))
+    list_rows = (rest if len(rest) >= 3 else rows)[:3]
+    items = []
+    for a in list_rows:
+        t, _, area = en_meta(a)
+        date_txt = a.get('date', '')
+        items.append('<a class="article-item" href="/blog/%s/"><time>%s</time><div><h3>%s</h3><span>%s →</span></div></a>' % (
+            html.escape(a['slug'], quote=True), html.escape(date_txt), html.escape(t), html.escape(area)))
+    out.append('<div class="article-list">%s</div>' % '\n      '.join(items))
+    return '\n      '.join(out)
+
 def blog_feed_html():
     """律师专栏统一信息流：一个列表，含全部文章，带领域/类型筛选属性。"""
     rows = all_blog_articles()
@@ -1388,6 +1433,9 @@ def render(rel, meta):
     # 首页设计稿版文章模块（featured + article-list 版式），同样自动同步真实文章
     if '{{LATEST_ARTICLES_HD}}' in body:
         body = body.replace('{{LATEST_ARTICLES_HD}}', latest_articles_hd_html())
+    # 英文首页设计稿版文章模块（英文标注）
+    if '{{LATEST_ARTICLES_HD_EN}}' in body:
+        body = body.replace('{{LATEST_ARTICLES_HD_EN}}', latest_articles_hd_en_html())
     # ---- 五领域内容重构：专栏统一信息流 + 服务页推荐文章（后台按领域挂载）----
     if '{{BLOG_FEED}}' in body:
         body = body.replace('{{BLOG_FEED}}', blog_feed_html())
@@ -1523,11 +1571,11 @@ body[data-path^="/en"] h1,body[data-path^="/en"] h2,body[data-path^="/en"] h3,bo
        'article' if meta.get('date') else 'website', site_name, html.escape(meta['title']),
        html.escape(meta['desc']), og_url, og_img, html.escape(meta['title']),
        html.escape(meta['desc']), og_img, ld, rel, header, crumb, body, footer, site_stats)
-    # V41 首页设计稿视觉：仅首页加载 home-design.css（.hd 作用域，不影响其它页面）。
-    if rel == '/':
+    # V41 首页设计稿视觉：中英文首页加载 home-design.css（.hd 作用域，不影响其它页面）。
+    if rel in ('/', '/en/'):
         html_doc = html_doc.replace(
             '<link rel="stylesheet" href="/assets/style.css?v=42">',
-            '<link rel="stylesheet" href="/assets/style.css?v=42">\n<link rel="stylesheet" href="/assets/home-design.css?v=1">', 1)
+            '<link rel="stylesheet" href="/assets/style.css?v=42">\n<link rel="stylesheet" href="/assets/home-design.css?v=2">', 1)
     html_doc = webp_fallback(html_doc)
     out_dir = os.path.join(DIST, rel.strip('/'))
     os.makedirs(out_dir, exist_ok=True)
