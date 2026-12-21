@@ -1199,6 +1199,38 @@ def latest_articles_html():
         out.append(row)
     return '\n    '.join(out)
 
+def latest_articles_hd_html():
+    """首页设计稿版文章模块：1 深色精选卡 + 3 条最新文章，真实文章自动同步。
+
+    保留 build.py 的自动取文章机制（1 篇长期入口 + 3 篇按日期倒序），
+    仅把 HTML 结构换成设计稿的 featured-article / article-list 版式。
+    """
+    rows = all_blog_articles()
+    if not rows:
+        return '<p class="notice">文章正在整理中，稍后按领域陆续发布。</p>'
+    featured_slug = 'tax-audit-notice-first-step'
+    featured = next((a for a in rows if a.get('slug') == featured_slug), None)
+    rest = [a for a in rows if not featured or a.get('slug') != featured_slug]
+    out = []
+    if featured:
+        summ = featured.get('summary') or BUILTIN_SUMMARIES.get(featured['slug'], '')
+        out.append('<a class="featured-article" href="/blog/%s/">'
+                   '<div><span class="tag">精选专题 · 税务稽查</span><h3>%s</h3><p>%s</p></div>'
+                   '<span class="text-link" style="color:#e4c8a8">阅读专业文章　→</span></a>' % (
+                       html.escape(featured['slug'], quote=True),
+                       html.escape(featured.get('title', '')), html.escape(summ)))
+    # 列表展示最新 3 篇真实文章（与精选卡视角不同，首页常见做法）；不足 3 篇时按实际数量展示，不造假。
+    list_rows = (rest if len(rest) >= 3 else rows)[:3]
+    items = []
+    for a in list_rows:
+        area = _area_of(a)
+        date_txt = fmt_date(a.get('date', ''))
+        items.append('<a class="article-item" href="/blog/%s/"><time>%s</time><div><h3>%s</h3><span>%s →</span></div></a>' % (
+            html.escape(a['slug'], quote=True), html.escape(date_txt),
+            html.escape(a.get('title', '')), html.escape(area)))
+    out.append('<div class="article-list">%s</div>' % '\n      '.join(items))
+    return '\n      '.join(out)
+
 def blog_feed_html():
     """律师专栏统一信息流：一个列表，含全部文章，带领域/类型筛选属性。"""
     rows = all_blog_articles()
@@ -1353,6 +1385,9 @@ def render(rel, meta):
     # 首页文章模块：1 篇重点 + 3 篇最新，构建时自动同步
     if '{{LATEST_ARTICLES}}' in body:
         body = body.replace('{{LATEST_ARTICLES}}', latest_articles_html())
+    # 首页设计稿版文章模块（featured + article-list 版式），同样自动同步真实文章
+    if '{{LATEST_ARTICLES_HD}}' in body:
+        body = body.replace('{{LATEST_ARTICLES_HD}}', latest_articles_hd_html())
     # ---- 五领域内容重构：专栏统一信息流 + 服务页推荐文章（后台按领域挂载）----
     if '{{BLOG_FEED}}' in body:
         body = body.replace('{{BLOG_FEED}}', blog_feed_html())
@@ -1488,6 +1523,11 @@ body[data-path^="/en"] h1,body[data-path^="/en"] h2,body[data-path^="/en"] h3,bo
        'article' if meta.get('date') else 'website', site_name, html.escape(meta['title']),
        html.escape(meta['desc']), og_url, og_img, html.escape(meta['title']),
        html.escape(meta['desc']), og_img, ld, rel, header, crumb, body, footer, site_stats)
+    # V41 首页设计稿视觉：仅首页加载 home-design.css（.hd 作用域，不影响其它页面）。
+    if rel == '/':
+        html_doc = html_doc.replace(
+            '<link rel="stylesheet" href="/assets/style.css?v=42">',
+            '<link rel="stylesheet" href="/assets/style.css?v=42">\n<link rel="stylesheet" href="/assets/home-design.css?v=1">', 1)
     html_doc = webp_fallback(html_doc)
     out_dir = os.path.join(DIST, rel.strip('/'))
     os.makedirs(out_dir, exist_ok=True)
