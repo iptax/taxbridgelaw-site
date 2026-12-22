@@ -136,9 +136,9 @@
      本地 file: 预览模式降级为邮件预填。 */
   var form = document.getElementById('contactForm');
   if (form) {
-    // 页面加载时就记录起始时间（不是提交瞬间），供服务端识别 0.7 秒内的脚本直发
+    // 页面加载时记录起始时间；仅为空时补写，避免覆盖已有时间戳
     var tField = form.querySelector('input[name="t"]');
-    if (tField) tField.value = String(Date.now());
+    if (tField && !tField.value) tField.value = String(Date.now());
     var submitting = false;
     form.addEventListener('submit', function (e) {
       var status = document.getElementById('formStatus');
@@ -198,15 +198,16 @@
         })
         .catch(function (err) {
           clearTimeout(timer);
-          // 失败时保留客户已填写内容，便于改用电话/邮件渠道
+          // 失败时保留客户已填写内容，并附诊断码，便于快速定位是校验、网络还是服务端问题
           var code = err && err.code;
+          var tip = code === 'phone' ? MSG.invalidPhone
+            : code === 'spam' ? MSG.spam
+            : code === 'too_fast' ? MSG.tooFast
+            : code === 'rate_limit' ? MSG.rateLimit
+            : code === 'captcha' ? MSG.captcha
+            : MSG.failed;
           if (status) {
-            status.textContent = code === 'phone' ? MSG.invalidPhone
-              : code === 'spam' ? MSG.spam
-              : code === 'too_fast' ? MSG.tooFast
-              : code === 'rate_limit' ? MSG.rateLimit
-              : code === 'captcha' ? MSG.captcha
-              : MSG.failed;
+            status.textContent = tip + (code ? (isEnglish ? ' [Code: ' : '（诊断码：') + String(code) + (isEnglish ? ']' : '）') : '');
           }
         })
         .then(function () {
