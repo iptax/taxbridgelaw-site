@@ -26,17 +26,19 @@ function clean(v, max) {
 
 function validPhone(p) {
   const s = String(p || '').trim().replace(/[\s()-]/g, '');
-  // 中国大陆手机号 / 带 + 的国际号码 / 中国大陆固话（区号+号码）
-  return /^1[3-9]\d{9}$/.test(s)
-    || /^\+[1-9]\d{6,14}$/.test(s)
-    || /^0\d{9,11}$/.test(s);
+  // 宽进：覆盖中国大陆手机/固话/400/800、86 开头无 + 号、以及各国本地或国际号码
+  return /^\+?[0-9]{6,20}$/.test(s);
 }
 
 function isSpamText(text) {
-  // 拦截外链、短链域名及常见 SEO/诈骗营销话术
-  return /https?:\/\/|www\./i.test(text)
-    || /\b(siteindex\.pro|myxa\.cc)\b/i.test(text)
-    || /SCAM SERVICE|Google'?s Search Index|Feature .{0,80} in Google|SEO service|backlink/i.test(text);
+  // 已知垃圾推广域名/短链与营销话术：直接拒
+  if (/\b(siteindex\.pro|myxa\.cc|bit\.ly|tinyurl\.com|t\.co|goo\.gl)\b/i.test(text)) return true;
+  if (/SCAM SERVICE|Google'?s Search Index|Feature .{0,80} in Google|SEO service|backlink|buy followers|cheap seo/i.test(text)) return true;
+  // 普通外链不一刀切：允许真人贴 1 条政策/文书链接，仅拒批量塞 2 条及以上链接的投放
+  // https://www.xxx 只算 1 条，避免重复计数误伤
+  const withScheme = (text.match(/https?:\/\//gi) || []).length;
+  const bareWww = (text.match(/(^|[\s(])www\./gi) || []).length;
+  return withScheme + bareWww >= 2;
 }
 
 function dayKey(ts) {
@@ -72,9 +74,9 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, skip: true });
   }
 
-  // 时间陷阱：页面加载到提交不足 2 秒，基本可判定为脚本直发
+  // 时间陷阱：仅拦 0.7 秒内的脚本直发，避免自动填充/快捷输入误伤真人
   const startedAt = Number(clean(d.t, 20));
-  if (Number.isFinite(startedAt) && startedAt > 0 && Date.now() - startedAt < 2000) {
+  if (Number.isFinite(startedAt) && startedAt > 0 && Date.now() - startedAt < 700) {
     return json({ ok: false, error: 'too_fast' }, 400);
   }
 
@@ -103,7 +105,7 @@ export async function onRequestPost({ request, env }) {
   };
   row.day = dayKey(row.ts);
 
-  // 反垃圾：留言或联系方式中出现外链、短链、SEO 营销话术即拒收
+  // 反垃圾：只拦截已知推广域名、营销话术与批量外链投放
   const allText = [row.name, row.phone, row.stage, row.issue, row.wechat, row.email, row.role].join(' ');
   if (isSpamText(allText)) return json({ ok: false, error: 'spam' }, 400);
 
@@ -129,21 +131,21 @@ export async function onRequestPost({ request, env }) {
 
   if (env.DB) {
     try {
-      // 全局滑动窗口限流：10 分钟内最多 15 条，24 小时内最多 100 条
+      // 全局滑动窗口限流：仅在异常刷屏时触发，正常咨询量不会碰到
       const busy10m = await env.DB.prepare(
         'SELECT COUNT(*) AS n FROM contacts WHERE ts>?'
       ).bind(row.ts - 600000).first();
-      if (busy10m && Number(busy10m.n) >= 15) return json({ ok: false, error: 'rate_limit' }, 429);
+      if (busy10m && Number(busy10m.n) >= 40) return json({ ok: false, error: 'rate_limit' }, 429);
 
       const busy24h = await env.DB.prepare(
         'SELECT COUNT(*) AS n FROM contacts WHERE ts>?'
       ).bind(row.ts - DAY_MS).first();
-      if (busy24h && Number(busy24h.n) >= 100) return json({ ok: false, error: 'rate_limit' }, 429);
+      if (busy24h && Number(busy24h.n) >= 300) return json({ ok: false, error: 'rate_limit' }, 429);
 
-      // 同一手机号 10 分钟内重复提交只记一次，防止误触/刷屏
+      // 同一手机号 3 分钟内重复提交只记一次，防止误触/刷屏
       const recent = await env.DB.prepare(
         'SELECT 1 FROM contacts WHERE phone=? AND ts>? LIMIT 1'
-      ).bind(row.phone, row.ts - 600000).first();
+      ).bind(row.phone, row.ts - 180000).first();
       if (recent) return json({ ok: true, dedup: true });
     } catch { /* 表未建好时继续尝试写入，由下方错误分支给出明确提示 */ }
   }
