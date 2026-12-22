@@ -10,6 +10,9 @@
     submitting: 'Submitting, please wait…',
     success: 'Your request has been received. We will contact you shortly.',
     failed: 'Submission failed. Please call +86 139 0823 0232 or email taiping.zeng@sgla.com.',
+    invalidPhone: 'Please enter a valid phone number (mainland China mobile, landline, or international number starting with +).',
+    rejected: 'Your submission could not be accepted. Please do not include links in the form, or call +86 139 0823 0232 directly.',
+    captcha: 'Please complete the verification and try again.',
     mailtoOpened: 'Your email client has opened. Please send the message to complete your request.',
     allArticles: 'Showing all %d articles',
     filteredArticles: 'Showing %d filtered articles',
@@ -20,6 +23,9 @@
     submitting: '正在提交，请稍候…',
     success: '已收到您的预约信息。我们会尽快与您联系。',
     failed: '提交未成功，请直接电话咨询 139 0823 0232，或通过律所邮箱 taiping.zeng@sgla.com 联系。',
+    invalidPhone: '请填写有效的联系电话（中国大陆手机号、固话，或带 + 的国际号码）。',
+    rejected: '提交未通过校验，请勿在表单中粘贴网址链接；也可直接致电 139 0823 0232。',
+    captcha: '请完成人机验证后重试。',
     mailtoOpened: '已打开邮件客户端，请发送邮件完成预约。',
     allArticles: '共 %d 篇文章',
     filteredArticles: '当前筛选显示 %d 篇文章',
@@ -153,6 +159,8 @@
       submitting = true;
       if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute('aria-busy', 'true'); }
       if (status) status.textContent = MSG.submitting;
+      var tField = form.querySelector('input[name="t"]');
+      if (tField) tField.value = String(Date.now());
       var payload = {};
       Array.prototype.forEach.call(form.elements, function (el) {
         if (!el.name) return;
@@ -168,7 +176,12 @@
         body: JSON.stringify(payload),
         signal: controller.signal
       })
-        .then(function (r) { if (!r.ok) throw new Error('submit failed'); return r.json(); })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok) { var err = new Error('submit failed'); err.code = j.error; throw err; }
+            return j;
+          });
+        })
         .then(function (res) {
           clearTimeout(timer);
           // 本站接口成功返回 {"ok": true}（dedup/skip 也视为成功，避免重复提交报错）
@@ -178,10 +191,16 @@
           if (okBox) okBox.hidden = false;
           if (status) status.textContent = MSG.success;
         })
-        .catch(function () {
+        .catch(function (err) {
           clearTimeout(timer);
           // 失败时保留客户已填写内容，便于改用电话/邮件渠道
-          if (status) status.textContent = MSG.failed;
+          var code = err && err.code;
+          if (status) {
+            status.textContent = code === 'phone' ? MSG.invalidPhone
+              : (code === 'spam' || code === 'too_fast' || code === 'rate_limit') ? MSG.rejected
+              : code === 'captcha' ? MSG.captcha
+              : MSG.failed;
+          }
         })
         .then(function () {
           submitting = false;
