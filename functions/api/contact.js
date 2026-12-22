@@ -3,9 +3,11 @@
 // 表结构见根目录 schema.sql 的 contacts 表。
 // 可选通知：如设置环境变量 CONTACT_WEBHOOK，会向其 POST 一条 JSON 通知
 // （可填企业微信/钉钉/飞书机器人或自建邮件网关地址）；未设置不影响提交成功。
+// 可选人机验证：如设置环境变量 TURNSTILE_SECRET_KEY，则强制校验 Cloudflare Turnstile。
 
 const DAY_MS = 86400000;
 const CN_TZ = 8 * 3600000;
+const ALLOWED_HOSTS = ['taxbridgelaw.com', 'localhost', '127.0.0.1'];
 
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
@@ -23,8 +25,18 @@ function clean(v, max) {
 }
 
 function validPhone(p) {
-  // 中国大陆手机号 / 固话 / 含 +、空格、连字符的国际号码
-  return /^[0-9+\s()-]{6,25}$/.test(p);
+  const s = String(p || '').trim().replace(/[\s()-]/g, '');
+  // 中国大陆手机号 / 带 + 的国际号码 / 中国大陆固话（区号+号码）
+  return /^1[3-9]\d{9}$/.test(s)
+    || /^\+[1-9]\d{6,14}$/.test(s)
+    || /^0\d{9,11}$/.test(s);
+}
+
+function isSpamText(text) {
+  // 拦截外链、短链域名及常见 SEO/诈骗营销话术
+  return /https?:\/\/|www\./i.test(text)
+    || /\b(siteindex\.pro|myxa\.cc)\b/i.test(text)
+    || /SCAM SERVICE|Google'?s Search Index|Feature .{0,80} in Google|SEO service|backlink/i.test(text);
 }
 
 function dayKey(ts) {
@@ -37,8 +49,11 @@ export async function onRequestPost({ request, env }) {
   if (origin) {
     let host = '';
     try { host = new URL(origin).hostname.replace(/^www\./, '').toLowerCase(); } catch { /* ignore */ }
-    const allowed = ['taxbridgelaw.com', 'localhost', '127.0.0.1'];
-    if (host && allowed.indexOf(host) === -1) return json({ ok: false, error: 'origin' }, 403);
+    if (host && ALLOWED_HOSTS.indexOf(host) === -1) return json({ ok: false, error: 'origin' }, 403);
+  }
+  const fetchSite = request.headers.get('Sec-Fetch-Site') || '';
+  if (fetchSite && fetchSite !== 'same-origin' && fetchSite !== 'none') {
+    return json({ ok: false, error: 'origin' }, 403);
   }
 
   let d;
@@ -52,9 +67,15 @@ export async function onRequestPost({ request, env }) {
   }
   if (!d || typeof d !== 'object') return json({ ok: false, error: 'bad body' }, 400);
 
-  //  honeypot：真人看不到该字段，机器人填满即丢弃（对用户显示为成功，避免泄露判断逻辑）
+  // honeypot：真人看不到该字段，机器人填满即丢弃（对用户显示为成功，避免泄露判断逻辑）
   if (clean(d.website, 200) || clean(d.company_website, 200)) {
     return json({ ok: true, skip: true });
+  }
+
+  // 时间陷阱：页面加载到提交不足 2 秒，基本可判定为脚本直发
+  const startedAt = Number(clean(d.t, 20));
+  if (Number.isFinite(startedAt) && startedAt > 0 && Date.now() - startedAt < 2000) {
+    return json({ ok: false, error: 'too_fast' }, 400);
   }
 
   const phone = clean(d.phone, 40);
@@ -82,12 +103,47 @@ export async function onRequestPost({ request, env }) {
   };
   row.day = dayKey(row.ts);
 
-  // 同一手机号 60 秒内重复提交只记一次，防止误触/刷屏
+  // 反垃圾：留言或联系方式中出现外链、短链、SEO 营销话术即拒收
+  const allText = [row.name, row.phone, row.stage, row.issue, row.wechat, row.email, row.role].join(' ');
+  if (isSpamText(allText)) return json({ ok: false, error: 'spam' }, 400);
+
+  // 可选 Cloudflare Turnstile：仅当配置了 TURNSTILE_SECRET_KEY 时启用
+  if (env.TURNSTILE_SECRET_KEY) {
+    const captcha = clean(d['cf-turnstile-response'], 2000);
+    if (!captcha) return json({ ok: false, error: 'captcha' }, 400);
+    try {
+      const ip = (request.headers.get('CF-Connecting-IP') || '').trim();
+      const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: captcha });
+      if (ip) body.set('remoteip', ip);
+      const vr = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
+      });
+      const result = await vr.json();
+      if (!result || result.success !== true) return json({ ok: false, error: 'captcha' }, 400);
+    } catch {
+      return json({ ok: false, error: 'captcha' }, 400);
+    }
+  }
+
   if (env.DB) {
     try {
+      // 全局滑动窗口限流：10 分钟内最多 15 条，24 小时内最多 100 条
+      const busy10m = await env.DB.prepare(
+        'SELECT COUNT(*) AS n FROM contacts WHERE ts>?'
+      ).bind(row.ts - 600000).first();
+      if (busy10m && Number(busy10m.n) >= 15) return json({ ok: false, error: 'rate_limit' }, 429);
+
+      const busy24h = await env.DB.prepare(
+        'SELECT COUNT(*) AS n FROM contacts WHERE ts>?'
+      ).bind(row.ts - DAY_MS).first();
+      if (busy24h && Number(busy24h.n) >= 100) return json({ ok: false, error: 'rate_limit' }, 429);
+
+      // 同一手机号 10 分钟内重复提交只记一次，防止误触/刷屏
       const recent = await env.DB.prepare(
         'SELECT 1 FROM contacts WHERE phone=? AND ts>? LIMIT 1'
-      ).bind(row.phone, row.ts - 60000).first();
+      ).bind(row.phone, row.ts - 600000).first();
       if (recent) return json({ ok: true, dedup: true });
     } catch { /* 表未建好时继续尝试写入，由下方错误分支给出明确提示 */ }
   }
