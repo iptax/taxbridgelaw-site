@@ -25,20 +25,23 @@ function clean(v, max) {
 }
 
 function validPhone(p) {
-  const s = String(p || '').trim().replace(/[\s()-]/g, '');
-  // 宽进：覆盖中国大陆手机/固话/400/800、86 开头无 + 号、以及各国本地或国际号码
-  return /^\+?[0-9]{6,20}$/.test(s);
+  // 宽进：先去掉常见分隔符、国家码符号与"转分机"字样，再校验 6–20 位数字
+  // 覆盖中国大陆手机/固话/400/800、86 开头无 + 号、带区号或分机，以及各国本地或国际号码
+  const s = String(p || '').trim()
+    .replace(/[\s()\-–—+.]/g, '')
+    .replace(/(转|分机|ext\.?|x)\s*\d*$/i, '');
+  return /^[0-9]{6,20}$/.test(s);
 }
 
 function isSpamText(text) {
   // 已知垃圾推广域名/短链与营销话术：直接拒
   if (/\b(siteindex\.pro|myxa\.cc|bit\.ly|tinyurl\.com|t\.co|goo\.gl)\b/i.test(text)) return true;
   if (/SCAM SERVICE|Google'?s Search Index|Feature .{0,80} in Google|SEO service|backlink|buy followers|cheap seo/i.test(text)) return true;
-  // 普通外链不一刀切：允许真人贴 1 条政策/文书链接，仅拒批量塞 2 条及以上链接的投放
+  // 普通外链不一刀切：真人可能贴多条政策/文书链接，仅拒批量塞 4 条以上链接的投放
   // https://www.xxx 只算 1 条，避免重复计数误伤
   const withScheme = (text.match(/https?:\/\//gi) || []).length;
   const bareWww = (text.match(/(^|[\s(])www\./gi) || []).length;
-  return withScheme + bareWww >= 2;
+  return withScheme + bareWww >= 4;
 }
 
 function dayKey(ts) {
@@ -51,11 +54,11 @@ export async function onRequestPost({ request, env }) {
   if (origin) {
     let host = '';
     try { host = new URL(origin).hostname.replace(/^www\./, '').toLowerCase(); } catch { /* ignore */ }
-    if (host && ALLOWED_HOSTS.indexOf(host) === -1) return json({ ok: false, error: 'origin' }, 403);
+    if (host && ALLOWED_HOSTS.indexOf(host) === -1) return json({ ok: false, error: 'origin', message: '请从本站页面提交表单' }, 403);
   }
   const fetchSite = request.headers.get('Sec-Fetch-Site') || '';
-  if (fetchSite && fetchSite !== 'same-origin' && fetchSite !== 'none') {
-    return json({ ok: false, error: 'origin' }, 403);
+  if (fetchSite && fetchSite !== 'same-origin' && fetchSite !== 'same-site' && fetchSite !== 'none') {
+    return json({ ok: false, error: 'origin', message: '请从本站页面提交表单' }, 403);
   }
 
   let d;
@@ -74,20 +77,16 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, skip: true });
   }
 
-  // 时间陷阱：仅拦 0.7 秒内的脚本直发，避免自动填充/快捷输入误伤真人
-  const startedAt = Number(clean(d.t, 20));
-  if (Number.isFinite(startedAt) && startedAt > 0 && Date.now() - startedAt < 700) {
-    return json({ ok: false, error: 'too_fast' }, 400);
-  }
-
+  // 不再使用"提交耗时"时间陷阱：浏览器缓存旧版脚本或自动填充都可能让真人被误判为机器人。
+  // 反垃圾改由 honeypot + 同源校验 + 已知推广特征 + 滑动限流 + 同号去重共同承担，对真人零干扰。
   const phone = clean(d.phone, 40);
   const issue = clean(d.issue, 4000);
   const consent = clean(d.consent, 10);
 
-  if (!validPhone(phone)) return json({ ok: false, error: 'phone' }, 400);
-  if (issue.length < 4) return json({ ok: false, error: 'issue' }, 400);
+  if (!validPhone(phone)) return json({ ok: false, error: 'phone', message: '联系电话格式不正确' }, 400);
+  if (issue.length < 4) return json({ ok: false, error: 'issue', message: '请简要描述咨询事项' }, 400);
   if (consent !== 'yes' && consent !== 'true' && consent !== 'on' && consent !== '1') {
-    return json({ ok: false, error: 'consent' }, 400);
+    return json({ ok: false, error: 'consent', message: '请先同意隐私政策' }, 400);
   }
 
   const row = {
@@ -107,7 +106,7 @@ export async function onRequestPost({ request, env }) {
 
   // 反垃圾：只拦截已知推广域名、营销话术与批量外链投放
   const allText = [row.name, row.phone, row.stage, row.issue, row.wechat, row.email, row.role].join(' ');
-  if (isSpamText(allText)) return json({ ok: false, error: 'spam' }, 400);
+  if (isSpamText(allText)) return json({ ok: false, error: 'spam', message: '留言含疑似推广链接' }, 400);
 
   // 可选 Cloudflare Turnstile：仅当配置了 TURNSTILE_SECRET_KEY 时启用
   if (env.TURNSTILE_SECRET_KEY) {
