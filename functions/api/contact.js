@@ -84,7 +84,7 @@ export async function onRequestPost({ request, env }) {
   const consent = clean(d.consent, 10);
 
   if (!validPhone(phone)) return json({ ok: false, error: 'phone', message: '联系电话格式不正确' }, 400);
-  if (issue.length < 4) return json({ ok: false, error: 'issue', message: '请简要描述咨询事项' }, 400);
+  // 情况简述改为选填：客户可能只留电话等待回访，不因文字过短或留空而拒收
   if (consent !== 'yes' && consent !== 'true' && consent !== 'on' && consent !== '1') {
     return json({ ok: false, error: 'consent', message: '请先同意隐私政策' }, 400);
   }
