@@ -10,8 +10,10 @@
     submitting: 'Submitting, please wait…',
     success: 'Your request has been received. We will contact you shortly.',
     failed: 'Submission failed. Please call +86 139 0823 0232 or email taiping.zeng@sgla.com.',
-    invalidPhone: 'Please enter a valid phone number (mainland China mobile, landline, or international number starting with +).',
-    rejected: 'Your submission could not be accepted. Please do not include links in the form, or call +86 139 0823 0232 directly.',
+    invalidPhone: 'Please enter a valid phone number (6–20 digits, with or without country code).',
+    spam: 'Your message appears to contain promotional links. Please remove them and try again, or call +86 139 0823 0232 directly.',
+    tooFast: 'Submitted too quickly. Please wait a moment and try again.',
+    rateLimit: 'The form is busy right now. Please try again shortly, or call +86 139 0823 0232.',
     captcha: 'Please complete the verification and try again.',
     mailtoOpened: 'Your email client has opened. Please send the message to complete your request.',
     allArticles: 'Showing all %d articles',
@@ -23,8 +25,10 @@
     submitting: '正在提交，请稍候…',
     success: '已收到您的预约信息。我们会尽快与您联系。',
     failed: '提交未成功，请直接电话咨询 139 0823 0232，或通过律所邮箱 taiping.zeng@sgla.com 联系。',
-    invalidPhone: '请填写有效的联系电话（中国大陆手机号、固话，或带 + 的国际号码）。',
-    rejected: '提交未通过校验，请勿在表单中粘贴网址链接；也可直接致电 139 0823 0232。',
+    invalidPhone: '请填写有效的联系电话（6–20 位数字，可含国家码或区号）。',
+    spam: '留言含疑似推广链接，请删除链接后重试；也可直接致电 139 0823 0232。',
+    tooFast: '提交过快，请稍等片刻再试；也可直接致电 139 0823 0232。',
+    rateLimit: '当前提交较多，请稍后重试；也可直接致电 139 0823 0232。',
     captcha: '请完成人机验证后重试。',
     mailtoOpened: '已打开邮件客户端，请发送邮件完成预约。',
     allArticles: '共 %d 篇文章',
@@ -132,6 +136,9 @@
      本地 file: 预览模式降级为邮件预填。 */
   var form = document.getElementById('contactForm');
   if (form) {
+    // 页面加载时就记录起始时间（不是提交瞬间），供服务端识别 0.7 秒内的脚本直发
+    var tField = form.querySelector('input[name="t"]');
+    if (tField) tField.value = String(Date.now());
     var submitting = false;
     form.addEventListener('submit', function (e) {
       var status = document.getElementById('formStatus');
@@ -159,8 +166,6 @@
       submitting = true;
       if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute('aria-busy', 'true'); }
       if (status) status.textContent = MSG.submitting;
-      var tField = form.querySelector('input[name="t"]');
-      if (tField) tField.value = String(Date.now());
       var payload = {};
       Array.prototype.forEach.call(form.elements, function (el) {
         if (!el.name) return;
@@ -197,7 +202,9 @@
           var code = err && err.code;
           if (status) {
             status.textContent = code === 'phone' ? MSG.invalidPhone
-              : (code === 'spam' || code === 'too_fast' || code === 'rate_limit') ? MSG.rejected
+              : code === 'spam' ? MSG.spam
+              : code === 'too_fast' ? MSG.tooFast
+              : code === 'rate_limit' ? MSG.rateLimit
               : code === 'captcha' ? MSG.captcha
               : MSG.failed;
           }
