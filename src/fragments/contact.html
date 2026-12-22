@@ -34,6 +34,7 @@
       <p style="font-size:14px;color:var(--brown)">带 <span class="req">*</span> 为必填项。首次联系只需说明收到的文书、收到时间及最关心的问题，无需提交完整账册、银行流水或身份证件。</p>
       <form id="contactForm" action="/api/contact" method="POST">
         <input type="hidden" name="lang" value="zh">
+        <input type="hidden" name="t" value="">
         <input type="hidden" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
         <div class="form-grid">
           <div class="field"><label for="fname">您的称呼（选填）</label><input type="text" id="fname" name="name" autocomplete="name" placeholder="如何称呼您"></div>
