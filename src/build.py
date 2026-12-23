@@ -1563,7 +1563,7 @@ body[data-path^="/en"] h1,body[data-path^="/en"] h2,body[data-path^="/en"] h3,bo
 %s
 </main>
 %s
-<script src="/assets/main.js?v=44" defer></script>
+<script src="/assets/main.js?v=46" defer></script>
 %s</body>
 </html>
 ''' % (html_lang, html.escape(meta['title']), html.escape(meta['desc']),
