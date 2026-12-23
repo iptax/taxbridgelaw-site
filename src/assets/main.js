@@ -11,7 +11,9 @@
     success: 'Your request has been received. We will contact you shortly.',
     failed: 'Submission failed. Please call +86 139 0823 0232 or email taiping.zeng@sgla.com.',
     invalidPhone: 'Please enter a valid phone number (6–20 digits, with or without country code).',
+    shortIssue: 'Please enter a brief description of at least 4 characters.',
     spam: 'Your message appears to contain promotional links. Please remove them and try again, or call +86 139 0823 0232 directly.',
+    nonOfficialLink: 'Your message contains a non-official link. Only official government/tax authority websites (e.g. chinatax.gov.cn, *.gov.cn, sgla.com) are allowed. Please remove it and try again.',
     tooFast: 'Submitted too quickly. Please wait a moment and try again.',
     rateLimit: 'The form is busy right now. Please try again shortly, or call +86 139 0823 0232.',
     captcha: 'Please complete the verification and try again.',
@@ -26,7 +28,9 @@
     success: '已收到您的预约信息。我们会尽快与您联系。',
     failed: '提交未成功，请直接电话咨询 139 0823 0232，或通过律所邮箱 taiping.zeng@sgla.com 联系。',
     invalidPhone: '请填写有效的联系电话（6–20 位数字，可含国家码或区号）。',
+    shortIssue: '情况简述至少需填写 4 个字，请补充后再提交。',
     spam: '留言含疑似推广链接，请删除链接后重试；也可直接致电 139 0823 0232。',
+    nonOfficialLink: '留言含非官方链接，仅允许政府/税务机关等官方网址（如 chinatax.gov.cn、*.gov.cn、sgla.com），请删除后重试。',
     tooFast: '提交过快，请稍等片刻再试；也可直接致电 139 0823 0232。',
     rateLimit: '当前提交较多，请稍后重试；也可直接致电 139 0823 0232。',
     captcha: '请完成人机验证后重试。',
@@ -183,7 +187,7 @@
       })
         .then(function (r) {
           return r.json().catch(function () { return {}; }).then(function (j) {
-            if (!r.ok) { var err = new Error('submit failed'); err.code = j.error; throw err; }
+            if (!r.ok) { var err = new Error('submit failed'); err.code = j.error; err.hosts = j.hosts; throw err; }
             return j;
           });
         })
@@ -201,7 +205,9 @@
           // 失败时保留客户已填写内容，并附诊断码，便于快速定位是校验、网络还是服务端问题
           var code = err && err.code;
           var tip = code === 'phone' ? MSG.invalidPhone
+            : code === 'issue' ? MSG.shortIssue
             : code === 'spam' ? MSG.spam
+            : code === 'link' ? MSG.nonOfficialLink + (err && err.hosts && err.hosts.length ? (isEnglish ? ' (' : '（') + err.hosts.join('、') + (isEnglish ? ')' : '）') : '')
             : code === 'too_fast' ? MSG.tooFast
             : code === 'rate_limit' ? MSG.rateLimit
             : code === 'captcha' ? MSG.captcha
