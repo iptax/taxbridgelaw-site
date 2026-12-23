@@ -25,6 +25,10 @@ LICENSE = '15101200510622281'
 WECHAT_ID = 'solonipr'
 HOURS = '工作日 9:00–18:00'
 
+# 首页「精选专题」兜底文章 slug：后台文章勾选「设为首页精选专题」时以后台为准；
+# 未勾选时取本常量（内置文章）。如需在内置文章之间切换，改这一行即可。
+HOME_FEATURED_SLUG = 'tax-audit-notice-first-step'
+
 # 地域关键词：写入 JSON-LD keywords / llms.txt，供搜索引擎与 AI 读取（meta keywords 标签已移除）。
 # 页面可见 title / H1 在"成都"前加"四川 · "强化地域信号；description / 正文保持原有口径。
 KEYWORDS_ZH = ('四川税务律师,四川税务稽查律师,四川税务争议律师,四川涉税刑事辩护律师,'
@@ -154,12 +158,12 @@ PAGES = {
     h1='律师专业文章',
     frag='blog.html', og='blog-1.webp', group='专栏'),
   '/blog/tax-audit-notice-first-step/': dict(
-    title='收到税务稽查通知书后，企业应当如何准备与应对？｜四川 · 成都税务律师',
-    desc='收到通知书后企业有一个关键准备窗口期。本文梳理资料核查、内部沟通与对外口径统一的优先顺序，以及检查范围与期限的核对方法。成都税务律师曾太平。',
-    h1='收到税务稽查通知书后，企业应当如何准备与应对？',
+    title='收到税务检查通知书后，企业如何应对？｜四川 · 成都税务律师',
+    desc='收到《税务检查通知书》后，企业首要动作是核查执法主体与文书、固定过程记录。本文梳理检查、审理、处理、处罚四个阶段的可介入节点，书面说明的证据边界，以及纳税争议双重前置、当场处罚复议前置等救济路径与司法裁判边界。成都税务律师曾太平。',
+    h1='收到税务检查通知书后，企业如何应对？',
     frag='post-audit-notice.html', og='blog-1.webp', group='文章',
     area='税务稽查应对', article_type='实务解析',
-    date='2026-11-19', modified='2026-11-19'),
+    date='2026-12-24', modified='2026-12-24'),
   '/blog/virtual-invoice-criminal-risk/': dict(
     title='虚开增值税专用发票罪的认定边界｜四川 · 成都税务律师 曾太平',
     desc='并非所有票据流向不一致的情形都构成虚开。本文结合法释〔2024〕4号，梳理主观故意与客观行为的认定标准，以及企业票据流程的风险识别。',
@@ -971,7 +975,7 @@ def jsonld_page(rel, meta):
         labels = {'tax-audit':'税务稽查应对','tax-dispute':'税务争议处理','tax-crime-defense':'涉税刑事辩护',
                   'tax-compliance':'企业税务合规与筹划','cross-border-tax':'跨境税务','lawyer':'曾太平律师',
                   'referral':'同行合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约','cases':'代表案例',
-                  'privacy':'隐私政策','tax-audit-notice-first-step':'收到税务稽查通知书怎么办',
+                  'privacy':'隐私政策','tax-audit-notice-first-step':'收到税务检查通知书后如何应对',
                   'virtual-invoice-criminal-risk':'虚开发票刑事风险识别','reconsideration-or-litigation':'税务复议还是诉讼','videos':'律师视频',
                   'guides':'专题','tax-procedure-deadlines':'税务程序与关键期限'}
         # 后台发布的文章没有固定中文标签，末级面包屑改用文章标题，避免把网址短名暴露在标题上方。
@@ -1023,7 +1027,7 @@ def breadcrumb(rel, meta=None):
     labels = {'tax-audit':'税务稽查应对','tax-dispute':'税务争议处理','tax-crime-defense':'涉税刑事辩护',
               'tax-compliance':'企业税务合规与筹划','cross-border-tax':'跨境税务','lawyer':'曾太平律师',
               'referral':'同行合作','faq':'常见问题','blog':'律师专栏','contact':'联系与预约','cases':'代表案例',
-              'privacy':'隐私政策','tax-audit-notice-first-step':'收到税务稽查通知书怎么办',
+              'privacy':'隐私政策','tax-audit-notice-first-step':'收到税务检查通知书后如何应对',
               'virtual-invoice-criminal-risk':'虚开发票刑事风险识别','reconsideration-or-litigation':'税务复议还是诉讼','videos':'律师视频',
                   'guides':'专题','tax-procedure-deadlines':'税务程序与关键期限'}
     # 文章页不再输出末级面包屑：既不露出网址短名，也不在标题上方重复一小段标题。
@@ -1084,7 +1088,7 @@ FOOTER = '''<footer class="site-footer">
     <div class="footer-col footer-about"><p class="footer-kicker">上海中联（成都）律师事务所</p><p class="footer-name">成都税务律师 · 曾太平</p><p class="review-note">本站内容仅供一般性参考，不构成正式法律意见。</p></div>
     <div class="footer-col"><h2>服务领域</h2><a href="/tax-audit/">税务稽查应对</a><a href="/tax-dispute/">税务争议处理</a><a href="/tax-crime-defense/">涉税刑事辩护</a><a href="/tax-compliance/">企业税务合规与筹划</a><a href="/cross-border-tax/">跨境税务</a></div>
     <div class="footer-col"><h2>了解律师</h2><a href="/lawyer/">曾太平律师介绍</a><a href="/cases/">代表案例</a><a href="/guides/">税务法律专题</a><a href="/referral/">同行合作</a><a href="/faq/">常见问题</a><a href="/contact/">联系与预约</a><a href="/privacy/">隐私政策</a></div>
-    <div class="footer-col"><h2>律师专栏</h2><a href="/blog/tax-audit-notice-first-step/">收到税务稽查通知书怎么办</a><a href="/blog/virtual-invoice-criminal-risk/">虚开发票刑事风险识别</a><a href="/blog/reconsideration-or-litigation/">税务复议还是诉讼</a><a href="/blog/">全部文章</a></div>
+    <div class="footer-col"><h2>律师专栏</h2><a href="/blog/tax-audit-notice-first-step/">收到税务检查通知书后如何应对</a><a href="/blog/virtual-invoice-criminal-risk/">虚开发票刑事风险识别</a><a href="/blog/reconsideration-or-litigation/">税务复议还是诉讼</a><a href="/blog/">全部文章</a></div>
     <div class="footer-col"><h2>联系方式</h2><p>执业证号：%s</p><p>%s</p><a href="tel:%s">电话咨询 %s</a><a href="mailto:%s">%s</a><p>扫码添加律师微信</p><img src="/assets/wechat-qr.webp" alt="成都税务律师曾太平微信二维码" width="120" height="120" loading="lazy"></div>
   </div>
   <div class="footer-bottom"><span>© 成都税务律师 · %s</span></div>
@@ -1154,7 +1158,7 @@ def article_row_html(a):
                 html.escape(a.get('summary', ''))))
 
 BUILTIN_SUMMARIES = {
-    'tax-audit-notice-first-step': '收到通知书后的关键准备窗口：资料核查、内部沟通与对外口径统一的优先顺序。',
+    'tax-audit-notice-first-step': '检查启动先核查主体与文书并留痕，厘清四个阶段可介入节点、书面说明的证据属性与复议前置适用范围。',
     'virtual-invoice-criminal-risk': '结合法释〔2024〕4号，梳理虚开增值税专用发票的主观故意与客观行为认定标准。',
     'reconsideration-or-litigation': '税务处理决定与处罚决定的救济路径区别——复议前置与直接诉讼的识别与期限。',
 }
@@ -1178,16 +1182,29 @@ def all_blog_articles():
     rows.sort(key=lambda x: (x.get('date', '') or ''), reverse=True)
     return rows
 
+def home_featured_slug():
+    """首页「精选专题」文章 slug。
+
+    优先级：后台文章勾选「设为首页精选专题」（多篇勾选时按日期最新的一篇生效，
+    换精选无需手动取消旧文）> HOME_FEATURED_SLUG（内置文章兜底）。
+    """
+    rows = all_blog_articles()
+    flagged = [a for a in rows if str(a.get('featured', '')).strip().lower() in ('true', '1', 'yes', 'on')]
+    if flagged:
+        flagged.sort(key=lambda x: (x.get('date', '') or ''), reverse=True)
+        return flagged[0]['slug']
+    return HOME_FEATURED_SLUG
+
 def latest_articles_html():
     """首页文章模块：1 篇重点推荐文章 + 3 篇最新文章，构建时自动取，避免首页写死与专栏脱节。
 
-    重点推荐取「收到税务稽查通知书」这篇长期入口（存在时才用），其余按日期倒序补齐最新，
-    总数控制在 4 条以内，与首页版式匹配。
+    重点推荐由 home_featured_slug() 决定（后台勾选优先，内置文章可改 HOME_FEATURED_SLUG），
+    其余按日期倒序补齐最新，总数控制在 4 条以内，与首页版式匹配。
     """
     rows = all_blog_articles()
     if not rows:
         return '<p class="post-empty">文章正在整理中，稍后按领域陆续发布。如需就具体问题分析，请先查看常见问题或预约咨询。</p>'
-    featured_slug = 'tax-audit-notice-first-step'
+    featured_slug = home_featured_slug()
     featured = next((a for a in rows if a.get('slug') == featured_slug), None)
     rest = [a for a in rows if not featured or a.get('slug') != featured_slug]
     picked = ([featured] if featured else []) + rest[:3]
@@ -1202,22 +1219,23 @@ def latest_articles_html():
 def latest_articles_hd_html():
     """首页设计稿版文章模块：1 深色精选卡 + 3 条最新文章，真实文章自动同步。
 
-    保留 build.py 的自动取文章机制（1 篇长期入口 + 3 篇按日期倒序），
-    仅把 HTML 结构换成设计稿的 featured-article / article-list 版式。
+    精选卡由 home_featured_slug() 指定（后台勾选优先，内置文章改 HOME_FEATURED_SLUG），
+    标签与摘要随所选文章的业务领域自动适配；其余按日期倒序补齐最新。
     """
     rows = all_blog_articles()
     if not rows:
         return '<p class="notice">文章正在整理中，稍后按领域陆续发布。</p>'
-    featured_slug = 'tax-audit-notice-first-step'
+    featured_slug = home_featured_slug()
     featured = next((a for a in rows if a.get('slug') == featured_slug), None)
     rest = [a for a in rows if not featured or a.get('slug') != featured_slug]
     out = []
     if featured:
         summ = featured.get('summary') or BUILTIN_SUMMARIES.get(featured['slug'], '')
+        area_short = AREAS.get(_area_of(featured), {}).get('short', '税务法律')
         out.append('<a class="featured-article" href="/blog/%s/">'
-                   '<div><span class="tag">精选专题 · 税务稽查</span><h3>%s</h3><p>%s</p></div>'
+                   '<div><span class="tag">精选专题 · %s</span><h3>%s</h3><p>%s</p></div>'
                    '<span class="text-link" style="color:#e4c8a8">阅读专业文章　→</span></a>' % (
-                       html.escape(featured['slug'], quote=True),
+                       html.escape(featured['slug'], quote=True), html.escape(area_short),
                        html.escape(featured.get('title', '')), html.escape(summ)))
     # 列表展示最新 3 篇真实文章（与精选卡视角不同，首页常见做法）；不足 3 篇时按实际数量展示，不造假。
     list_rows = (rest if len(rest) >= 3 else rows)[:3]
@@ -1234,8 +1252,8 @@ def latest_articles_hd_html():
 # 英文首页文章模块：与中文版同版式，标题/摘要用英文（站内文章为中文，明确标注 Chinese）。
 EN_ARTICLE_META = {
     'tax-audit-notice-first-step': (
-        'First steps after receiving a tax audit notice (Chinese)',
-        'Internal planning, a single communication channel and the order for reviewing documents.',
+        'After receiving a tax inspection notice: how should a company respond? (Chinese)',
+        'Verification and record-keeping at the outset, intervention points across four stages, and the scope of reconsideration prerequisites.',
         'Tax audit'),
     'virtual-invoice-criminal-risk': (
         'Criminal exposure from falsified VAT invoices (Chinese)',
@@ -1252,20 +1270,21 @@ def latest_articles_hd_en_html():
     rows = all_blog_articles()
     if not rows:
         return '<p class="notice">Articles are being prepared and will be published by practice area.</p>'
-    featured_slug = 'tax-audit-notice-first-step'
+    featured_slug = home_featured_slug()
     featured = next((a for a in rows if a.get('slug') == featured_slug), None)
     rest = [a for a in rows if not featured or a.get('slug') != featured_slug]
 
     def en_meta(a):
-        return EN_ARTICLE_META.get(a.get('slug'), (a.get('title', ''), a.get('summary', ''), 'Tax law'))
+        return EN_ARTICLE_META.get(a.get('slug'), (a.get('title', '') + ' (Chinese)', a.get('summary', ''), 'Tax law'))
 
     out = []
     if featured:
-        t, s, _ = en_meta(featured)
+        t, s, area_en = en_meta(featured)
         out.append('<a class="featured-article" href="/blog/%s/">'
-                   '<div><span class="tag">Featured · Tax audit</span><h3>%s</h3><p>%s</p></div>'
+                   '<div><span class="tag">Featured · %s</span><h3>%s</h3><p>%s</p></div>'
                    '<span class="text-link" style="color:#e4c8a8">Read the article　→</span></a>' % (
-                       html.escape(featured['slug'], quote=True), html.escape(t), html.escape(s)))
+                       html.escape(featured['slug'], quote=True), html.escape(area_en),
+                       html.escape(t), html.escape(s)))
     list_rows = (rest if len(rest) >= 3 else rows)[:3]
     items = []
     for a in list_rows:
@@ -1944,6 +1963,7 @@ def load_site_content():
                                  'related_area': meta.get('related_area', ''),
                                  'article_type': meta.get('article_type', ''),
                                  'summary': meta.get('summary', ''),
+                                 'featured': str(meta.get('featured', '')).strip().lower() in ('true', '1', 'yes', 'on'),
                                  'body': md_to_html(sanitize_cms_body(normalize_raw_img(body), slug, meta.get('title', '')))})
             except Exception as e:
                 print('skip article', fn, e)
