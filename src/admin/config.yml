@@ -79,6 +79,12 @@ collections:
         required: true
         pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "只能用小写英文字母、数字和连字符，例如 tax-audit-first-step"]
         hint: "决定文章网址 /blog/短名/。用英文短名，例如 tax-audit-first-step；不要填中文。"
+      - label: "设为首页精选专题"
+        name: "featured"
+        widget: "boolean"
+        default: false
+        required: false
+        hint: "勾选并 Publish 后，本文章即推送到首页「精选专题」深色卡片位置；中英文首页同步生效。若多篇文章同时勾选，以发表日期最新的一篇为准，更换精选时无需手动取消旧文。"
       - { label: "摘要（约 50 字，用于列表与分享）", name: "summary", widget: "text", required: false }
       - label: "正文"
         name: "body"
