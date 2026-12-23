@@ -1,6 +1,8 @@
 ---
 title: 补税之后，滞纳金只能一并接受吗？——从三起判例看滞纳金的独立抗辩空间
 category: 实务观察
+related_area: 税务争议处理
+article_type: 实务解析
 slug: tax-late-fee-defense
 featured: true
 summary: 补税成立≠滞纳金当然合法；起算点、基数、天数可独立抗辩，但须过清税与复议前置。
