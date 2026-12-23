@@ -44,6 +44,32 @@ function isSpamText(text) {
   return withScheme + bareWww >= 4;
 }
 
+// 官方来源白名单：本站、律所官网、政府/税务机关（*.gov.cn）、中国法院网
+const OFFICIAL_EXACT = ['taxbridgelaw.com', 'sgla.com', 'chinacourt.org'];
+const OFFICIAL_SUFFIX = ['.gov.cn', '.taxbridgelaw.com', '.sgla.com', '.chinacourt.org'];
+
+function isOfficialHost(h) {
+  return OFFICIAL_EXACT.indexOf(h) !== -1 || OFFICIAL_SUFFIX.some(function (s) { return h.endsWith(s); });
+}
+
+// 提取留言中的 http(s):// 与裸 www. 链接，返回非官方域名列表
+function unofficialLinkHosts(text) {
+  const matches = text.match(/(?:https?:\/\/|(?:\s|^|\()www\.)[^\s<>"'）)]+/gi) || [];
+  const bad = [];
+  for (const raw of matches) {
+    const s = raw.trim().replace(/^[(\s]+/, '');
+    let host = '';
+    try {
+      host = new URL(/^https?:\/\//i.test(s) ? s : 'https://' + s).hostname.toLowerCase().replace(/^www\./, '');
+    } catch {
+      if (bad.indexOf(s.slice(0, 60)) === -1) bad.push(s.slice(0, 60));
+      continue;
+    }
+    if (!isOfficialHost(host) && bad.indexOf(host) === -1) bad.push(host);
+  }
+  return bad;
+}
+
 function dayKey(ts) {
   return new Date(ts + CN_TZ).toISOString().slice(0, 10);
 }
@@ -84,7 +110,7 @@ export async function onRequestPost({ request, env }) {
   const consent = clean(d.consent, 10);
 
   if (!validPhone(phone)) return json({ ok: false, error: 'phone', message: '联系电话格式不正确' }, 400);
-  // 情况简述改为选填：客户可能只留电话等待回访，不因文字过短或留空而拒收
+  if (issue.length < 4) return json({ ok: false, error: 'issue', message: '情况简述至少需填写 4 个字' }, 400);
   if (consent !== 'yes' && consent !== 'true' && consent !== 'on' && consent !== '1') {
     return json({ ok: false, error: 'consent', message: '请先同意隐私政策' }, 400);
   }
@@ -106,7 +132,18 @@ export async function onRequestPost({ request, env }) {
 
   // 反垃圾：只拦截已知推广域名、营销话术与批量外链投放
   const allText = [row.name, row.phone, row.stage, row.issue, row.wechat, row.email, row.role].join(' ');
-  if (isSpamText(allText)) return json({ ok: false, error: 'spam', message: '留言含疑似推广链接' }, 400);
+  if (isSpamText(allText)) return json({ ok: false, error: 'spam', message: '留言含疑似推广链接或批量投放链接' }, 400);
+
+  // 官方来源校验：仅允许政府/税务机关等官方网址，非官方链接不予通过并说明原因
+  const badHosts = unofficialLinkHosts(allText);
+  if (badHosts.length) {
+    return json({
+      ok: false,
+      error: 'link',
+      message: '仅允许政府/税务机关等官方网址（如 chinatax.gov.cn、*.gov.cn、sgla.com）；检测到非官方链接：' + badHosts.join('、'),
+      hosts: badHosts,
+    }, 400);
+  }
 
   // 可选 Cloudflare Turnstile：仅当配置了 TURNSTILE_SECRET_KEY 时启用
   if (env.TURNSTILE_SECRET_KEY) {
