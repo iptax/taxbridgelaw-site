@@ -47,6 +47,13 @@
             <div class="field"><label for="frole">I am a</label><select id="frole" name="role"><option value="">Please select</option><option>Business owner</option><option>Shareholder</option><option>Finance leader</option><option>Fellow lawyer</option><option>Other</option></select></div>
           </div></details></div>
           <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I have read and agree to the <a href="/en/privacy/" style="color:var(--copper-dark);text-decoration:underline">Privacy Policy</a> <span class="req">*</span></span></label>
+          <div class="field full captcha-field"><label for="fcaptcha">Verification code <span class="req">*</span></label>
+            <div class="captcha-row">
+              <img id="captchaImg" class="captcha-img" src="/api/captcha" alt="Verification code, click to refresh" width="132" height="46" title="Click to refresh">
+              <input type="text" id="fcaptcha" name="captcha_code" autocomplete="off" autocapitalize="characters" maxlength="4" placeholder="Enter the 4 characters shown" required>
+              <button type="button" class="captcha-refresh" id="captchaRefresh">Refresh</button>
+            </div>
+          </div>
           <div class="field full"><button type="submit" class="btn btn-copper form-submit">Submit consultation request</button></div>
         </div>
         <p class="form-foot">We normally reply within one business day.<br>Communications are protected by law; please do not send complete ledgers, bank statements or sensitive personal information.</p>
