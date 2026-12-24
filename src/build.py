@@ -1545,7 +1545,7 @@ def render(rel, meta):
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="%s">
-<link rel="stylesheet" href="/assets/style.css?v=42">
+<link rel="stylesheet" href="/assets/style.css?v=43">
 <style>
 /* 手机端关键样式内联：即使外部 CSS 缓存失效也生效 */
 html,body{max-width:100%%!important;overflow-x:hidden!important}
@@ -1582,7 +1582,7 @@ body[data-path^="/en"] h1,body[data-path^="/en"] h2,body[data-path^="/en"] h3,bo
 %s
 </main>
 %s
-<script src="/assets/main.js?v=46" defer></script>
+<script src="/assets/main.js?v=47" defer></script>
 %s</body>
 </html>
 ''' % (html_lang, html.escape(meta['title']), html.escape(meta['desc']),
@@ -1593,8 +1593,8 @@ body[data-path^="/en"] h1,body[data-path^="/en"] h2,body[data-path^="/en"] h3,bo
     # V41 首页设计稿视觉：中英文首页加载 home-design.css（.hd 作用域，不影响其它页面）。
     if rel in ('/', '/en/'):
         html_doc = html_doc.replace(
-            '<link rel="stylesheet" href="/assets/style.css?v=42">',
-            '<link rel="stylesheet" href="/assets/style.css?v=42">\n<link rel="stylesheet" href="/assets/home-design.css?v=2">', 1)
+            '<link rel="stylesheet" href="/assets/style.css?v=43">',
+            '<link rel="stylesheet" href="/assets/style.css?v=43">\n<link rel="stylesheet" href="/assets/home-design.css?v=2">', 1)
     html_doc = webp_fallback(html_doc)
     out_dir = os.path.join(DIST, rel.strip('/'))
     os.makedirs(out_dir, exist_ok=True)
@@ -2330,7 +2330,7 @@ Sitemap: %s/sitemap.xml
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>页面未找到｜成都税务律师 曾太平</title>
 <meta name="robots" content="noindex,follow">
-<link rel="stylesheet" href="/assets/style.css?v=42">
+<link rel="stylesheet" href="/assets/style.css?v=43">
 </head>
 <body>
 <main id="main">
