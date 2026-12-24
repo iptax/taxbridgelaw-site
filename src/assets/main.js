@@ -16,7 +16,7 @@
     nonOfficialLink: 'Your message contains a non-official link. Only official government/tax authority websites (e.g. chinatax.gov.cn, *.gov.cn, sgla.com) are allowed. Please remove it and try again.',
     tooFast: 'Submitted too quickly. Please wait a moment and try again.',
     rateLimit: 'The form is busy right now. Please try again shortly, or call +86 139 0823 0232.',
-    captcha: 'Please complete the verification and try again.',
+    captcha: 'The verification code is incorrect or expired. Please click Refresh and try again.',
     mailtoOpened: 'Your email client has opened. Please send the message to complete your request.',
     allArticles: 'Showing all %d articles',
     filteredArticles: 'Showing %d filtered articles',
@@ -33,7 +33,7 @@
     nonOfficialLink: '留言含非官方链接，仅允许政府/税务机关等官方网址（如 chinatax.gov.cn、*.gov.cn、sgla.com），请删除后重试。',
     tooFast: '提交过快，请稍等片刻再试；也可直接致电 139 0823 0232。',
     rateLimit: '当前提交较多，请稍后重试；也可直接致电 139 0823 0232。',
-    captcha: '请完成人机验证后重试。',
+    captcha: '图形验证码不正确或已过期，请点击“换一张”后重新输入。',
     mailtoOpened: '已打开邮件客户端，请发送邮件完成预约。',
     allArticles: '共 %d 篇文章',
     filteredArticles: '当前筛选显示 %d 篇文章',
@@ -143,6 +143,16 @@
     // 页面加载时记录起始时间；仅为空时补写，避免覆盖已有时间戳
     var tField = form.querySelector('input[name="t"]');
     if (tField && !tField.value) tField.value = String(Date.now());
+    // 图形验证码：点击图片或「换一张」重新签发（服务端写入新的 HttpOnly Cookie）
+    var captchaImg = document.getElementById('captchaImg');
+    var captchaBtn = document.getElementById('captchaRefresh');
+    var captchaInput = form.querySelector('input[name="captcha_code"]');
+    function refreshCaptcha() {
+      if (captchaInput) captchaInput.value = '';
+      if (captchaImg) captchaImg.src = '/api/captcha?r=' + Date.now();
+    }
+    if (captchaImg) captchaImg.addEventListener('click', refreshCaptcha);
+    if (captchaBtn) captchaBtn.addEventListener('click', refreshCaptcha);
     var submitting = false;
     form.addEventListener('submit', function (e) {
       var status = document.getElementById('formStatus');
@@ -196,6 +206,7 @@
           // 本站接口成功返回 {"ok": true}（dedup/skip 也视为成功，避免重复提交报错）
           if (!res || res.ok !== true) throw new Error('business failure');
           form.reset();
+          refreshCaptcha();
           var okBox = document.getElementById('formSuccess');
           if (okBox) okBox.hidden = false;
           if (status) status.textContent = MSG.success;
@@ -212,6 +223,7 @@
             : code === 'rate_limit' ? MSG.rateLimit
             : code === 'captcha' ? MSG.captcha
             : MSG.failed;
+          if (code === 'captcha') refreshCaptcha();
           if (status) {
             status.textContent = tip + (code ? (isEnglish ? ' [Code: ' : '（诊断码：') + String(code) + (isEnglish ? ']' : '）') : '');
           }
