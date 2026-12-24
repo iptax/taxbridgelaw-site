@@ -3,19 +3,22 @@
 // 表结构见根目录 schema.sql 的 contacts 表。
 // 可选通知：如设置环境变量 CONTACT_WEBHOOK，会向其 POST 一条 JSON 通知
 // （可填企业微信/钉钉/飞书机器人或自建邮件网关地址）；未设置不影响提交成功。
-// 可选人机验证：如设置环境变量 TURNSTILE_SECRET_KEY，则强制校验 Cloudflare Turnstile。
+// 可选人机验证：如设置环境变量 TURNSTILE_SECRET_KEY，则额外校验 Cloudflare Turnstile。
+// 图形验证码：默认启用，由 /api/captcha 签发并写入 HttpOnly Cookie，见 functions/api/captcha.js。
+import { verifyCaptcha, clearCaptchaCookie } from './captcha.js';
 
 const DAY_MS = 86400000;
 const CN_TZ = 8 * 3600000;
 const ALLOWED_HOSTS = ['taxbridgelaw.com', 'localhost', '127.0.0.1'];
 
-function json(obj, status = 200) {
+function json(obj, status = 200, extraHeaders) {
   return new Response(JSON.stringify(obj), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
+      ...(extraHeaders || {}),
     },
   });
 }
@@ -37,6 +40,8 @@ function isSpamText(text) {
   // 已知垃圾推广域名/短链与营销话术：直接拒
   if (/\b(siteindex\.pro|myxa\.cc|bit\.ly|tinyurl\.com|t\.co|goo\.gl)\b/i.test(text)) return true;
   if (/SCAM SERVICE|Google'?s Search Index|Feature .{0,80} in Google|SEO service|backlink|buy followers|cheap seo/i.test(text)) return true;
+  // 境外社媒投放话术（如 "Message me on Telegram Darymarket"）
+  if (/message me on (telegram|whatsapp|signal|skype)|(telegram|whatsapp)\s+[A-Za-z]+|\b(t\.me\/|wa\.me\/)/i.test(text)) return true;
   // 普通外链不一刀切：真人可能贴多条政策/文书链接，仅拒批量塞 4 条以上链接的投放
   // https://www.xxx 只算 1 条，避免重复计数误伤
   const withScheme = (text.match(/https?:\/\//gi) || []).length;
@@ -115,6 +120,15 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: 'consent', message: '请先同意隐私政策' }, 400);
   }
 
+  // 图形验证码：默认强制校验；正确后由成功响应清除 Cookie，实现一次性使用
+  if (!(await verifyCaptcha(request, env, clean(d.captcha_code, 12)))) {
+    return json({
+      ok: false,
+      error: 'captcha',
+      message: '图形验证码不正确或已过期，请点击“换一张”后重新输入',
+    }, 400, { 'Set-Cookie': clearCaptchaCookie(request) });
+  }
+
   const row = {
     ts: Date.now(),
     name: clean(d.name, 80),
@@ -182,7 +196,7 @@ export async function onRequestPost({ request, env }) {
       const recent = await env.DB.prepare(
         'SELECT 1 FROM contacts WHERE phone=? AND ts>? LIMIT 1'
       ).bind(row.phone, row.ts - 180000).first();
-      if (recent) return json({ ok: true, dedup: true });
+      if (recent) return json({ ok: true, dedup: true }, 200, { 'Set-Cookie': clearCaptchaCookie(request) });
     } catch { /* 表未建好时继续尝试写入，由下方错误分支给出明确提示 */ }
   }
 
@@ -223,5 +237,5 @@ export async function onRequestPost({ request, env }) {
     } catch { /* 通知失败不阻断提交 */ }
   }
 
-  return json({ ok: true, message: 'received' });
+  return json({ ok: true, message: 'received' }, 200, { 'Set-Cookie': clearCaptchaCookie(request) });
 }
