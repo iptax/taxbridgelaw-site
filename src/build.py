@@ -124,8 +124,8 @@ PAGES = {
     frag='cross-border-tax.html', og='card-05.webp', group='合规'),
   '/lawyer/': dict(
     title='曾太平律师介绍｜四川 · 成都税务律师 曾太平',
-    desc='曾太平，上海中联（成都）律师事务所律师，具有律师、税务师及专利代理师专业资格，律师执业20年以上，主要从事税务稽查应对、税务行政复议与诉讼、涉税刑事辩护及企业税务合规业务。咨询电话 139 0823 0232。',
-    h1='曾太平律师：律师、税务师、专利代理师三重专业背景',
+    desc='曾太平律师，执业于上海中联（成都）律师事务所，具有法律、财税与工程技术复合背景，持有律师、税务师、专利代理师三重资格，曾任5A级税务师事务所执业税务师，核心业务涵盖税务稽查应对、税务争议解决、涉税刑事辩护、发票争议、出口退税及企业税务合规。咨询电话 139 0823 0232。',
+    h1='曾太平律师：法律、财税与工程技术复合背景的税务律师',
     frag='lawyer.html', og='hero-pen.webp', group='律师'),
   '/referral/': dict(
     title='同行合作｜四川 · 成都税务律师 曾太平',
@@ -225,8 +225,8 @@ EN_PAGES = {
     frag='en/cross-border-tax.html', og='card-05.webp', group='合规', lang='en'),
   '/en/lawyer/': dict(
     title='Attorney Zeng Taiping | Chengdu Tax Lawyer',
-    desc='Attorney Zeng Taiping, lawyer at SGLA LAW FIRM, Chengdu, member of the SGLA Fiscal & Tax Law Committee and the China Certified Tax Agents Association, also a tax accountant and patent agent, with over 20 years focused on tax law. Call +86 139 0823 0232.',
-    h1='Attorney Zeng Taiping: lawyer and tax accountant, focused on tax law for over 20 years',
+    desc='Attorney Zeng Taiping practices at SGLA LAW FIRM, Chengdu, with a multidisciplinary background in law, taxation and engineering. Qualified as a lawyer, tax accountant and patent agent, and a former practicing tax accountant at a 5A-rated tax accounting firm, he focuses on tax audits, tax disputes, tax-related criminal defense, invoice disputes, export tax refunds and corporate tax compliance. Call +86 139 0823 0232.',
+    h1='Attorney Zeng Taiping: a tax lawyer with a background in law, taxation and engineering',
     frag='en/lawyer.html', og='hero-pen.webp', group='律师', lang='en'),
   '/en/referral/': dict(
     title='Co-Counsel Cooperation | Chengdu Tax Lawyer Zeng Taiping',
@@ -788,6 +788,7 @@ def _jsonld_en(rel, meta):
       {
         '@type': 'Person', '@id': BASE + '/en/#person',
         'name': 'Zeng Taiping', 'jobTitle': 'Lawyer, tax accountant, patent agent',
+        'description': 'Lawyer at SGLA LAW FIRM, Chengdu, with a multidisciplinary background in law, taxation and engineering. Member of the SGLA National Fiscal & Tax Law Committee and the China Certified Tax Agents Association; former practicing tax accountant at Zhonghui Zhigu (Sichuan) Tax Accountants\' Firm (5A-rated), with dual practice experience in a tax accounting firm and a law firm.',
         'worksFor': {'@id': BASE + '/en/#organization'},
         'hasCredential': [
           {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': 'PRC Lawyer License', 'identifier': LICENSE},
@@ -798,7 +799,7 @@ def _jsonld_en(rel, meta):
           {'@type': 'Organization', 'name': 'SGLA National Fiscal & Tax Law Committee'},
           {'@type': 'Organization', 'name': 'China Certified Tax Agents Association'},
         ],
-        'knowsAbout': ['Tax audit response','Tax dispute resolution','Tax-related criminal defense','Corporate tax compliance','Cross-border tax compliance'],
+        'knowsAbout': ['Tax audit response','Tax dispute resolution','Tax-related criminal defense','Invoice disputes','Export tax refunds','Corporate tax compliance','Cross-border tax compliance','IP transactions and technology commercialization'],
         'url': BASE + '/en/lawyer/',
         'sameAs': ['https://sgla.com/LawyerDetail/372933'],
       },
@@ -873,7 +874,7 @@ def jsonld_page(rel, meta):
     graphs.append({
       '@type': 'Person', '@id': BASE + '/#person',
       'name': NAME, 'jobTitle': '律师、税务师、专利代理师',
-      'description': '上海中联（成都）律师事务所律师，中联全国财税法律专业委员会委员、中国注册税务师协会会员，具有税务师事务所从业经历，持有律师、税务师与专利代理师资格，律师执业20年以上，主要从事税务稽查应对、税务行政复议与诉讼、涉税刑事辩护及企业税务合规法律服务。',
+      'description': '曾太平律师，执业于上海中联（成都）律师事务所，具有法律、财税与工程技术复合背景，持有律师、税务师、专利代理师三重专业资格，担任中联全国财税法律专业委员会委员、中国注册税务师协会会员；曾任中汇智谷（四川）税务师事务所（5A级）执业税务师，具有税务师事务所与律师事务所双重执业经历。核心业务涵盖税务稽查应对、税务争议解决、涉税刑事辩护、发票争议、出口退税及企业税务合规，并办理刑事案件近七十件。',
       'image': BASE + '/assets/lawyer-portrait.webp',
       'worksFor': {'@id': BASE + '/#organization'},
       'hasCredential': [
@@ -881,7 +882,7 @@ def jsonld_page(rel, meta):
         {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': '税务师资格'},
         {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'professional certification', 'name': '专利代理师资格'},
       ],
-      'knowsAbout': ['税务稽查应对','税务争议处理','涉税刑事辩护','骗取出口退税罪辩护','企业税务合规与筹划','跨境税务','技术成果转化税务'],
+      'knowsAbout': ['税务稽查应对','税务争议处理','涉税刑事辩护','发票争议','出口退税','企业税务合规与筹划','跨境税务','股权转让与并购重组涉税','知识产权交易与科技成果转化税务'],
       'memberOf': [
         {'@type': 'Organization', 'name': '中联全国财税法律专业委员会'},
         {'@type': 'Organization', 'name': '中国注册税务师协会'},
@@ -2385,7 +2386,7 @@ Sitemap: %s/sitemap.xml
 5. 跨境税务：梳理非居民企业税务、跨境支付税务备案与涉外交易申报义务，协助企业留存交易与定价资料。
 
 ## 律师资质
-曾太平，上海中联（成都）律师事务所律师，中联全国财税法律专业委员会委员、中国注册税务师协会会员，同时持有税务师与专利代理师资格，执业20年以上。执业证号：%s。
+曾太平，上海中联（成都）律师事务所律师，具有法律、财税与工程技术复合背景，持有律师、税务师、专利代理师三重专业资格，担任中联全国财税法律专业委员会委员、中国注册税务师协会会员；曾任中汇智谷（四川）税务师事务所（5A级）执业税务师，具有税务师事务所与律师事务所双重执业经历。核心业务涵盖税务稽查应对、税务争议解决、涉税刑事辩护、发票争议、出口退税及企业税务合规。执业证号：%s。
 
 ## 律师主页
 上海中联（成都）律师事务所官网律师页：https://sgla.com/LawyerDetail/372933
